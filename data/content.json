@@ -678,7 +678,7 @@
    "tags": [
     "night"
    ],
-   "image_url": "",
+   "image_url": "img/clip-camp-cooking.jpg",
    "sort": 80,
    "published": true
   },
@@ -710,7 +710,7 @@
    "tags": [
     "adventure"
    ],
-   "image_url": "",
+   "image_url": "img/clip-stream-bridge.jpg",
    "sort": 100,
    "published": true
   }
@@ -726,6 +726,33 @@
    "cover": null
   },
   {
+   "id": "f0e42eef-acca-4271-9f7a-e5b9f22837a4",
+   "caption": "This way to Kutla",
+   "image_url": "img/kutla-trail-rock.jpg",
+   "shape": "tall",
+   "sort": 12,
+   "published": true,
+   "cover": null
+  },
+  {
+   "id": "99b12f65-f9ab-4ed0-a9a3-d6c64dc6e3dc",
+   "caption": "Lunch above the valley in Tosh",
+   "image_url": "img/tosh-cafe-view.jpg",
+   "shape": "tall",
+   "sort": 14,
+   "published": true,
+   "cover": null
+  },
+  {
+   "id": "15a783e7-01fa-483c-95f0-e7c237b2dfc4",
+   "caption": "Manikaran at dusk",
+   "image_url": "img/manikaran-dusk.jpg",
+   "shape": "square",
+   "sort": 16,
+   "published": true,
+   "cover": null
+  },
+  {
    "id": "38225cb1-73b7-4f31-a131-ff2422777dfa",
    "caption": "Kedarnath temple",
    "image_url": "img/kedarnath-temple.jpg",
@@ -733,6 +760,15 @@
    "sort": 20,
    "published": true,
    "cover": 1
+  },
+  {
+   "id": "67502f20-cd13-49dc-9256-62bc35f67843",
+   "caption": "A café over the stream",
+   "image_url": "img/stream-cafe.jpg",
+   "shape": "square",
+   "sort": 22,
+   "published": true,
+   "cover": null
   },
   {
    "id": "9d256789-143b-4a05-a84c-c74ed410c1a7",
@@ -744,11 +780,29 @@
    "cover": null
   },
   {
+   "id": "fa579277-ce26-4614-8524-d614a16c0b1f",
+   "caption": "By the river in the forest",
+   "image_url": "img/forest-river-rocks.jpg",
+   "shape": "square",
+   "sort": 32,
+   "published": true,
+   "cover": null
+  },
+  {
    "id": "d30ee09c-9266-47fc-8358-5a916a681fba",
    "caption": "Sparks from the evening fire",
    "image_url": "img/bonfire-sparks.jpg",
    "shape": "wide",
    "sort": 40,
+   "published": true,
+   "cover": null
+  },
+  {
+   "id": "55db5b58-652a-4c4a-8aa0-aff0dedebb1d",
+   "caption": "Café fries in the sun",
+   "image_url": "img/cafe-fries.jpg",
+   "shape": "square",
+   "sort": 42,
    "published": true,
    "cover": null
   },
@@ -814,6 +868,60 @@
    "sort": 110,
    "published": true,
    "cover": null
+  },
+  {
+   "id": "0815f874-b1af-4f2e-ad9f-9888bfc2c0ee",
+   "caption": "On the forest trail",
+   "image_url": "img/clip-forest-trail.mp4",
+   "shape": "tall",
+   "sort": 201,
+   "published": true,
+   "cover": null
+  },
+  {
+   "id": "fc29cd13-7237-415f-ac99-f8aabc329e6c",
+   "caption": "Crossing the stream",
+   "image_url": "img/clip-stream-bridge.mp4",
+   "shape": "tall",
+   "sort": 202,
+   "published": true,
+   "cover": null
+  },
+  {
+   "id": "e95d766c-382e-4272-ade7-cd727bc1cfd9",
+   "caption": "Camping at Kutla",
+   "image_url": "img/clip-kutla-camp.mp4",
+   "shape": "tall",
+   "sort": 203,
+   "published": true,
+   "cover": null
+  },
+  {
+   "id": "db2e4b13-2149-49af-a814-1508dd989330",
+   "caption": "Dinner cooked at camp",
+   "image_url": "img/clip-camp-cooking.mp4",
+   "shape": "tall",
+   "sort": 204,
+   "published": true,
+   "cover": null
+  },
+  {
+   "id": "b405b7d6-5f1d-4e4b-beac-dabc1000f854",
+   "caption": "A riverside café",
+   "image_url": "img/clip-kasol-river.mp4",
+   "shape": "tall",
+   "sort": 205,
+   "published": true,
+   "cover": null
+  },
+  {
+   "id": "892cda05-19d4-48f6-ac9a-b7842910dce6",
+   "caption": "River through the pines",
+   "image_url": "img/clip-forest-river.mp4",
+   "shape": "tall",
+   "sort": 206,
+   "published": true,
+   "cover": null
   }
  ],
  "site_settings": [
@@ -876,9 +984,10 @@
    ],
    "good_to_know": "Cover your head and take your shoes off at the gurudwara.",
    "price": null,
-   "image_url": "",
+   "image_url": "img/manikaran-dusk.jpg",
    "sort": 10,
-   "published": true
+   "published": true,
+   "video_url": ""
   },
   {
    "id": "fc3fc1dd-41ec-443b-8b7c-3dd7a10cf38b",
@@ -916,9 +1025,10 @@
    ],
    "good_to_know": "You pay the cafés directly for what you order there.",
    "price": null,
-   "image_url": "",
+   "image_url": "img/clip-kasol-river.jpg",
    "sort": 20,
-   "published": true
+   "published": true,
+   "video_url": "img/clip-kasol-river.mp4"
   },
   {
    "id": "a86a69ea-ae53-4796-b5d0-548efc6de5ea",
@@ -963,9 +1073,10 @@
    ],
    "good_to_know": "The last part of the road is rough, and snow or rain can close it.",
    "price": null,
-   "image_url": "",
+   "image_url": "img/stream-cafe.jpg",
    "sort": 30,
-   "published": true
+   "published": true,
+   "video_url": "img/clip-stream-bridge.mp4"
   },
   {
    "id": "e4e67382-83a5-40e5-bf81-bd25e07f3498",
@@ -1002,9 +1113,10 @@
    ],
    "good_to_know": "If snow closes the Tosh road, we stay in Kasol or a nearby village.",
    "price": null,
-   "image_url": "img/himachal-snow-peaks.jpg",
+   "image_url": "img/tosh-cafe-view.jpg",
    "sort": 40,
-   "published": true
+   "published": true,
+   "video_url": ""
   },
   {
    "id": "1116a8b2-ae95-4305-a3a0-ec51c6b2c8b2",
@@ -1038,9 +1150,10 @@
    ],
    "good_to_know": "The path is steep and rocky near the end. Wear shoes with good grip.",
    "price": null,
-   "image_url": "",
+   "image_url": "img/kutla-trail-rock.jpg",
    "sort": 50,
-   "published": true
+   "published": true,
+   "video_url": "img/clip-forest-trail.mp4"
   },
   {
    "id": "ac7f1392-16b1-490e-b539-a8410e02927e",
@@ -1076,7 +1189,8 @@
    "price": null,
    "image_url": "",
    "sort": 60,
-   "published": true
+   "published": true,
+   "video_url": ""
   },
   {
    "id": "21c6c4ce-6885-4ce3-b392-2f5e2d70479e",
@@ -1117,7 +1231,8 @@
    "price": null,
    "image_url": "",
    "sort": 70,
-   "published": true
+   "published": true,
+   "video_url": ""
   },
   {
    "id": "57d5145e-4fc1-4e35-8d97-57b8126b6a59",
@@ -1159,7 +1274,8 @@
    "price": null,
    "image_url": "",
    "sort": 80,
-   "published": true
+   "published": true,
+   "video_url": ""
   },
   {
    "id": "1d88188a-6a3a-40b8-990a-545bc5284473",
@@ -1200,7 +1316,8 @@
    "price": null,
    "image_url": "",
    "sort": 90,
-   "published": true
+   "published": true,
+   "video_url": ""
   },
   {
    "id": "4ae4e98b-7b2f-443c-85ed-85ad923ed0de",
@@ -1240,7 +1357,8 @@
    "price": null,
    "image_url": "",
    "sort": 100,
-   "published": true
+   "published": true,
+   "video_url": ""
   },
   {
    "id": "2608e02a-74a6-4c0a-88c9-57d8b7ba449b",
@@ -1276,7 +1394,8 @@
    "price": null,
    "image_url": "",
    "sort": 110,
-   "published": true
+   "published": true,
+   "video_url": ""
   },
   {
    "id": "2a7e5ccd-3d5a-4719-9541-b0015c4ba789",
@@ -1313,7 +1432,8 @@
    "price": null,
    "image_url": "",
    "sort": 120,
-   "published": true
+   "published": true,
+   "video_url": ""
   },
   {
    "id": "4e54f6f8-19f9-4293-bb63-3bc3f0d1b1c6",
@@ -1348,7 +1468,8 @@
    "price": null,
    "image_url": "",
    "sort": 130,
-   "published": true
+   "published": true,
+   "video_url": ""
   }
  ]
 }
