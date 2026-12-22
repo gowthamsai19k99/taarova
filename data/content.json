@@ -828,7 +828,527 @@
    "email": "",
    "cinema_price": 599,
    "cinema_couple_price": 1999,
-   "accounts_open": false
+   "accounts_open": false,
+   "guide_free_from": 8,
+   "guide_price": null
+  }
+ ],
+ "plans": [
+  {
+   "id": "508da068-a223-4b6c-82f5-140242ff705e",
+   "slug": "kasol-chalal-manikaran",
+   "destination_slug": "kasol-tosh",
+   "days": 1,
+   "name": "Kasol, Chalal and Manikaran",
+   "likes": [
+    "first",
+    "family",
+    "couple",
+    "cafe"
+   ],
+   "level": "easy",
+   "walk": "A gentle riverside walk, up to 2 hours",
+   "season": "All year",
+   "summary": "The easiest first day in the valley: a river walk, a hot spring temple town and time in Kasol.",
+   "steps": [
+    {
+     "text": "We pick you up and take you to a room to freshen up.",
+     "title": "Morning"
+    },
+    {
+     "text": "Cross the bridge from Kasol and walk through the pines to Chalal village.",
+     "title": "Late morning"
+    },
+    {
+     "text": "Drive to Manikaran, about 5 km away, for the gurudwara, the temple and the hot springs.",
+     "title": "Afternoon"
+    },
+    {
+     "text": "Free time in the Kasol market and cafés, then drop-off.",
+     "title": "Evening"
+    }
+   ],
+   "includes": [
+    "Pick-up by local cab",
+    "A room to freshen up and leave your bags",
+    "Itinerary and instructions on WhatsApp",
+    "Food, as listed in your quote"
+   ],
+   "good_to_know": "Cover your head and take your shoes off at the gurudwara.",
+   "price": null,
+   "image_url": "",
+   "sort": 10,
+   "published": true
+  },
+  {
+   "id": "fc3fc1dd-41ec-443b-8b7c-3dd7a10cf38b",
+   "slug": "kasol-cafe-day",
+   "destination_slug": "kasol-tosh",
+   "days": 1,
+   "name": "Kasol café hopping",
+   "likes": [
+    "cafe",
+    "couple",
+    "friends"
+   ],
+   "level": "easy",
+   "walk": "Short walks between cafés",
+   "season": "All year",
+   "summary": "A slow day of good food, music and river views, with no trekking.",
+   "steps": [
+    {
+     "text": "Pick-up, a room to freshen up, then a long breakfast in Kasol.",
+     "title": "Morning"
+    },
+    {
+     "text": "Riverside cafés and bakeries, with a stroll towards Chalal if you like.",
+     "title": "Afternoon"
+    },
+    {
+     "text": "Dinner at a café, then drop-off.",
+     "title": "Evening"
+    }
+   ],
+   "includes": [
+    "Pick-up by local cab",
+    "A room to freshen up and leave your bags",
+    "Itinerary and instructions on WhatsApp"
+   ],
+   "good_to_know": "You pay the cafés directly for what you order there.",
+   "price": null,
+   "image_url": "",
+   "sort": 20,
+   "published": true
+  },
+  {
+   "id": "a86a69ea-ae53-4796-b5d0-548efc6de5ea",
+   "slug": "tosh-waterfall-day",
+   "destination_slug": "kasol-tosh",
+   "days": 1,
+   "name": "Tosh village and waterfall",
+   "likes": [
+    "first",
+    "family",
+    "couple",
+    "friends",
+    "hiker"
+   ],
+   "level": "easy",
+   "walk": "About 45 minutes uphill to the waterfall",
+   "season": "March to November",
+   "summary": "A mountain village, a short walk to a waterfall and a café lunch with snow peaks in view.",
+   "steps": [
+    {
+     "text": "Pick-up, a room to freshen up, then the drive up to Tosh.",
+     "title": "Morning"
+    },
+    {
+     "text": "Walk from the village to the waterfall and back.",
+     "title": "Midday"
+    },
+    {
+     "text": "Lunch and time to explore the lanes and wooden houses of Tosh.",
+     "title": "Afternoon"
+    },
+    {
+     "text": "Drive back down and drop-off.",
+     "title": "Evening"
+    }
+   ],
+   "includes": [
+    "Pick-up by local cab",
+    "A room to freshen up and leave your bags",
+    "Itinerary and instructions on WhatsApp",
+    "Food, as listed in your quote"
+   ],
+   "good_to_know": "The last part of the road is rough, and snow or rain can close it.",
+   "price": null,
+   "image_url": "",
+   "sort": 30,
+   "published": true
+  },
+  {
+   "id": "e4e67382-83a5-40e5-bf81-bd25e07f3498",
+   "slug": "kasol-tosh-two-days",
+   "destination_slug": "kasol-tosh",
+   "days": 2,
+   "name": "Kasol and Tosh together",
+   "likes": [
+    "first",
+    "family",
+    "couple",
+    "cafe",
+    "friends"
+   ],
+   "level": "easy",
+   "walk": "Two short walks, up to 2 hours each",
+   "season": "March to November",
+   "summary": "Both sides of the valley without rushing: the river at Kasol, then a night in the mountains at Tosh.",
+   "steps": [
+    {
+     "text": "Pick-up and a room to freshen up. Walk to Chalal, visit Manikaran, then drive up to Tosh for the night.",
+     "title": "Day 1"
+    },
+    {
+     "text": "Morning walk to the Tosh waterfall, a café lunch, then the drive back and drop-off.",
+     "title": "Day 2"
+    }
+   ],
+   "includes": [
+    "Pick-up by local cab",
+    "Your room for the night, booked by us",
+    "Itinerary and instructions on WhatsApp",
+    "Food, as listed in your quote"
+   ],
+   "good_to_know": "If snow closes the Tosh road, we stay in Kasol or a nearby village.",
+   "price": null,
+   "image_url": "img/himachal-snow-peaks.jpg",
+   "sort": 40,
+   "published": true
+  },
+  {
+   "id": "1116a8b2-ae95-4305-a3a0-ec51c6b2c8b2",
+   "slug": "kutla-trek",
+   "destination_slug": "kasol-tosh",
+   "days": 2,
+   "name": "Kutla trek from Tosh",
+   "likes": [
+    "hiker",
+    "friends"
+   ],
+   "level": "moderate",
+   "walk": "3 to 5 km uphill from Tosh, 2 to 3 hours",
+   "season": "April to November",
+   "summary": "A forest climb from Tosh to a quiet village on an open meadow.",
+   "steps": [
+    {
+     "text": "Pick-up, a room to freshen up, then the drive to Tosh. See the waterfall and rest for the night.",
+     "title": "Day 1"
+    },
+    {
+     "text": "Climb through forest to Kutla, eat lunch in the meadow, walk back to Tosh and drive down for drop-off.",
+     "title": "Day 2"
+    }
+   ],
+   "includes": [
+    "Pick-up by local cab",
+    "Your room for the night, booked by us",
+    "Itinerary and instructions on WhatsApp",
+    "Food, as listed in your quote"
+   ],
+   "good_to_know": "The path is steep and rocky near the end. Wear shoes with good grip.",
+   "price": null,
+   "image_url": "",
+   "sort": 50,
+   "published": true
+  },
+  {
+   "id": "ac7f1392-16b1-490e-b539-a8410e02927e",
+   "slug": "kheerganga-day-trek",
+   "destination_slug": "kasol-tosh",
+   "days": 2,
+   "name": "Kheerganga trek",
+   "likes": [
+    "hiker",
+    "friends"
+   ],
+   "level": "hard",
+   "walk": "About 12 km each way, a full day",
+   "season": "May, June and September to November",
+   "summary": "The best-known trek in Parvati Valley, up to natural hot springs.",
+   "steps": [
+    {
+     "text": "Pick-up, then drive to a village near the start of the trail. Eat well and sleep early.",
+     "title": "Day 1"
+    },
+    {
+     "text": "Start at first light, walk up through Nakthan to the hot springs, then come back down the same day. Drop-off in the evening.",
+     "title": "Day 2"
+    }
+   ],
+   "includes": [
+    "Pick-up by local cab",
+    "Your room for the night, booked by us",
+    "Itinerary and instructions on WhatsApp",
+    "Food, as listed in your quote"
+   ],
+   "good_to_know": "We do this as a day trek with the night in a village, because overnight camping at Kheerganga has been stopped. We check the forest rules before you go.",
+   "price": null,
+   "image_url": "",
+   "sort": 60,
+   "published": true
+  },
+  {
+   "id": "21c6c4ce-6885-4ce3-b392-2f5e2d70479e",
+   "slug": "manali-temples-town",
+   "destination_slug": "manali",
+   "days": 1,
+   "name": "Hadimba Temple and Old Manali",
+   "likes": [
+    "first",
+    "family",
+    "couple"
+   ],
+   "level": "easy",
+   "walk": "Short walks around town",
+   "season": "All year",
+   "summary": "The classic first day in Manali, at an easy pace for children and grandparents.",
+   "steps": [
+    {
+     "text": "Pick-up, a room to freshen up, then Hadimba Temple in the cedar forest.",
+     "title": "Morning"
+    },
+    {
+     "text": "Vashisht village with its temple and hot springs, then lunch.",
+     "title": "Afternoon"
+    },
+    {
+     "text": "Old Manali and Mall Road, then drop-off.",
+     "title": "Evening"
+    }
+   ],
+   "includes": [
+    "Pick-up by local cab",
+    "A room to freshen up and leave your bags",
+    "Itinerary and instructions on WhatsApp",
+    "Food, as listed in your quote"
+   ],
+   "good_to_know": "",
+   "price": null,
+   "image_url": "",
+   "sort": 70,
+   "published": true
+  },
+  {
+   "id": "57d5145e-4fc1-4e35-8d97-57b8126b6a59",
+   "slug": "atal-tunnel-sissu",
+   "destination_slug": "manali",
+   "days": 1,
+   "name": "Atal Tunnel and Sissu",
+   "likes": [
+    "first",
+    "family",
+    "couple",
+    "friends"
+   ],
+   "level": "easy",
+   "walk": "Very little walking",
+   "season": "All year, if the road is open",
+   "summary": "Drive through the mountain into Lahaul and see a completely different valley on the other side.",
+   "steps": [
+    {
+     "text": "Pick-up, a room to freshen up, then the drive through the Atal Tunnel.",
+     "title": "Morning"
+    },
+    {
+     "text": "Sissu lake and waterfall views, with snow in winter.",
+     "title": "Midday"
+    },
+    {
+     "text": "A stop at Solang Valley on the way back, then drop-off.",
+     "title": "Afternoon"
+    }
+   ],
+   "includes": [
+    "Pick-up by local cab",
+    "A room to freshen up and leave your bags",
+    "Itinerary and instructions on WhatsApp",
+    "Food, as listed in your quote"
+   ],
+   "good_to_know": "Heavy snow can close the tunnel road. If it does, we go to Solang or Naggar instead.",
+   "price": null,
+   "image_url": "",
+   "sort": 80,
+   "published": true
+  },
+  {
+   "id": "1d88188a-6a3a-40b8-990a-545bc5284473",
+   "slug": "jogini-waterfall",
+   "destination_slug": "manali",
+   "days": 1,
+   "name": "Jogini waterfall walk",
+   "likes": [
+    "hiker",
+    "family",
+    "friends"
+   ],
+   "level": "easy",
+   "walk": "About 3 km from Vashisht, 4 to 6 hours in all",
+   "season": "March to June and September to November",
+   "summary": "A good first hike: village paths, orchards and a tall waterfall at the end.",
+   "steps": [
+    {
+     "text": "Pick-up, a room to freshen up, then the drive to Vashisht.",
+     "title": "Morning"
+    },
+    {
+     "text": "Walk to Jogini waterfall and rest there.",
+     "title": "Midday"
+    },
+    {
+     "text": "Walk back to Vashisht for a late lunch and the hot springs, then drop-off.",
+     "title": "Afternoon"
+    }
+   ],
+   "includes": [
+    "Pick-up by local cab",
+    "A room to freshen up and leave your bags",
+    "Itinerary and instructions on WhatsApp",
+    "Food, as listed in your quote"
+   ],
+   "good_to_know": "Rocks near the waterfall are slippery. Stay back from the pool.",
+   "price": null,
+   "image_url": "",
+   "sort": 90,
+   "published": true
+  },
+  {
+   "id": "4ae4e98b-7b2f-443c-85ed-85ad923ed0de",
+   "slug": "old-manali-cafe-day",
+   "destination_slug": "manali",
+   "days": 1,
+   "name": "Old Manali café hopping",
+   "likes": [
+    "cafe",
+    "couple",
+    "friends"
+   ],
+   "level": "easy",
+   "walk": "Short uphill lanes",
+   "season": "All year",
+   "summary": "Cafés, bakeries, live music and small shops across the river from town.",
+   "steps": [
+    {
+     "text": "Pick-up, a room to freshen up, then breakfast in Old Manali.",
+     "title": "Morning"
+    },
+    {
+     "text": "Walk the lanes, see the Manu Temple and stop at a café by the river.",
+     "title": "Afternoon"
+    },
+    {
+     "text": "Dinner with music, then drop-off.",
+     "title": "Evening"
+    }
+   ],
+   "includes": [
+    "Pick-up by local cab",
+    "A room to freshen up and leave your bags",
+    "Itinerary and instructions on WhatsApp"
+   ],
+   "good_to_know": "You pay the cafés directly. Some close in deep winter.",
+   "price": null,
+   "image_url": "",
+   "sort": 100,
+   "published": true
+  },
+  {
+   "id": "2608e02a-74a6-4c0a-88c9-57d8b7ba449b",
+   "slug": "manali-family-solang",
+   "destination_slug": "manali",
+   "days": 2,
+   "name": "Manali and Solang for families",
+   "likes": [
+    "first",
+    "family"
+   ],
+   "level": "easy",
+   "walk": "Short walks, plus activities you choose",
+   "season": "All year",
+   "summary": "One day for temples and town, one day for fun in the snow or on the grass.",
+   "steps": [
+    {
+     "text": "Pick-up and a room to rest. Hadimba Temple, Vashisht and Mall Road.",
+     "title": "Day 1"
+    },
+    {
+     "text": "Solang Valley for the ropeway, snow play or paragliding, then drop-off.",
+     "title": "Day 2"
+    }
+   ],
+   "includes": [
+    "Pick-up by local cab",
+    "Your room for the night, booked by us",
+    "Itinerary and instructions on WhatsApp",
+    "Food, as listed in your quote"
+   ],
+   "good_to_know": "You pay for rides and activities separately, so you only pay for the ones you want.",
+   "price": null,
+   "image_url": "",
+   "sort": 110,
+   "published": true
+  },
+  {
+   "id": "2a7e5ccd-3d5a-4719-9541-b0015c4ba789",
+   "slug": "sissu-solang-two-days",
+   "destination_slug": "manali",
+   "days": 2,
+   "name": "Sissu, Solang and Old Manali",
+   "likes": [
+    "couple",
+    "friends",
+    "cafe"
+   ],
+   "level": "easy",
+   "walk": "Very little walking",
+   "season": "All year, if the road is open",
+   "summary": "Big mountain views by day and cafés in the evening.",
+   "steps": [
+    {
+     "text": "Pick-up and a room to freshen up. Solang Valley, then an evening in Old Manali.",
+     "title": "Day 1"
+    },
+    {
+     "text": "Through the Atal Tunnel to Sissu, lunch in Lahaul, then back for drop-off.",
+     "title": "Day 2"
+    }
+   ],
+   "includes": [
+    "Pick-up by local cab",
+    "Your room for the night, booked by us",
+    "Itinerary and instructions on WhatsApp",
+    "Food, as listed in your quote"
+   ],
+   "good_to_know": "Heavy snow can close the tunnel road. If it does, we go to Naggar instead.",
+   "price": null,
+   "image_url": "",
+   "sort": 120,
+   "published": true
+  },
+  {
+   "id": "4e54f6f8-19f9-4293-bb63-3bc3f0d1b1c6",
+   "slug": "lamadugh-trek",
+   "destination_slug": "manali",
+   "days": 2,
+   "name": "Lamadugh meadow trek",
+   "likes": [
+    "hiker"
+   ],
+   "level": "hard",
+   "walk": "About 17 km in all, a full day",
+   "season": "May, June and September to November",
+   "summary": "A long forest climb from Manali to a high open meadow, away from the crowds.",
+   "steps": [
+    {
+     "text": "Pick-up and a room to rest. An easy evening in Old Manali to get used to the height.",
+     "title": "Day 1"
+    },
+    {
+     "text": "Start early, climb through cedar forest to the meadow, then walk back down for drop-off.",
+     "title": "Day 2"
+    }
+   ],
+   "includes": [
+    "Pick-up by local cab",
+    "Your room for the night, booked by us",
+    "Itinerary and instructions on WhatsApp",
+    "Food, as listed in your quote"
+   ],
+   "good_to_know": "Only for people who already hike. We recommend a guide, because the path is easy to lose.",
+   "price": null,
+   "image_url": "",
+   "sort": 130,
+   "published": true
   }
  ]
 }
