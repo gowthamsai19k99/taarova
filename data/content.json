@@ -947,7 +947,9 @@
    "cinema_couple_price": 1999,
    "accounts_open": false,
    "guide_free_from": 8,
-   "guide_price": null
+   "guide_price": null,
+   "opening_url": "img/opening-wide.mp4",
+   "opening_tall_url": "img/opening-tall.mp4"
   }
  ],
  "plans": [
