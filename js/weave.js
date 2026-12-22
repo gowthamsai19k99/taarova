@@ -31,7 +31,7 @@ export function ridge(fill, back) {
   return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMax slice" shape-rendering="crispEdges">${range(W, H, 2, far, back)}${range(W, H, 2, near, fill)}</svg>`;
 }
 
-const FLIP = [[[13, 19], [32, 30]], [[16, 30], [35, 19]]];
+const FLIP = [[[14, 19], [32, 30]], [[16, 30], [34, 19]]];
 export function weave(slug = '') {
   const k = LOOK.findIndex(([re]) => re.test(slug));
   const [, name, sky, main] = LOOK[k] || [0, 'tree', '#cfe4f3', '#0f5b4f'];

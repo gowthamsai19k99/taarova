@@ -1,5 +1,5 @@
-import { SUPABASE_URL, SUPABASE_KEY } from './config.js';
-import { artFor } from './scenes.js';
+import { SUPABASE_URL, SUPABASE_KEY } from './config.js?v=2';
+import { weave } from './weave.js?v=2';
 
 export const sb = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
 // Trips and photos load through a client with no login, so a slow login check can never hold up the page.
@@ -16,7 +16,7 @@ export const STATUS = { new: 'Received', quoted: 'Quote sent', confirmed: 'Confi
 export const safeUrl = u => /^img\/[\w.-]+$/.test(u || '') || /^(https:\/\/|http:\/\/localhost:)[^\s"'<>]+$/.test(u || '') ? u : '';
 export const pic = (x, eager) => {
   const u = safeUrl(x.image_url);
-  return u ? `<img src="${esc(u)}" alt="${esc(x.name || x.caption)}"${eager ? '' : ' loading="lazy"'}>` : artFor(x.slug);
+  return u ? `<img src="${esc(u)}" alt="${esc(x.name || x.caption)}"${eager ? '' : ' loading="lazy"'}>` : weave(x.slug);
 };
 export const priceText = t => t.price == null ? 'Price on request' : `From <b>${inr(t.price)}</b> per ${esc(t.price_unit)}`;
 export const plural = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`;
@@ -50,13 +50,13 @@ export const isAdmin = async () => {
   return !!data;
 };
 
-const LOGO = '<svg width="28" height="28" viewBox="0 0 30 30" aria-hidden="true"><path d="M2 26 11 11l5 8 4-6 8 13Z" fill="#fff"/><path d="M22 3l1.2 2.8L26 7l-2.8 1.2L22 11l-1.2-2.8L18 7l2.8-1.2Z" fill="#ef3b55"/></svg>Taarova';
+const LOGO = '<svg width="28" height="28" viewBox="0 0 30 30" aria-hidden="true"><path d="M2 26 11 11l5 8 4-6 8 13Z" fill="currentColor"/><path d="M22 3l1.2 2.8L26 7l-2.8 1.2L22 11l-1.2-2.8L18 7l2.8-1.2Z" fill="#ef3b55"/></svg>Taarova';
 
 export function shell(user) {
   $('nav').innerHTML = `<a class="logo" href="index.html">${LOGO}</a>
     <div class="menu" id="menu">
-      <a href="index.html#destinations">Destinations</a><a href="index.html#trips">Trips</a>
-      <a href="index.html#experiences">Experiences</a><a href="index.html#cinema">Cinema nights</a><a href="index.html#gallery">Photos</a>
+      <a href="index.html#trips">Trips</a><a href="index.html#ride">Cars and stays</a>
+      <a href="index.html#experiences">Things to do</a><a href="index.html#cinema">Cinema nights</a><a href="index.html#gallery">Photos</a>
     </div>
     <a class="login" href="account.html">${user ? 'My trips' : 'Log in'}</a>
     <a class="btn red plan" href="index.html#enquire">Plan my trip</a>
