@@ -18,8 +18,8 @@
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Manrope:wght@400..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=17">
-<link rel="stylesheet" href="css/gatherings.css?v=17">
+<link rel="stylesheet" href="css/site.css?v=18">
+<link rel="stylesheet" href="css/gatherings.css?v=18">
 </head>
 <body>
 <nav id="nav" class="over" aria-label="Main"></nav>
@@ -35,12 +35,17 @@
     <a class="explore" href="#trips">Scroll to explore<svg width="22" height="12" viewBox="0 0 22 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 1l10 10L21 1"/></svg></a></div>
   </div>
 </header>
-<div class="jump" id="jump" role="navigation" aria-label="Places"></div>
+<div class="placebar" id="places" role="navigation" aria-label="Places"></div>
 
 <main>
 <section class="band" id="next" hidden><div class="wrap">
   <div class="head"><h2>Next group trips</h2><p class="soft">Join a group on a fixed date. Places are limited, and yours is booked once we confirm it with you.</p></div>
   <div id="next-list"></div>
+</div></section>
+
+<section class="band packs" id="packages"><div class="wrap">
+  <div class="head"><h2>Choose your trip</h2><p class="soft">Open one to see the photos, the full itinerary and the price for your group.</p><a class="btn line" id="rail-all" href="packages.html">See all trips</a></div>
+  <div class="rail" id="rail"></div>
 </div></section>
 
 <section class="choose" id="trips" data-on="kasol"><div class="wrap">
@@ -55,17 +60,6 @@
   <div class="world" id="yatras" hidden><div class="intro"><h3>Do Dham and Char Dham</h3><p>Two yatras from Haridwar. The temples close for winter and open again in spring, so look through the plans now.</p></div>
     <div class="yatras" id="yatra-grid"></div></div>
 </div></section>
-
-<section class="gx-teaser" id="gatherings">
-  <div class="gx-teaser-pic"><img src="img/bonfire-sparks.jpg" alt="People sitting around a bonfire as sparks fly up" loading="lazy"></div>
-  <div class="gx-teaser-txt">
-    <span class="gx-soon">Coming soon</span>
-    <h2>Taarova Gatherings</h2>
-    <p class="serif">Some journeys are about places. Others are about the people and moments you discover along the way.</p>
-    <p>Mountain music, unexpected performances and shared tables. It's an idea we're working on, and nothing is open to book yet.</p>
-    <a class="btn line" href="gatherings.html">See what we're imagining</a>
-  </div>
-</section>
 
 <section class="night" id="experiences">
   <div class="dusk" id="dusk" aria-hidden="true"></div>
@@ -89,8 +83,19 @@
   <div class="dawn" id="dawn" aria-hidden="true"></div>
 </section>
 
+<section class="gx-teaser" id="gatherings">
+  <div class="gx-teaser-pic"><img src="img/bonfire-sparks.jpg" alt="People sitting around a bonfire as sparks fly up" loading="lazy"></div>
+  <div class="gx-teaser-txt">
+    <span class="gx-soon">Coming soon</span>
+    <h2>Taarova Gatherings</h2>
+    <p class="serif">Some journeys are about places. Others are about the people and moments you discover along the way.</p>
+    <p>Mountain music, unexpected performances and shared tables. It's an idea we're working on, and nothing is open to book yet.</p>
+    <a class="btn line" href="gatherings.html">See what we're imagining</a>
+  </div>
+</section>
+
 <section class="band" id="plan"><div class="wrap">
-  <div class="head"><h2>All day plans</h2><p class="soft">Every day trip and trek, written out day by day. Choose one, then add a guide or extras.</p></div>
+  <div class="head"><h2>All day plans</h2><p class="soft">Every day trip and trek, written out day by day. Choose one, then hire a guide or add extras.</p></div>
   <div id="planner"></div>
 </div></section>
 
@@ -156,6 +161,6 @@
 </main>
 <footer id="footer"></footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4/dist/umd/supabase.js" integrity="sha384-sLWJsCmP+Z4Qn+HgF7Hi64Djta4fZMu0fcgi3uUL3GFV/ubx2G86LPOuMf7+ZIyX" crossorigin="anonymous"></script>
-<script type="module" src="js/home.js?v=17"></script>
+<script type="module" src="js/home.js?v=18"></script>
 </body>
 </html>
