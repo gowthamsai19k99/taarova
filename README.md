@@ -71,3 +71,7 @@ Use `admin.html`. Photos are made smaller automatically before upload. Without a
 - Only people listed in `public.admins` can change content, upload photos or read all enquiries.
 - If you change the Supabase project, change its address in the `Content-Security-Policy` line of each page too.
 - Enquiries are limited to 5 an hour per phone number and 60 an hour in total.
+
+## WhatsApp chat
+
+The green button opens a short chat (`js/chat.js`) that asks for the place, kind of trip, people, dates and starting city, then writes a message the visitor can change. Nothing is saved or sent until they press send in WhatsApp. The places come from **Destinations** in Admin and the number from **Website details**.
