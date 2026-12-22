@@ -565,16 +565,17 @@
    ],
    "image_url": "",
    "sort": 10,
-   "published": true
+   "published": true,
+   "price_unit": "person"
   },
   {
    "id": "7c7ace63-acf8-4d24-af27-37a0b8e835e7",
    "slug": "bonfire-night",
    "destination_slug": "kasol-tosh",
-   "name": "Bonfire and music night",
-   "place": "Tosh and Kasol",
+   "name": "Bonfire night",
+   "place": "Kasol, Tosh and Manali",
    "duration": "3 hours, evening",
-   "price": 499,
+   "price": 900,
    "price_note": "",
    "tags": [
     "night",
@@ -582,7 +583,26 @@
    ],
    "image_url": "img/bonfire-sparks.jpg",
    "sort": 20,
-   "published": true
+   "published": true,
+   "price_unit": "group"
+  },
+  {
+   "id": "50feb3b9-0ff8-4dc0-a499-a712708641ee",
+   "slug": "live-music-night",
+   "destination_slug": "kasol-tosh",
+   "name": "Live music night",
+   "place": "Kasol, Tosh and Manali",
+   "duration": "2 to 3 hours, evening",
+   "price": null,
+   "price_note": "Price on request",
+   "tags": [
+    "night",
+    "group"
+   ],
+   "image_url": "",
+   "sort": 25,
+   "published": true,
+   "price_unit": "person"
   },
   {
    "id": "925275f4-af48-4984-a06c-0c82b9144d40",
@@ -599,7 +619,8 @@
    ],
    "image_url": "img/badrinath-night.jpg",
    "sort": 30,
-   "published": true
+   "published": true,
+   "price_unit": "person"
   },
   {
    "id": "694c8f3b-f95c-4840-bb50-86c7a511ac64",
@@ -615,7 +636,8 @@
    ],
    "image_url": "img/dhari-devi-temple.jpg",
    "sort": 40,
-   "published": true
+   "published": true,
+   "price_unit": "person"
   },
   {
    "id": "39d9819d-3fb9-40cd-9842-022d164d9779",
@@ -631,7 +653,8 @@
    ],
    "image_url": "img/night-sky-ridge.jpg",
    "sort": 50,
-   "published": true
+   "published": true,
+   "price_unit": "person"
   },
   {
    "id": "8c0ec3ad-deeb-4bef-8c06-acc4435518ff",
@@ -648,7 +671,8 @@
    ],
    "image_url": "",
    "sort": 60,
-   "published": true
+   "published": true,
+   "price_unit": "person"
   },
   {
    "id": "ac29f0a9-1dcf-484e-9999-01a5e4b8d1c2",
@@ -664,7 +688,8 @@
    ],
    "image_url": "",
    "sort": 70,
-   "published": true
+   "published": true,
+   "price_unit": "person"
   },
   {
    "id": "b0de6e9e-9d3f-41d3-a93d-a873084af9bd",
@@ -680,7 +705,8 @@
    ],
    "image_url": "img/clip-camp-cooking.jpg",
    "sort": 80,
-   "published": true
+   "published": true,
+   "price_unit": "person"
   },
   {
    "id": "118602c8-b788-4d5a-a705-c6eb334b5c21",
@@ -696,7 +722,25 @@
    ],
    "image_url": "",
    "sort": 90,
-   "published": true
+   "published": true,
+   "price_unit": "person"
+  },
+  {
+   "id": "342ac3e2-dd53-4bfa-b71b-ee0527a0354c",
+   "slug": "kutla-day-walk",
+   "destination_slug": "kasol-tosh",
+   "name": "Kutla trek",
+   "place": "From Tosh",
+   "duration": "Adds 1 day, April to November",
+   "price": null,
+   "price_note": "Price on request",
+   "tags": [
+    "adventure"
+   ],
+   "image_url": "img/kutla-trail-rock.jpg",
+   "sort": 95,
+   "published": true,
+   "price_unit": "person"
   },
   {
    "id": "247a7e0b-4104-4345-8d10-573483c16557",
@@ -712,7 +756,8 @@
    ],
    "image_url": "img/clip-stream-bridge.jpg",
    "sort": 100,
-   "published": true
+   "published": true,
+   "price_unit": "person"
   }
  ],
  "gallery": [
@@ -999,7 +1044,13 @@
    "image_url": "img/manikaran-dusk.jpg",
    "sort": 10,
    "published": true,
-   "video_url": ""
+   "video_url": "",
+   "extras": [
+    "cinema-under-the-stars",
+    "bonfire-night",
+    "live-music-night"
+   ],
+   "bookable": true
   },
   {
    "id": "fc3fc1dd-41ec-443b-8b7c-3dd7a10cf38b",
@@ -1041,7 +1092,13 @@
    "image_url": "img/clip-kasol-river.jpg",
    "sort": 20,
    "published": true,
-   "video_url": "img/clip-kasol-river.mp4"
+   "video_url": "img/clip-kasol-river.mp4",
+   "extras": [
+    "cinema-under-the-stars",
+    "bonfire-night",
+    "live-music-night"
+   ],
+   "bookable": true
   },
   {
    "id": "a86a69ea-ae53-4796-b5d0-548efc6de5ea",
@@ -1090,7 +1147,13 @@
    "image_url": "img/stream-cafe.jpg",
    "sort": 30,
    "published": true,
-   "video_url": "img/clip-stream-bridge.mp4"
+   "video_url": "img/clip-stream-bridge.mp4",
+   "extras": [
+    "bonfire-night",
+    "live-music-night",
+    "pahadi-cooking"
+   ],
+   "bookable": true
   },
   {
    "id": "e4e67382-83a5-40e5-bf81-bd25e07f3498",
@@ -1131,7 +1194,16 @@
    "image_url": "img/tosh-cafe-view.jpg",
    "sort": 40,
    "published": true,
-   "video_url": ""
+   "video_url": "",
+   "extras": [
+    "cinema-under-the-stars",
+    "bonfire-night",
+    "live-music-night",
+    "pahadi-cooking",
+    "kutla-day-walk",
+    "village-walk"
+   ],
+   "bookable": true
   },
   {
    "id": "1116a8b2-ae95-4305-a3a0-ec51c6b2c8b2",
@@ -1169,10 +1241,17 @@
    "image_url": "img/kutla-trail-rock.jpg",
    "sort": 50,
    "published": true,
-   "video_url": "img/clip-forest-trail.mp4"
+   "video_url": "img/clip-forest-trail.mp4",
+   "extras": [
+    "bonfire-night",
+    "live-music-night",
+    "pahadi-cooking",
+    "village-walk"
+   ],
+   "bookable": true
   },
   {
-   "id": "c609e382-8ce0-4f56-a971-e4edb4a46cd5",
+   "id": "635dd833-f90b-4cb4-80f4-ea6b8a8a7fdc",
    "slug": "kutla-camping",
    "destination_slug": "kasol-tosh",
    "days": 2,
@@ -1208,7 +1287,12 @@
    "image_url": "img/clip-kutla-camp.jpg",
    "sort": 55,
    "published": true,
-   "video_url": "img/clip-kutla-camp.mp4"
+   "video_url": "img/clip-kutla-camp.mp4",
+   "extras": [
+    "pahadi-cooking",
+    "village-walk"
+   ],
+   "bookable": true
   },
   {
    "id": "ac7f1392-16b1-490e-b539-a8410e02927e",
@@ -1246,7 +1330,70 @@
    "image_url": "",
    "sort": 60,
    "published": true,
-   "video_url": ""
+   "video_url": "",
+   "extras": [
+    "bonfire-night",
+    "live-music-night",
+    "village-walk"
+   ],
+   "bookable": false
+  },
+  {
+   "id": "258874e9-eaeb-43cd-b193-240ae3f735c8",
+   "slug": "sar-pass-trek",
+   "destination_slug": "kasol-tosh",
+   "days": 5,
+   "name": "Sar Pass trek",
+   "likes": [
+    "hiker",
+    "friends",
+    "solo"
+   ],
+   "level": "hard",
+   "walk": "Several hours uphill most days, up to about 4,200 m",
+   "season": "May, June, September and October",
+   "summary": "Five days on foot from Kasol, through forest and high meadows and over a snowy pass.",
+   "steps": [
+    {
+     "title": "Day 1",
+     "text": "Meet in Kasol, check your gear and walk up through the forest to Grahan village."
+    },
+    {
+     "title": "Day 2",
+     "text": "Climb from Grahan to the meadow camp at Min Thach."
+    },
+    {
+     "title": "Day 3",
+     "text": "A short, steep climb to the high camp at Nagaru. Rest early for the pass."
+    },
+    {
+     "title": "Day 4",
+     "text": "Start before sunrise, cross Sar Pass and come down to the camp at Biskeri."
+    },
+    {
+     "title": "Day 5",
+     "text": "Walk down to Barshaini, then take the cab back to Kasol."
+    }
+   ],
+   "includes": [
+    "A local trek guide for all five days",
+    "Tents, sleeping bags and mats",
+    "Cab from Barshaini back to Kasol",
+    "Itinerary and packing list on WhatsApp",
+    "Food, as listed in your quote"
+   ],
+   "good_to_know": "This is a high, cold trek for fit walkers. We check permits, weather and snow before you pay, and the guide may change the route or turn back. Tell us about any health condition first.",
+   "price": null,
+   "image_url": "",
+   "sort": 65,
+   "video_url": "",
+   "published": true,
+   "extras": [
+    "cinema-under-the-stars",
+    "bonfire-night",
+    "live-music-night"
+   ],
+   "bookable": false
   },
   {
    "id": "21c6c4ce-6885-4ce3-b392-2f5e2d70479e",
@@ -1289,7 +1436,15 @@
    "image_url": "",
    "sort": 70,
    "published": true,
-   "video_url": ""
+   "video_url": "",
+   "extras": [
+    "cinema-under-the-stars",
+    "bonfire-night",
+    "live-music-night",
+    "stargazing",
+    "paragliding"
+   ],
+   "bookable": true
   },
   {
    "id": "57d5145e-4fc1-4e35-8d97-57b8126b6a59",
@@ -1333,7 +1488,14 @@
    "image_url": "",
    "sort": 80,
    "published": true,
-   "video_url": ""
+   "video_url": "",
+   "extras": [
+    "cinema-under-the-stars",
+    "bonfire-night",
+    "live-music-night",
+    "stargazing"
+   ],
+   "bookable": true
   },
   {
    "id": "1d88188a-6a3a-40b8-990a-545bc5284473",
@@ -1376,7 +1538,14 @@
    "image_url": "",
    "sort": 90,
    "published": true,
-   "video_url": ""
+   "video_url": "",
+   "extras": [
+    "cinema-under-the-stars",
+    "bonfire-night",
+    "cafe-trail",
+    "paragliding"
+   ],
+   "bookable": true
   },
   {
    "id": "4ae4e98b-7b2f-443c-85ed-85ad923ed0de",
@@ -1418,7 +1587,14 @@
    "image_url": "",
    "sort": 100,
    "published": true,
-   "video_url": ""
+   "video_url": "",
+   "extras": [
+    "cinema-under-the-stars",
+    "bonfire-night",
+    "live-music-night",
+    "paragliding"
+   ],
+   "bookable": true
   },
   {
    "id": "2608e02a-74a6-4c0a-88c9-57d8b7ba449b",
@@ -1455,7 +1631,15 @@
    "image_url": "",
    "sort": 110,
    "published": true,
-   "video_url": ""
+   "video_url": "",
+   "extras": [
+    "cinema-under-the-stars",
+    "bonfire-night",
+    "stargazing",
+    "snow-walk",
+    "paragliding"
+   ],
+   "bookable": true
   },
   {
    "id": "2a7e5ccd-3d5a-4719-9541-b0015c4ba789",
@@ -1494,7 +1678,16 @@
    "image_url": "",
    "sort": 120,
    "published": true,
-   "video_url": ""
+   "video_url": "",
+   "extras": [
+    "cinema-under-the-stars",
+    "bonfire-night",
+    "live-music-night",
+    "stargazing",
+    "snow-walk",
+    "paragliding"
+   ],
+   "bookable": true
   },
   {
    "id": "4e54f6f8-19f9-4293-bb63-3bc3f0d1b1c6",
@@ -1530,7 +1723,13 @@
    "image_url": "",
    "sort": 130,
    "published": true,
-   "video_url": ""
+   "video_url": "",
+   "extras": [
+    "bonfire-night",
+    "cafe-trail",
+    "paragliding"
+   ],
+   "bookable": true
   }
  ]
 }
