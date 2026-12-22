@@ -1,4 +1,4 @@
-import { $, esc, inr, pic, priceText, tripUrl, plural, loadContent, getUser, shell, footer, enquiryForm } from './common.js?v=6';
+import { $, esc, inr, pic, priceText, tripUrl, plural, loadContent, getUser, shell, footer, enquiryForm } from './common.js?v=7';
 
 shell(null);
 const [c, user] = await Promise.all([loadContent(), getUser()]);

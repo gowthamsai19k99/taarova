@@ -1,4 +1,4 @@
-import { sb, $, esc, inr, pic, safeUrl, MONTHS, WHO, TAGS, LIKES, LEVELS, STATUS, plural, getUser, isAdmin } from './common.js?v=6';
+import { sb, $, esc, inr, pic, safeUrl, MONTHS, WHO, TAGS, LIKES, LEVELS, STATUS, plural, getUser, isAdmin } from './common.js?v=7';
 
 // The database checks admin rights on every read and write. This page only decides what to show.
 const main = $('main');
@@ -22,7 +22,7 @@ const KINDS = {
     ['name', 'Name', 'text', 1], PHOTO, ['price', 'Price in ₹ (empty shows the note)', 'int'], ['price_note', 'Note when there is no price', 'text'], ['destination_slug', 'Destination', 'select', dests],
     ['place', 'Place', 'text'], ['duration', 'Duration', 'text'], SORT, ['tags', 'Filters', 'checks', TAGS], LIVE] },
   destinations: { one: 'destination', title: 'Destinations', sub: d => d.tagline, fields: () => [['name', 'Name', 'text', 1], PHOTO, ['tagline', 'Short description', 'area'], SORT, LIVE] },
-  gallery: { one: 'photo', title: 'Photos', sub: g => /\.mp4$/i.test(g.image_url) ? 'Video' : ({ square: 'Square', tall: 'Tall', wide: 'Wide' })[g.shape], fields: () => [['image_url', 'Photo or short MP4 video', 'image', 1, 'image/jpeg,image/png,image/webp,video/mp4'], ['caption', 'Caption', 'text', 1], ['shape', 'Shape', 'select', { square: 'Square', tall: 'Tall', wide: 'Wide' }], ['cover', 'Place in the homepage collage, 1 to 6 (empty means none)', 'int'], SORT, LIVE] },
+  gallery: { one: 'photo', title: 'Photos', sub: g => /\.mp4$/i.test(g.image_url) ? 'Video' : ({ square: 'Square', tall: 'Tall', wide: 'Wide' })[g.shape], fields: () => [['image_url', 'Photo or short MP4 video', 'image', 1, 'image/jpeg,image/png,image/webp,video/mp4'], ['caption', 'Caption', 'text', 1], ['shape', 'Shape', 'select', { square: 'Square', tall: 'Tall', wide: 'Wide' }], ['cover', 'Opening photo: type 1 to fill the top of the homepage with this photo. Use a wide, sharp one', 'int'], SORT, LIVE] },
   site_settings: { title: 'Website details', fields: () => [
     ['whatsapp', 'WhatsApp number with country code, digits only (919876543210)', 'text'], ['instagram', 'Instagram name', 'text'], ['email', 'Public email', 'text'], ['hero_title', 'Homepage headline', 'text', 1], ['hero_note', 'Line under the headline', 'text'],
     ['hero_media_url', 'Photo or MP4 video on the cinema screen', 'image'], ['hero_poster_url', 'Still picture shown while the video loads', 'image'], ['cinema_price', 'Cinema seat price in ₹', 'int'], ['cinema_couple_price', 'Cinema price for two in ₹', 'int'],
@@ -111,16 +111,17 @@ const read = ([key, , type]) => {
 };
 
 // Phone photos are large, so they are made smaller before upload.
-async function shrink(file) {
+async function shrink(file, most) {
   if (!file.type.startsWith('image/')) return file;
   const img = await createImageBitmap(file).catch(() => { throw new Error('This picture can\'t be read. Save it as JPG and try again.'); });
-  const k = Math.min(1, 1800 / Math.max(img.width, img.height));
+  const k = Math.min(1, most / Math.max(img.width, img.height));
   const c = Object.assign(document.createElement('canvas'), { width: Math.round(img.width * k), height: Math.round(img.height * k) });
   const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(img, 0, 0, c.width, c.height);
   return new Promise(r => c.toBlob(r, 'image/jpeg', .84));
 }
 async function upload(file) {
-  const blob = await shrink(file);
+  // The opening photo fills the whole screen, so it stays larger.
+  const blob = await shrink(file, $('x-cover')?.value === '1' ? 2880 : 1800);
   if (blob.size > 20 * 1024 * 1024) throw new Error('This file is over 20 MB.');
   const name = crypto.randomUUID() + (blob.type === 'video/mp4' ? '.mp4' : '.jpg');
   const { error } = await sb.storage.from('photos').upload(name, blob, { contentType: blob.type, cacheControl: '31536000' });
@@ -157,7 +158,7 @@ function editor(el, tab, row, done, cancel) {
     e.preventDefault();
     const data = Object.fromEntries(fields.map(f => [f[0], read(f)]));
     if (tab === 'gallery' && !data.image_url) return say('Choose a photo or video first.');
-    if (tab === 'gallery' && data.cover != null && (data.cover < 1 || data.cover > 6)) return say('The collage place must be from 1 to 6.');
+    if (tab === 'gallery' && data.cover != null && (data.cover < 1 || data.cover > 6)) return say('Type 1 for the opening photo, or leave that box empty.');
     if (tab === 'site_settings') {
       data.whatsapp = data.whatsapp.replace(/\D/g, '');
       if (data.whatsapp && data.whatsapp.length < 11) return say('Add the country code to the WhatsApp number, for example 91 for India.');

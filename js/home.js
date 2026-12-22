@@ -1,31 +1,34 @@
-import { $, esc, inr, pic, priceText, tripUrl, safeUrl, plural, MONTHS, WHO, TAGS, loadContent, getUser, shell, footer, enquiryForm, isClip, clip, playClips } from './common.js?v=6';
-import { horizon, ridges } from './peaks.js?v=6';
-import { planner, planName } from './plan.js?v=6';
+import { $, esc, inr, pic, priceText, tripUrl, safeUrl, plural, MONTHS, WHO, TAGS, loadContent, getUser, shell, footer, enquiryForm, isClip, clip, playClips } from './common.js?v=7';
+import { horizon, ridges } from './peaks.js?v=7';
+import { planner, planName } from './plan.js?v=7';
 
 // On the homepage itself, menu links scroll instead of loading the page again.
-const nav = user => { shell(user); here($('nav')); };
+const nav = user => { shell(user); here($('nav')); paint(); };
+// The menu is clear over the opening photo and turns white once the visitor scrolls or opens it.
+const paint = () => {
+  const over = scrollY < 40 && !$('menu').classList.contains('open');
+  $('nav').classList.toggle('over', over);
+  $('nav').querySelector('.logo img').src = `img/${over ? 'logo-white' : 'logo'}.svg`;
+};
+addEventListener('scroll', paint, { passive: true });
+$('nav').addEventListener('click', paint);
 const here = root => root.querySelectorAll('a[href^="index.html#"]').forEach(a => a.setAttribute('href', a.getAttribute('href').slice(10)));
 
 nav(null);
 $('horizon').innerHTML = horizon();
+// The mountain line draws itself when the visitor reaches it.
+new IntersectionObserver((es, o) => { if (es.some(e => e.isIntersecting)) { $('horizon').classList.add('seen'); o.disconnect(); } }, { threshold: .4 }).observe($('horizon'));
 $('dusk').innerHTML = ridges(['#9fb7c9', '#43607c', '#0a1128']);
 $('dawn').innerHTML = ridges(['#1d2c50', '#ffffff']);
 const [c, user] = await Promise.all([loadContent(), getUser()]);
 nav(user);
 const s = c.site_settings[0] || {};
 
-// opening collage: the middle shows a trip that runs this month and has a photo
-const month = new Date().getMonth() + 1;
-const lead = c.trips.find(t => safeUrl(t.image_url) && t.months.includes(month)) || c.trips.find(t => safeUrl(t.image_url)) || c.trips[0];
+// Full-screen opening. The photo given place 1 in admin fills it.
 if (s.hero_title) $('hero-title').innerHTML = s.hero_title.match(/[^.!?]+[.!?]*/g).map(x => `<span>${esc(x.trim())}</span>`).join(' ');
 if (s.hero_note) $('hero-note').textContent = s.hero_note;
-// Photos given a collage place (1 to 6) in admin fill the spots around it. Empty spots use these.
-const SPOTS = [['a', 'kedarnath-temple'], ['b', 'neelkanth-sunrise'], ['c', 'uttarakhand-valley'], ['d', 'himachal-mist-poster'], ['e', 'mountain-homestay'], ['f', 'dhari-devi-temple']]
-  .map(([cls, file], i) => ({ cls, photo: c.gallery.find(g => g.cover === i + 1 && safeUrl(g.image_url) && !isClip(g.image_url)) || { image_url: `img/${file}.jpg`, caption: '' } }));
-const spot = ({ cls, photo }) => `<div class="${cls}">${pic(photo, true)}</div>`;
-$('collage').innerHTML = SPOTS.slice(0, 2).map(spot).join('')
-  + (lead ? `<a class="lead-trip" href="${tripUrl(lead)}">${pic(lead, true)}<span><strong>${esc(lead.name)}</strong><span>${plural(lead.nights, 'night')}${lead.start_city ? ' from ' + esc(lead.start_city) : ''}</span><span class="price">${priceText(lead)}</span><span class="btn gold">See this trip</span></span></a>` : '')
-  + SPOTS.slice(2).map(spot).join('');
+const cover = c.gallery.find(g => g.cover === 1 && safeUrl(g.image_url) && !isClip(g.image_url));
+if (cover && cover.image_url !== $('hero-photo').getAttribute('src')) Object.assign($('hero-photo'), { src: cover.image_url, alt: cover.caption });
 
 // how it works: real plans to pick from, then what a quote covers
 const picks = c.destinations.map(d => (c.plans || []).filter(p => p.destination_slug === d.slug)).filter(a => a.length).flatMap(a => a.slice(0, 2)).slice(0, 4);

@@ -1,4 +1,4 @@
-import { sb, $, esc, inr, STATUS, loadContent, getUser, isAdmin, shell, footer } from './common.js?v=6';
+import { sb, $, esc, inr, STATUS, loadContent, getUser, isAdmin, shell, footer } from './common.js?v=7';
 
 shell(null);
 const settings = (await loadContent()).site_settings[0] || {};
