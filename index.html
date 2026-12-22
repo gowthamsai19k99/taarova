@@ -8,7 +8,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Taarova Himalayan trips</title>
 <meta name="claude:search" content="Homepage of Taarova, a Himalayan travel brand with trips to Kedarnath, Badrinath, Kasol, Tosh, Manali and Ladakh. Visitors see a recommended place first, make their own Kasol, Tosh or Manali trip, read day by day itineraries, swipe through experiences such as a film night, a bonfire and stargazing, open a trip page and send an enquiry. Editorial white and green design with serif headlines, fine mountain line drawings, travel photos and a night section for outdoor cinema. A travel agency or tour operator website.">
-<meta name="description" content="Group and private Himalayan trips: Kedarnath and Badrinath yatra, Kasol and Tosh, Manali and Ladakh, with local drivers and stays.">
+<meta name="description" content="Group and private Himalayan trips: Do Dham and Char Dham yatra, Kasol and Tosh, Manali and Ladakh, with local drivers and stays.">
 <meta property="og:title" content="Taarova Himalayan trips">
 <meta property="og:description" content="Group and private trips in Himachal, Uttarakhand and Ladakh.">
 <meta property="og:type" content="website">
@@ -18,7 +18,7 @@
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Manrope:wght@400..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=11">
+<link rel="stylesheet" href="css/site.css?v=12">
 </head>
 <body>
 <nav id="nav" class="over" aria-label="Main"></nav>
@@ -37,36 +37,29 @@
 
 <main>
 <section class="band place" id="kasol"><div class="wrap">
-  <div class="intro"><h2>Start with Kasol and Tosh</h2><p class="big" data-about></p></div>
-  <div class="picks" data-picks></div>
-  <p class="adds" data-adds></p>
-  <div data-build></div>
+  <div class="intro"><h2>Start with Tosh from Kasol</h2><p class="big" data-about></p></div>
+  <div data-pack></div>
+</div></section>
+
+<section class="band place" id="valley"><div class="wrap">
+  <div class="intro"><h2>Go bigger: the whole valley</h2><p class="big">Kasol, Chalal, Manikaran, Tosh and Kutla in one trip. Choose the days and the places, and the plan changes to fit.</p></div>
+  <div data-pack></div>
 </div></section>
 
 <section class="band place manali" id="manali"><div class="wrap">
-  <div class="split">
-    <div class="intro"><div class="horizon" id="horizon"></div><h2>Or go bigger in Manali</h2><p class="big" data-about></p><p class="adds" data-adds></p></div>
-    <ul class="rows" data-picks></ul>
-  </div>
-  <div data-build></div>
+  <div class="intro two"><div><h2>Or choose Manali</h2><p class="big" data-about></p></div><div class="horizon" id="horizon"></div></div>
+  <div data-pack></div>
 </div></section>
 
-<section class="band" id="plan"><div class="wrap">
-  <div class="head"><h2>Itineraries</h2><p class="soft">Ready-made plans, written out day by day. Choose one, then add a guide, a bonfire or a film night.</p></div>
-  <div id="planner"></div>
-</div></section>
-
-<section class="band" id="trips"><div class="wrap">
-  <div class="head"><h2>Longer trips</h2><p class="soft">Stays, transport and dates planned from start to finish.</p></div>
-  <div class="chips" id="chips" role="group" aria-label="Filter trips"></div>
-  <p class="soft" id="count" role="status"></p>
-  <div class="trips" id="trip-grid"></div>
+<section class="band" id="yatras"><div class="wrap">
+  <div class="head"><h2>Do Dham and Char Dham</h2><p class="soft">Two yatras from Haridwar. The temples close for winter and open again in spring, so look through the plans now.</p></div>
+  <div class="yatras" id="yatra-grid"></div>
 </div></section>
 
 <section class="night" id="experiences">
   <div class="dusk" id="dusk" aria-hidden="true"></div>
   <div class="wrap">
-    <div class="deck-top"><h2>Experiences</h2><div class="deck-go"><button type="button" id="deck-back" aria-label="Previous experience"><svg width="22" height="14" viewBox="0 0 22 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M21 7H1M7 1 1 7l6 6"/></svg></button><button type="button" id="deck-next" aria-label="Next experience"><svg width="22" height="14" viewBox="0 0 22 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 7h20M15 1l6 6-6 6"/></svg></button></div></div>
+    <div class="deck-top"><h2>Featured experiences</h2><div class="deck-go"><button type="button" id="deck-back" aria-label="Previous experience"><svg width="22" height="14" viewBox="0 0 22 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M21 7H1M7 1 1 7l6 6"/></svg></button><button type="button" id="deck-next" aria-label="Next experience"><svg width="22" height="14" viewBox="0 0 22 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 7h20M15 1l6 6-6 6"/></svg></button></div></div>
     <div class="deck-tabs" id="deck-tabs" role="group" aria-label="Choose an experience"></div>
     <div class="deck" id="deck">
       <article class="scene film" id="cinema" data-name="Film night">
@@ -79,10 +72,23 @@
         </div>
       </article>
     </div>
+    <h3 class="more-title">More to add to your trip</h3>
     <ul class="joins" id="night-more"></ul>
   </div>
   <div class="dawn" id="dawn" aria-hidden="true"></div>
 </section>
+
+<section class="band" id="plan"><div class="wrap">
+  <div class="head"><h2>All day plans</h2><p class="soft">Every day trip and trek, written out day by day. Choose one, then add a guide or extras.</p></div>
+  <div id="planner"></div>
+</div></section>
+
+<section class="band" id="trips"><div class="wrap">
+  <div class="head"><h2>Longer trips</h2><p class="soft">Stays, transport and dates planned from start to finish.</p></div>
+  <div class="chips" id="chips" role="group" aria-label="Filter trips"></div>
+  <p class="soft" id="count" role="status"></p>
+  <div class="trips" id="trip-grid"></div>
+</div></section>
 
 <section class="solo" id="solo"><div class="wrap">
   <div class="solo-clip" id="solo-clip"></div>
@@ -134,6 +140,6 @@
 </main>
 <footer id="footer"></footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4/dist/umd/supabase.js" integrity="sha384-sLWJsCmP+Z4Qn+HgF7Hi64Djta4fZMu0fcgi3uUL3GFV/ubx2G86LPOuMf7+ZIyX" crossorigin="anonymous"></script>
-<script type="module" src="js/home.js?v=11"></script>
+<script type="module" src="js/home.js?v=12"></script>
 </body>
 </html>
