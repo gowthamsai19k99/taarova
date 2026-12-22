@@ -1,6 +1,6 @@
-import { SUPABASE_URL, SUPABASE_KEY } from './config.js?v=10';
-import { drawing, skyline } from './peaks.js?v=10';
-import { chat } from './chat.js?v=10';
+import { SUPABASE_URL, SUPABASE_KEY } from './config.js?v=11';
+import { drawing, skyline } from './peaks.js?v=11';
+import { chat } from './chat.js?v=11';
 
 export const sb = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
 // Trips and photos load through a client with no login, so a slow login check can never hold up the page.
@@ -82,11 +82,11 @@ const logo = (file) => `<img src="img/${file}.svg" width="156" height="30" alt="
 export function shell(user) {
   $('nav').innerHTML = `<a class="logo" href="index.html">${logo('logo')}</a>
     <div class="menu" id="menu">
-      <a href="index.html#plan">Day plans</a><a href="index.html#solo">Solo</a><a href="index.html#trips">Trips</a>
-      <a href="index.html#cinema">Cinema nights</a><a href="index.html#gallery">Photos</a><a href="index.html#ride">Cars and stays</a><a href="index.html#experiences">Things to do</a>
+      <a href="index.html#kasol">Kasol and Tosh</a><a href="index.html#manali">Manali</a><a href="index.html#plan">Itineraries</a>
+      <a href="index.html#experiences">Experiences</a><a href="index.html#solo">Solo</a><a href="index.html#gallery">Photos</a><a href="index.html#ride">Cars and stays</a>
     </div>
     <a class="login" href="account.html">${user ? 'My trips' : 'Log in'}</a>
-    <a class="btn red plan" href="index.html#plan">Plan my trip</a>
+    <a class="btn red plan" href="index.html#kasol">Plan my trip</a>
     <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M2 6h18M2 11h18M2 16h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>`;
   const toggle = open => { $('menu').classList.toggle('open', open); $('burger').setAttribute('aria-expanded', open); };
   $('burger').onclick = () => toggle(!$('menu').classList.contains('open'));

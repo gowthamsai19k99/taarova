@@ -1,4 +1,4 @@
-import { names, sb, $, esc, inr, STATUS, loadContent, getUser, isAdmin, shell, footer } from './common.js?v=10';
+import { names, sb, $, esc, inr, STATUS, loadContent, getUser, isAdmin, shell, footer } from './common.js?v=11';
 
 shell(null);
 const content = await loadContent();

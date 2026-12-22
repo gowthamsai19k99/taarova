@@ -1,6 +1,7 @@
-import { names, $, esc, inr, pic, priceText, tripUrl, safeUrl, plural, MONTHS, WHO, TAGS, loadContent, getUser, shell, footer, enquiryForm, isClip, clip, playClips } from './common.js?v=10';
-import { horizon, ridges } from './peaks.js?v=10';
-import { planner, planName } from './plan.js?v=10';
+import { names, $, esc, inr, pic, priceText, tripUrl, safeUrl, plural, WHO, TAGS, LEVELS, loadContent, getUser, shell, footer, enquiryForm, isClip, clip, playClips } from './common.js?v=11';
+import { horizon, ridges } from './peaks.js?v=11';
+import { planner, planName } from './plan.js?v=11';
+import { builder } from './build.js?v=11';
 
 // On the homepage itself, menu links scroll instead of loading the page again.
 const nav = user => { shell(user); here($('nav')); paint(); };
@@ -69,25 +70,18 @@ $('solo-title').hidden = !joins.length;
 $('solo-trips').innerHTML = joins.map(t => `<li><a href="${tripUrl(t)}"><strong>${esc(t.name)}</strong><span>${plural(t.nights, 'night')}</span><span class="price">${priceText(t)}</span></a></li>`).join('');
 
 // trips
-const st = { tag: '', where: '', when: '', who: '' };
-$('s-where').innerHTML += c.destinations.map(d => `<option value="${esc(d.slug)}">${esc(d.name)}</option>`).join('');
-$('s-when').innerHTML += MONTHS.map((m, i) => `<option value="${i + 1}">${m}</option>`).join('');
-$('s-who').innerHTML += Object.entries(WHO).map(([k, v]) => `<option value="${k}">${v}</option>`).join('');
+const st = { tag: '' };
 const used = new Set(c.trips.flatMap(t => t.tags));
 $('chips').innerHTML = [['', 'All'], ...Object.entries(TAGS).filter(([k]) => used.has(k))].map(([k, v]) => `<button data-k="${k}">${v}</button>`).join('');
 function list() {
-  const trips = c.trips.filter(t => (!st.tag || t.tags.includes(st.tag)) && (!st.where || t.destination_slug === st.where) && (!st.who || t.audience.includes(st.who)) && (!st.when || t.months.includes(+st.when)));
-  const filtered = Object.values(st).some(Boolean);
+  const trips = c.trips.filter(t => !st.tag || t.tags.includes(st.tag));
   $('trip-grid').innerHTML = trips.map((t, i) => `<a class="trip${!i && trips.length % 3 === 1 && trips.length > 1 ? ' wide' : ''}" href="${tripUrl(t)}"><div class="pic">${pic(t)}</div>
     <div><h3>${esc(t.name)}</h3><p class="soft">${plural(t.nights, 'night')}${t.start_city ? ' from ' + esc(t.start_city) : ''}</p><p class="soft">${esc(t.dates)}</p><p class="price">${priceText(t)}</p></div></a>`).join('')
-    + `<a class="trip own" href="#enquire" data-item="Custom trip"><h3>${trips.length ? 'Want something else?' : 'No trip matches that yet'}</h3><p>Tell us the place, the dates and your budget. We'll plan a trip around you.</p><span class="btn line">Ask for a custom trip</span></a>`;
-  $('count').innerHTML = `${plural(trips.length, 'trip')}. GST is extra.${filtered ? ' <button class="linkbtn" id="clear">Show all trips</button>' : ''}`;
-  if (filtered) $('clear').onclick = () => { Object.assign(st, { tag: '', where: '', when: '', who: '' }); $('search').reset(); list(); };
+    + `<a class="trip own${trips.length % 3 ? '' : ' across'}" href="#enquire" data-item="Custom trip"><h3>${trips.length ? 'Want something else?' : 'No trip matches that yet'}</h3><p>Tell us the place, the dates and your budget. We'll plan a trip around you.</p><span class="btn line">Ask for a custom trip</span></a>`;
+  $('count').innerHTML = `${plural(trips.length, 'trip')}. GST is extra.`;
   document.querySelectorAll('#chips button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === st.tag));
 }
 $('chips').onclick = e => { const b = e.target.closest('button'); if (b) { st.tag = b.dataset.k; list(); } };
-$('search').onchange = () => { Object.assign(st, { where: $('s-where').value, when: $('s-when').value, who: $('s-who').value }); list(); };
-$('search').onsubmit = e => e.preventDefault();
 
 // Only the bike is a photo of the real vehicle so far. The others show the country they drive through.
 $('ride-grid').innerHTML = [
@@ -97,12 +91,28 @@ $('ride-grid').innerHTML = [
   ['Hotels and homestays', 'From village homes to hotels, to suit your budget.', 'mountain-homestay', 'Ask for a room']
 ].map(([t, p, img, ask]) => `<a href="#enquire" data-item="Custom trip" data-note="I need: ${t}"><span class="pic"><img src="img/${img}.jpg" alt="" loading="lazy"></span><strong>${t}</strong><span class="soft">${p}</span><span class="go">${ask}</span></a>`).join('');
 
-// things to do, split into day and night
-const cost = x => x.price == null ? esc(x.price_note || 'Price on request') : `From <b>${inr(x.price)}</b>${x.price_unit === 'group' ? ' per group' : ''}`;
-const card = x => `<a href="#enquire" data-item="${esc(x.name)}"><div class="pic">${pic(x)}</div><div><h3>${esc(x.name)}</h3><p class="soft">${esc(x.place)}</p><p class="soft">${esc(x.duration)}</p><p class="price">${cost(x)}</p></div></a>`;
+// Experiences: the film night, then every evening with a photo, then the long journeys. Visitors swipe or use the names.
+const cost = x => x.price == null ? esc(x.price_note || 'Price on request') : `From <b>${inr(x.price)}</b>${x.price_unit === 'group' ? ' per group' : ' each'}`;
 const isNight = x => x.tags.includes('night') || /night|evening/i.test(x.name + x.duration);
-$('day-list').innerHTML = c.experiences.filter(x => !isNight(x)).map(card).join('');
-$('night-list').innerHTML = c.experiences.filter(x => isNight(x) && x.slug !== 'cinema-under-the-stars').map(card).join('');
+const evenings = c.experiences.filter(x => isNight(x) && !x.tags.includes('yatra') && x.slug !== 'cinema-under-the-stars');
+const view = x => `<div class="view">${isClip(x.image_url) ? clip(x.image_url, x.name) : pic(x)}</div>`;
+$('deck').insertAdjacentHTML('beforeend', evenings.filter(x => safeUrl(x.image_url)).map(x => `<article class="scene" data-name="${esc(x.name)}">${view(x)}<div class="txt"><h3>${esc(x.name)}</h3>${x.summary ? `<p>${esc(x.summary)}</p>` : ''}
+    <dl class="tiers"><div><dt>Where</dt><dd>${esc(x.place)}</dd></div><div><dt>How long</dt><dd>${esc(x.duration)}</dd></div><div><dt>Price</dt><dd>${cost(x)}</dd></div></dl><a class="btn gold" href="#enquire" data-item="${esc(x.name)}">Ask about this</a></div></article>`).join('')
+  + c.trips.filter(t => t.nights >= 5).map(t => `<article class="scene" data-name="${esc(t.name)}">${view(t)}<div class="txt"><h3>${esc(t.name)}</h3><p>${esc(t.summary)}</p>
+    <dl class="tiers"><div><dt>How long</dt><dd>${plural(t.nights, 'night')}</dd></div><div><dt>When</dt><dd>${esc(t.dates.split(',')[0])}</dd></div><div><dt>Price</dt><dd>${priceText(t)}</dd></div></dl><a class="btn gold" href="${tripUrl(t)}">See the full plan</a></div></article>`).join(''));
+playClips($('deck'));
+$('night-more').innerHTML = evenings.filter(x => !safeUrl(x.image_url)).map(x => `<li><a href="#enquire" data-item="${esc(x.name)}"><strong>${esc(x.name)}</strong><span>${esc(x.summary || x.place)}</span><span class="price">${cost(x)}</span></a></li>`).join('');
+const deck = $('deck'), scenes = [...deck.children];
+let at = 0;
+$('deck-tabs').innerHTML = scenes.map((x, i) => `<button type="button" data-i="${i}">${esc(x.dataset.name)}</button>`).join('');
+const show = i => { at = i; [...$('deck-tabs').children].forEach((b, j) => b.setAttribute('aria-pressed', i === j)); $('deck-back').disabled = !i; $('deck-next').disabled = i === scenes.length - 1; const b = $('deck-tabs').children[i]; $('deck-tabs').scrollTo({ left: b.offsetLeft - 18 }); };
+const go = i => deck.scrollTo({ left: scenes[i].offsetLeft });
+$('deck-tabs').onclick = e => { if (e.target.dataset.i) go(+e.target.dataset.i); };
+$('deck-back').onclick = () => go(Math.max(0, at - 1));
+$('deck-next').onclick = () => go(Math.min(scenes.length - 1, at + 1));
+const watch = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) show(scenes.indexOf(e.target)); }), { root: deck, threshold: .6 });
+scenes.forEach(x => watch.observe(x));
+show(0);
 
 // the cinema screen plays the video chosen in admin
 const media = safeUrl(s.hero_media_url), poster = safeUrl(s.hero_poster_url);
@@ -119,14 +129,31 @@ playClips($('clips'));
 $('gal').innerHTML = c.gallery.filter(g => !isClip(g.image_url)).map(g => `<figure class="${esc(g.shape)}">${pic(g)}<figcaption>${esc(g.caption)}</figcaption></figure>`).join('');
 list();
 enquiryForm($('enquiry'), { items: [...(c.plans || []).filter(p => p.bookable !== false).map(planName), ...[...c.trips, ...c.experiences].map(x => x.name)], settings: s, user });
-const plans = planner(c, s, ({ item, people, party, note }) => {
+const send = ({ item, people, party, note }) => {
   $('e-item').value = item;
   $('e-count').value = people;
   if (party || (people > 1 && $('e-party').value === WHO.solo)) $('e-party').value = WHO[party || 'friends'];
   // Choosing again replaces the last plan and keeps anything the visitor typed.
   $('e-notes').value = [note, ...$('e-notes').value.split('\n').filter(l => !l.startsWith('My plan:') && l !== "I'm travelling solo.")].join('\n').trim();
   $('enq').dispatchEvent(new Event('input'));
-});
+};
+const plans = planner(c, s, send);
+
+// Kasol and Tosh come first, then Manali. Each has its own picks and its own "make your own trip".
+const lv = p => (LEVELS[p.level] || LEVELS.easy)[0].toLowerCase();
+for (const [box, slug] of [['kasol', 'kasol-tosh'], ['manali', 'manali']]) {
+  const d = c.destinations.find(x => x.slug === slug), el = $(box), at = k => el.querySelector(`[data-${k}]`);
+  if (!d) { el.hidden = true; continue; }
+  at('about').textContent = d.about || d.tagline;
+  const picks = (c.plans || []).filter(p => p.destination_slug === slug && p.pick).sort((a, b) => b.days - a.days || a.sort - b.sort);
+  at('picks').innerHTML = (box === 'kasol' ? picks.slice(0, 5) : [...picks].sort((a, b) => a.sort - b.sort)).map(p => box === 'kasol'
+    ? `<a href="#plan" data-open="${esc(p.slug)}">${pic(p)}<span><strong>${esc(p.name)}</strong><span>${plural(p.days, 'day')}, ${lv(p)}</span></span></a>`
+    : `<li><a href="#plan" data-open="${esc(p.slug)}"><strong>${esc(p.name)}</strong><span class="soft">${esc(p.summary)}</span><b>${plural(p.days, 'day')}</b></a></li>`).join('');
+  const adds = c.experiences.filter(x => x.destination_slug === slug && !isNight(x));
+  at('adds').innerHTML = adds.length ? `<b>Add to your trip:</b> ${adds.map(x => `${esc(x.name)} (${x.price == null ? 'price on request' : 'from ' + inr(x.price)})`).join(', ')}` : '';
+  if (d.activities?.length) builder(at('build'), d, send);
+}
+document.addEventListener('click', e => { const a = e.target.closest('[data-open]'); if (a && plans) { e.preventDefault(); plans.open(a.dataset.open); } });
 $('solo-plans').onclick = () => plans?.solo();
 footer(s, { places: names(c.destinations) });
 here($('footer'));

@@ -1,4 +1,4 @@
-import { $, esc, inr, pic, plural, clip, playClips, LIKES, LEVELS } from './common.js?v=10';
+import { $, esc, inr, pic, plural, clip, playClips, LIKES, LEVELS } from './common.js?v=11';
 
 // Pick a place, a style and the days, then a plan. `send` hands the choice to the enquiry form.
 export function planner(c, s, send) {
@@ -89,6 +89,13 @@ export function planner(c, s, send) {
     else (root.querySelector(`[data-k="${k}"][data-v="${CSS.escape(v ?? '')}"]`) || root.querySelector('#p-like button')).focus({ preventScroll: true });
   };
   draw();
-  return { solo() { crowd('solo'); Object.assign(st, { like: 'solo', days: 0 }); draw(); } };
+  const open = slug => {
+    const p = c.plans.find(x => x.slug === slug);
+    if (!p) return;
+    Object.assign(st, { place: p.destination_slug, like: '', days: 0, plan: slug, guide: null, extras: [] });
+    draw();
+    $('p-detail').focus({ preventScroll: true }); $('p-detail').scrollIntoView({ block: 'start' });
+  };
+  return { open, solo() { crowd('solo'); Object.assign(st, { like: 'solo', days: 0 }); draw(); } };
 }
 export const planName = p => `${p.name} (${plural(p.days, 'day')})`;
