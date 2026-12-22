@@ -64,6 +64,8 @@ img,video,svg.art{display:block;width:100%;height:100%;object-fit:cover}
 .lead-trip strong{font-size:25px;line-height:1.1;grid-column:1/-1}
 .lead-trip .btn{grid-column:2;grid-row:2/4;padding:3px 18px 0}
 .lead-trip .price{white-space:nowrap}
+.lead-trip{container-type:inline-size}
+@container (max-width:430px){.lead-trip .btn{grid-column:1/-1;grid-row:auto;margin-top:8px}}
 @media(max-width:1120px){.lead p{flex-basis:100%;max-width:none}.collage{aspect-ratio:auto;grid-template-columns:repeat(4,1fr);grid-template-rows:none;grid-auto-rows:21vw}.lead-trip{order:0;grid-column:1/-1;grid-row:span 2}}
 @media(max-width:620px){.collage{grid-template-columns:1fr 1fr;grid-auto-rows:43vw;gap:10px}.lead-trip>span{padding:14px 16px}.lead .btn{flex:1 1 auto}}
 
