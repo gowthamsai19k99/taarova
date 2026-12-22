@@ -1,4 +1,4 @@
-import { esc, inr, pic, plural, priceFor, stepper } from './common.js?v=17';
+import { esc, inr, pic, plural, priceFor, stepper } from './common.js?v=18';
 
 const lines = a => a.map(x => `<li>${esc(x)}</li>`).join('');
 
@@ -33,6 +33,9 @@ export const length = n => n === 1 ? '1 day' : `${n} days, ${plural(n - 1, 'nigh
 // What a guide adds for the whole group. Null means the price isn't set yet.
 export const guideCost = (rate, days) => rate == null ? null : rate * days;
 
+// The box to tick to hire a guide. `gift` means the group already gets one day free.
+export const hire = ({ on, rate, gift, free, days, tip = '' }) => `<div class="hire"><h4>Local guide</h4><label class="tick"><input type="checkbox" data-hire${on ? ' checked' : ''}><span><b>${gift ? 'Keep the guide every day' : 'Hire a local guide'}</b><span>${rate == null ? 'Extra cost, added to your quote' : `${inr(rate)} ${gift ? 'for each extra day' : 'a day'}, for your whole group`}</span></span></label><p class="small">${tip}${gift ? 'Your group gets a guide free for one day.' : `${days > 1 ? 'One day is free' : 'Free'} for groups of ${free} or more.`}</p></div>`;
+
 // `from` is the city we can bring people from: { city, pickup, drop, bus, cab, cabFrom, seats }. Its prices are for the way there and back.
 export function packages(root, { plans, photo, own, places, free = 8, guide = null, from, send, open }) {
   const st = { slug: (plans.find(p => p.days === 2 && p.group_prices?.length) || plans.find(p => p.group_prices?.length) || plans[0])?.slug, people: 2, own: false, guide: false, far: false, cab: false, on: [], say: '' };
@@ -66,7 +69,7 @@ export function packages(root, { plans, photo, own, places, free = 8, guide = nu
       box.querySelector('.pack-from').innerHTML = `<h4>Where do you start?</h4><div class="chips" role="group" aria-label="Where you start">${chip('far', '', 'Kasol', !st.far)}${chip('far', '1', `${esc(from.city)} to ${esc(from.city)}`, st.far)}</div>${st.far ? (st.people >= from.cabFrom ? `<div class="chips" role="group" aria-label="How you travel">${chip('cab', '', 'Bus', !st.cab)}${chip('cab', '1', 'Private cab', st.cab)}</div>` : '') + `<p class="small">${byCab() ? 'We arrange the cab' : 'We book your bus seats'} both ways. Add a night on the road each way.${from.pickup ? `<br><b>Pickup:</b> ${esc(from.pickup)}` : ''}${from.drop ? `<br><b>Drop:</b> ${esc(from.drop)}` : ''}${st.people < from.cabFrom ? '<br>' : ''}${st.people < from.cabFrom ? ` From ${from.cabFrom} people you can also choose a private cab.` : ''}</p>` : ''}`;
     }
     box.querySelector('.pack-local').innerHTML = !paid ? `<p><b>A local guide is free</b> for groups of ${free} or more.</p>`
-      : `<div class="chips" role="group" aria-label="Local guide">${[['', gift ? 'Guide for one day' : 'Without a guide'], ['1', gift ? 'Guide every day' : 'With a guide']].map(([v, l]) => `<button type="button" data-guide="${v}" aria-pressed="${st.guide === !!v}">${l}</button>`).join('')}</div><p class="small">${gift ? `Your group gets a guide free for one day. ${guide == null ? 'Extra days cost more.' : `Each extra day is ${inr(guide)} for the whole group.`}` : `${guide == null ? 'A guide costs extra.' : `A guide is ${inr(guide)} a day for your whole group.`} ${p.days > 1 ? 'One day is free' : 'Free'} from ${free} people.`}</p>`;
+      : hire({ on: st.guide, rate: guide, gift, free, days: p.days });
     box.querySelector('.pack-in').innerHTML = lines([...(st.far ? [byCab() ? `Private cab from ${from.city} and back` : `Bus seats from ${from.city} and back`] : []), ...(g?.note ? [g.note] : []), ...(roam(p) && p.days === 5 && !st.on.includes('camp') ? p.includes.filter(x => !/tent|room/i.test(x)).concat('Four nights in a room, booked by us') : roam(p) && st.on.includes('camp') && p.days < 5 ? p.includes.concat('Tent, sleeping bag and mat for the camp night') : p.includes)]);
   }
   function draw() {
@@ -115,7 +118,6 @@ export function packages(root, { plans, photo, own, places, free = 8, guide = nu
     else if (d.place) { pick(d.place); draw(); root.querySelector(`[data-place="${d.place}"]`).focus({ preventScroll: true }); }
     else if ('own' in d) { st.own = true; draw(); }
     else if (d.n) { st.people = Math.min(60, Math.max(1, st.people + +d.n)); price(p); }
-    else if ('guide' in d) { st.guide = !!d.guide; price(p); box.querySelector(`[data-guide="${d.guide}"]`).focus({ preventScroll: true }); }
     else if ('far' in d) { st.far = !!d.far; price(p); box.querySelector(`[data-far="${d.far}"]`).focus({ preventScroll: true }); }
     else if ('cab' in d) { st.cab = !!d.cab; price(p); box.querySelector(`[data-cab="${d.cab}"]`).focus({ preventScroll: true }); }
     else if ('add' in d) { e.preventDefault(); open(p.slug, st.people, st.guide); }
@@ -124,6 +126,7 @@ export function packages(root, { plans, photo, own, places, free = 8, guide = nu
       send({ plan: p, people: st.people, party: st.people === 1 ? 'solo' : undefined, note: `My plan: ${length(p.days)}${roam(p) ? `. Places: ${Object.keys(PLACES).filter(k => st.on.includes(k)).map(k => PLACES[k]).join(', ')}` : ''}. Guide: ${st.people >= free ? (p.days === 1 ? 'yes, free for our group' : st.guide ? 'every day, one day free' : 'free for one day') : st.guide ? 'yes, please add one' : 'no'}${from ? `. Start: ${st.far ? `${from.city} to ${from.city}, by ${byCab() ? 'private cab' : 'bus'}` : 'Kasol'}` : ''}${g ? `. Price shown: ${inr(shown.each)} each, ${inr(shown.total)} in total${shown.later ? `, without ${shown.later}` : ''}` : ''}` });
     }
   });
+  root.addEventListener('change', e => { if (!e.target.matches('[data-hire]')) return; st.guide = e.target.checked; price(now()); box.querySelector('[data-hire]').focus({ preventScroll: true }); });
   if (plans.length) draw(); else root.hidden = true;
   return { days(n) { const p = plans.find(x => x.days === n); if (!p) return; st.slug = p.slug; st.own = false; if (roam(p)) st.on = usual(n); draw(); } };
 }

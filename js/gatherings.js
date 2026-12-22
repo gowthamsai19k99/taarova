@@ -1,5 +1,5 @@
-import { $, esc, sb, names, loadContent, getUser, shell, footer, clip, playClips } from './common.js?v=17';
-import { song } from './peaks.js?v=17';
+import { $, esc, sb, names, loadContent, getUser, shell, footer, clip, playClips } from './common.js?v=18';
+import { song } from './peaks.js?v=18';
 
 // The ideas on this page. To add another, add a line here. When real events exist, load them from the
 // database by `key` and show them inside the matching idea. An idea shows a photo (`image`) or a video (`video`,

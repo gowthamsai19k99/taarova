@@ -1,9 +1,10 @@
-import { names, $, esc, inr, pic, priceText, tripUrl, safeUrl, plural, WHO, TAGS, loadContent, getUser, shell, footer, enquiryForm, isClip, clip, playClips, spy, postCard } from './common.js?v=17';
-import { drawing, ridges } from './peaks.js?v=17';
-import { planner, planName } from './plan.js?v=17';
-import { builder } from './build.js?v=17';
-import { packages, yatra } from './package.js?v=17';
-import { groupTrips, isOpen, joinLine, left, shortDay } from './groups.js?v=17';
+import { example, names, $, esc, inr, pic, priceText, tripUrl, safeUrl, plural, WHO, TAGS, loadContent, getUser, shell, footer, enquiryForm, isClip, clip, playClips, postCard } from './common.js?v=18';
+import { drawing, ridges } from './peaks.js?v=18';
+import { planner, planName } from './plan.js?v=18';
+import { builder } from './build.js?v=18';
+import { packages, yatra } from './package.js?v=18';
+import { catalog, placeBar, card, wireCards } from './catalog.js?v=18';
+import { groupTrips, isOpen, joinLine, left } from './groups.js?v=18';
 
 // On the homepage itself, menu links scroll instead of loading the page again.
 const nav = user => { shell(user); here($('nav')); paint(); };
@@ -20,7 +21,7 @@ const here = root => root.querySelectorAll('a[href^="index.html#"]').forEach(a =
 nav(null);
 $('manali-pic').innerHTML = drawing('manali');
 $('dusk').innerHTML = ridges(['#9fb7c9', '#43607c', '#0a1128']);
-$('dawn').innerHTML = ridges(['#1d2c50', '#ffffff']);
+$('dawn').innerHTML = ridges(['#1d2c50', '#0b2a25']);
 const [c, user] = await Promise.all([loadContent(), getUser()]);
 nav(user);
 const s = c.site_settings[0] || {};
@@ -84,13 +85,13 @@ function list() {
 }
 $('chips').onclick = e => { const b = e.target.closest('button'); if (b) { st.tag = b.dataset.k; list(); } };
 
-// Only the bike is a photo of the real vehicle so far. The others show the country they drive through.
+// Cars and vans have no picture until there is a photo of the real one. Add its name in img/ as the third part.
 $('ride-grid').innerHTML = [
-  ['Cars', 'For couples and families who want their own pace.', 'clip-kasol-river', 'Ask for a car'],
-  ['Vans', 'For groups who want to travel together.', 'uttarakhand-valley', 'Ask for a van'],
   ['Bikes', 'For the open road around Manali and up to Ladakh.', 'himalayan-bike', 'Ask for a bike'],
-  ['Hotels and homestays', 'From village homes to hotels, to suit your budget.', 'mountain-homestay', 'Ask for a room']
-].map(([t, p, img, ask]) => `<a href="#enquire" data-item="Custom trip" data-note="I need: ${t}"><span class="pic"><img src="img/${img}.jpg" alt="" loading="lazy"></span><strong>${t}</strong><span class="soft">${p}</span><span class="go">${ask}</span></a>`).join('');
+  ['Hotels and homestays', 'From village homes to hotels, to suit your budget.', 'mountain-homestay', 'Ask for a room'],
+  ['Cars', 'For couples and families who want their own pace.', '', 'Ask for a car'],
+  ['Vans', 'For groups who want to travel together.', '', 'Ask for a van']
+].map(([t, p, img, ask]) => `<a href="#enquire"${img ? '' : ' class="bare"'} data-item="Custom trip" data-note="I need: ${t}">${img ? `<span class="pic"><img src="img/${img}.jpg" alt="" loading="lazy"></span>` : ''}<strong>${t}</strong><span class="soft">${p}</span><span class="go">${ask}</span></a>`).join('');
 
 // Featured experiences: the film night, then the ones ticked in admin. Visitors swipe or use the names.
 const cost = x => x.price == null ? esc(x.price_note || 'Price on request') : `From <b>${inr(x.price)}</b>${x.price_unit === 'group' ? ' per group' : ' each'}`;
@@ -116,7 +117,7 @@ show(0);
 const media = safeUrl(s.hero_media_url), poster = safeUrl(s.hero_poster_url);
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 $('screen').innerHTML = (/\.(mp4|webm)$/i.test(media)
-  ? `<video src="${esc(media)}" poster="${esc(poster)}" ${still ? '' : 'autoplay'} muted loop playsinline aria-label="Mist moving over a green mountain valley"></video>`
+  ? `<video src="${esc(media)}" poster="${esc(poster)}" ${still ? '' : 'autoplay'} muted loop playsinline aria-label="${/film/.test(media) ? 'Friends on blankets watching a film on an outdoor screen' : 'Film night'}"></video>${example(media)}`
   : `<img src="${esc(media || 'img/himachal-mist-poster.jpg')}" alt="">`);
 $('tiers').innerHTML = [['Seat', s.cinema_price], ['Private setup for two', s.cinema_couple_price], ['Birthdays and proposals', null]].map(([l, p]) => `<div><dt>${l}</dt><dd>${p == null ? 'On request' : inr(p)}</dd></div>`).join('');
 
@@ -156,13 +157,15 @@ const yatras = c.trips.filter(t => t.tags.includes('yatra'));
 if (!yatras.length) $('yatras').dataset.none = 1;
 yatras.forEach(t => { const el = document.createElement('article'); el.id = t.slug; $('yatra-grid').append(el); yatra(el, t, { url: tripUrl(t), send }); });
 
-// Place bar: every place by state, always in reach under the menu.
-const leh = c.trips.find(t => t.destination_slug === 'ladakh');
+// The row of places under the opening, and the package cards below it.
 const soon = groups.find(isOpen);
-const there = el => el.matches('.world') ? !el.dataset.none : !el.hidden;
-const jumps = [['Group trips', groups.length ? [['#next', soon ? `${shortDay(soon.starts_on)}, ${left(soon)} left` : 'See dates']] : []], ['Himachal', [['#kasol', 'Kasol and Tosh'], ['#manali', 'Manali']]], ['Uttarakhand', yatras.map(t => ['#' + t.slug, t.name.split(/ yatra/)[0]])], ['Ladakh', leh ? [[tripUrl(leh), 'Manali to Leh']] : []]];
-$('jump').innerHTML = `<div class="wrap">${jumps.map(([state, list]) => [state, list.filter(([u]) => u[0] !== '#' || there(document.getElementById(u.slice(1))))]).filter(([, l]) => l.length).map(([state, l]) => `<div role="group" aria-label="${state}"><b>${state}</b>${l.map(([u, n]) => `<a href="${esc(u)}">${esc(n)}</a>`).join('')}</div>`).join('')}</div>`;
-spy($('jump'));
+placeBar($('places'), c);
+// The packages with a set price come first.
+const sale = catalog(c), row = sale.filter(p => p.open).slice(0, 8);
+$('rail').innerHTML = row.map(p => card(p, s)).join('');
+$('rail-all').textContent = `See all ${sale.length} trips`;
+wireCards($('rail'), s);
+if (groups.length) $('places').firstChild.insertAdjacentHTML('afterbegin', `<a class="live" href="#next"><b>${soon ? `${left(soon)} left` : 'Dates'}</b><span>Group trips</span></a>`);
 // Shows one place at a time. The section takes that place's colour.
 function world(id) {
   $('trips').dataset.on = id;

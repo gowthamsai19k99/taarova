@@ -1,6 +1,6 @@
-import { SUPABASE_URL, SUPABASE_KEY } from './config.js?v=17';
-import { drawing, skyline } from './peaks.js?v=17';
-import { chat } from './chat.js?v=17';
+import { SUPABASE_URL, SUPABASE_KEY } from './config.js?v=18';
+import { drawing, skyline } from './peaks.js?v=18';
+import { chat } from './chat.js?v=18';
 
 export const sb = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
 // Trips and photos load through a client with no login, so a slow login check can never hold up the page.
@@ -20,9 +20,11 @@ export const safeUrl = u => /^img\/[\w.-]+$/.test(u || '') || /^(https:\/\/|http
 export const isClip = u => /\.mp4$/i.test(u || '');
 // Clips kept in img/ have a still picture with the same name. Uploaded ones show their first frame.
 const still = u => u.startsWith('img/') ? ` poster="${esc(u.replace(/mp4$/i, 'jpg'))}" preload="none"` : ' preload="metadata"';
+// Clips named stock-… were not filmed by us, so the page says so.
+export const example = u => /^img\/stock-/.test(u || '') ? '<span class="eg">Example video</span>' : '';
 export const clip = (url, label) => {
   const u = safeUrl(url);
-  return isClip(u) ? `<button type="button" class="clip" aria-label="${esc(label)}. Play or pause the video"><video src="${esc(u)}"${still(u)} muted loop playsinline></video></button>` : '';
+  return isClip(u) ? `<button type="button" class="clip" aria-label="${esc(label)}. Play or pause the video"><video src="${esc(u)}"${still(u)} muted loop playsinline></video>${example(u)}</button>` : '';
 };
 // Clips play only while they are on screen. A tap pauses one, and it stays paused.
 export function playClips(root) {
@@ -105,8 +107,8 @@ const logo = (file) => `<img src="img/${file}.svg" width="156" height="30" alt="
 export function shell(user) {
   $('nav').innerHTML = `<a class="logo" href="index.html">${logo('logo')}</a>
     <div class="menu" id="menu">
-      <a href="index.html#kasol">Kasol and Tosh</a><a href="index.html#manali">Manali</a><a href="index.html#yatras">Yatras</a>
-      <a href="index.html#experiences">Experiences</a><a href="gatherings.html">Gatherings</a><a href="index.html#plan">Day plans</a><a href="index.html#solo">Solo</a><a href="index.html#gallery">Photos</a><a href="index.html#ride">Cars and stays</a>${stories ? '<a href="blog.html">Blog</a>' : ''}
+      <a href="packages.html">All trips</a><a href="index.html#kasol">Kasol and Tosh</a><a href="index.html#manali">Manali</a><a href="index.html#yatras">Yatras</a>
+      <a href="index.html#experiences">Experiences</a><a href="gatherings.html">Gatherings</a><a href="index.html#solo">Solo</a><a href="index.html#gallery">Photos</a><a href="index.html#ride">Cars and stays</a>${stories ? '<a href="blog.html">Blog</a>' : ''}
     </div>
     <a class="login" href="account.html">${user ? 'My trips' : 'Log in'}</a>
     <a class="btn red plan" href="index.html#trips">Plan my trip</a>
@@ -134,23 +136,27 @@ export function footer(s = {}, ask = {}) {
 }
 
 // ---------- enquiry form, used on the home page and on every trip page ----------
-export function enquiryForm(el, { items, selected, settings, user }) {
-  const KEY = 'taarova-enquiry';
+// `brief` is the short form on a trip page. `extra` writes the choices made above it, and they go in the notes.
+export function enquiryForm(el, { items, selected, settings, user, brief, extra, act = 'Send enquiry' }) {
+  const KEY = brief ? 'taarova-book' : 'taarova-enquiry';
   const opts = (list, v) => list.map(x => `<option${x === v ? ' selected' : ''}>${esc(x)}</option>`).join('');
-  el.innerHTML = `<form class="form" id="enq">
-    <label>Your name<input id="e-name" required maxlength="100" autocomplete="name"></label>
-    <label>Phone or WhatsApp number<input id="e-phone" required type="tel" inputmode="tel" autocomplete="tel" pattern="[0-9+ \\(\\)\\-]{8,20}" title="A phone number with at least 8 digits"></label>
-    <label>Trip or experience<select id="e-item">${opts([...items, 'Custom trip'], selected)}</select></label>
-    <label>Travelling with<select id="e-party">${opts(Object.values(WHO))}</select></label>
-    <label>Number of travellers<input id="e-count" type="number" min="1" max="60" value="1" required></label>
-    <label>Month<select id="e-month">${opts(['Not sure yet', ...MONTHS])}</select></label>
-    <label class="full">Starting from<input id="e-from" maxlength="80" placeholder="Delhi, Chandigarh, Haridwar"></label>
-    <label class="full">Anything else?<textarea id="e-notes" maxlength="1000" placeholder="Budget, special occasion, food preferences"></textarea></label>
+  const off = brief ? ' hidden' : '';
+  el.innerHTML = `<form class="form${brief ? ' brief' : ''}" id="enq">
+    <label>${brief ? '<span class="vh">Full name</span>' : 'Your name'}<input id="e-name"${brief ? ' placeholder="Full name"' : ''} required maxlength="100" autocomplete="name"></label>
+    <label>${brief ? '<span class="vh">Phone or WhatsApp number</span>' : 'Phone or WhatsApp number'}<input id="e-phone"${brief ? ' placeholder="Phone or WhatsApp number"' : ''} required type="tel" inputmode="tel" autocomplete="tel" pattern="[0-9+ \\(\\)\\-]{8,20}" title="A phone number with at least 8 digits"></label>
+    ${brief ? '<label><span class="vh">Email address, optional</span><input id="e-email" placeholder="Email (optional)" type="email" autocomplete="email" maxlength="120"></label>' : ''}
+    <label${off}>Trip or experience<select id="e-item">${opts([...items, 'Custom trip'], selected)}</select></label>
+    <label${off}>Travelling with<select id="e-party">${opts(Object.values(WHO))}</select></label>
+    <label class="num">Number of travellers<input id="e-count" type="number" min="1" max="60" value="1" required></label>
+    <label${off}>Month<select id="e-month">${opts(['Not sure yet', ...MONTHS])}</select></label>
+    <label class="full"${off}>Starting from<input id="e-from" maxlength="80" placeholder="Delhi, Chandigarh, Haridwar"></label>
+    <label class="full">${brief ? '<span class="vh">Special requests, optional</span>' : 'Anything else?'}<textarea id="e-notes" maxlength="${brief ? 400 : 1000}" placeholder="${brief ? 'Special requests (optional)' : 'Budget, special occasion, food preferences'}"></textarea></label>
     <label class="trap" aria-hidden="true">Leave this empty<input id="e-website" tabindex="-1" autocomplete="off"></label>
-    <div class="full actions"><button class="btn red" id="e-send">Send enquiry</button>
-    <p class="small">We use these details only to plan your trip. <a href="privacy.html">Privacy</a></p></div>
+    <div class="full actions"><button class="btn red" id="e-send">${act}</button>
+    <p class="small">${brief ? 'Nothing to pay now. We confirm the details with you first.' : 'We use these details only to plan your trip.'} <a href="privacy.html">Privacy</a></p></div>
     <p class="full msg" id="e-msg" role="status"></p></form>`;
-  const ids = ['name', 'phone', 'item', 'party', 'count', 'month', 'from', 'notes'];
+  // The short form keeps only who you are, because the rest belongs to one trip.
+  const ids = brief ? ['name', 'phone', 'email'] : ['name', 'phone', 'item', 'party', 'count', 'month', 'from', 'notes'];
   try {
     const d = JSON.parse(sessionStorage.getItem(KEY) || '{}');
     ids.forEach(i => { if (d[i] && !(i === 'item' && selected)) $('e-' + i).value = d[i]; });
@@ -172,8 +178,9 @@ export function enquiryForm(el, { items, selected, settings, user }) {
     const now = await getUser(10000);
     const v = i => $('e-' + i).value.trim();
     const row = { user_id: now?.id || null, name: v('name'), phone: v('phone'), item: v('item'), party: v('party'), travellers: +v('count'), travel_month: v('month'), start_city: v('from'), notes: v('notes') };
+    if (brief) { row.party = row.travellers === 1 ? WHO.solo : ''; row.start_city = ''; row.notes = [v('email') && `Email: ${v('email')}`, extra(), row.notes].filter(Boolean).join('\n').slice(0, 1000); }
     const wa = /^[0-9]{8,15}$/.test(settings?.whatsapp || '') ? settings.whatsapp : '';
-    const text = `Hi Taarova! I'm ${row.name}.\nTrip: ${row.item}\nTravelling with: ${row.party}, ${plural(row.travellers, 'traveller')}\nMonth: ${row.travel_month}\nFrom: ${row.start_city || 'not sure yet'}${row.notes ? '\n' + row.notes : ''}`;
+    const text = `Hi Taarova! I'm ${row.name}.\nTrip: ${row.item}\nTravelling with: ${row.party ? row.party + ', ' : ''}${plural(row.travellers, 'traveller')}${brief && row.travel_month === 'Not sure yet' ? '' : `\nMonth: ${row.travel_month}`}${brief ? '' : `\nFrom: ${row.start_city || 'not sure yet'}`}${row.notes ? '\n' + row.notes : ''}`;
     const waBtn = wa ? ` <a class="btn white" target="_blank" rel="noopener" href="https://wa.me/${wa}?text=${encodeURIComponent(text)}">Send on WhatsApp</a>` : '';
     $('e-send').disabled = true; $('e-msg').textContent = 'Sending…';
     let error;
@@ -186,6 +193,6 @@ export function enquiryForm(el, { items, selected, settings, user }) {
     }
     try { sessionStorage.removeItem(KEY); } catch { /* optional */ }
     form.reset();
-    $('e-msg').innerHTML = `<b>Enquiry received.</b> We'll contact you on ${esc(row.phone)}. ${wa ? 'For a faster reply, send it on WhatsApp as well. ' : ''}${now ? 'You can follow it in <a href="account.html">My trips</a>.' : ''}${waBtn}`;
+    $('e-msg').innerHTML = `<b>${brief ? 'We have your request.' : 'Enquiry received.'}</b> We'll contact you on ${esc(row.phone)}. ${wa ? 'For a faster reply, send it on WhatsApp as well. ' : ''}${now ? 'You can follow it in <a href="account.html">My trips</a>.' : ''}${waBtn}`;
   };
 }

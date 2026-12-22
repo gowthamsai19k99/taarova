@@ -1,4 +1,5 @@
-import { $, esc, inr, pic, plural, priceFor, clip, playClips, LIKES, LEVELS } from './common.js?v=17';
+import { $, esc, inr, pic, plural, priceFor, clip, playClips, LIKES, LEVELS } from './common.js?v=18';
+import { hire } from './package.js?v=18';
 
 // Pick a place, a style and the days, then a plan. `send` hands the choice to the enquiry form.
 export function planner(c, s, send) {
@@ -47,7 +48,7 @@ export function planner(c, s, send) {
         <div id="p-price" role="status"></div><a class="btn gold" href="#enquire" id="p-send">Ask for this plan</a><p class="small">Asking is free. You pay only after you agree to the quote.</p></aside></div>`}`;
     playClips($('p-detail'));
     if (closed(p)) return;
-    if (st.guide === null) st.guide = p.level !== 'easy';
+    st.guide ??= false;
     $('p-people').oninput = e => { const n = Math.round(+e.target.value); if (n >= 1 && n <= 60) { st.people = n; money(p); } };
     $('p-people').onchange = e => { e.target.value = st.people; };
     root.querySelectorAll('.extras input').forEach(i => { i.onchange = () => { st.extras = [...root.querySelectorAll('.extras :checked')].map(y => y.value); money(p); }; });
@@ -61,8 +62,8 @@ export function planner(c, s, send) {
   function money(p) {
     const own = guided(p), gift = st.people >= free, paid = own ? 0 : p.days - (gift ? 1 : 0);
     $('p-guide').innerHTML = own ? '<p><b>A local guide is included.</b></p>' : !paid ? `<p><b>A local guide is free</b> for groups of ${free} or more.</p>`
-      : `<label class="tick"><input type="checkbox" id="p-g" ${st.guide ? 'checked' : ''}><span>${gift ? 'Keep the guide every day' : 'Add a local guide'}${s.guide_price == null ? ' (extra cost)' : ` for ${inr(s.guide_price)} ${gift ? 'per extra day' : 'a day'}, for the whole group`}. ${gift ? 'Your group gets one day free.' : `${p.days > 1 ? 'One day is free' : 'Free'} from ${free} people.`}${p.level === 'easy' ? '' : ' We recommend one for this trek.'}</span></label>`;
-    if (paid) $('p-g').onchange = e => { st.guide = e.target.checked; money(p); $('p-g').focus(); };
+      : hire({ on: st.guide, rate: s.guide_price, gift, free, days: p.days, tip: p.level === 'easy' ? '' : 'We recommend one for this trek. ' });
+    if (paid) $('p-guide').querySelector('[data-hire]').onchange = e => { st.guide = e.target.checked; money(p); $('p-guide').querySelector('[data-hire]').focus({ preventScroll: true }); };
     const guide = paid > 0 && st.guide;
     const picked = extrasOf(p).filter(x => st.extras.includes(x.slug)), more = picked.reduce((n, x) => n + (x.price || 0) * (x.price_unit === 'group' ? 1 : st.people), 0);
     const g = priceFor(p, st.people), ask = picked.filter(x => x.price == null).map(x => esc(x.name)).join(', ');

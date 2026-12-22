@@ -1,4 +1,4 @@
-import { sb, $, esc, inr, pic, safeUrl, MONTHS, WHO, TAGS, LIKES, LEVELS, STATUS, plural, getUser, isAdmin } from './common.js?v=17';
+import { sb, $, esc, inr, pic, safeUrl, MONTHS, WHO, TAGS, LIKES, LEVELS, STATUS, plural, getUser, isAdmin } from './common.js?v=18';
 
 // The database checks admin rights on every read and write. This page only decides what to show.
 const main = $('main');
@@ -16,14 +16,16 @@ const KINDS = {
     ['summary', 'Short description', 'area'], ['registration_open', 'Registration is open', 'bool'], ['popup', 'Show it in the pop-up on the homepage', 'bool'], LIVE] },
   plans: { one: 'plan', title: 'Day plans', sub: p => `${dests[p.destination_slug] || ''}, ${plural(p.days, 'day')}, ${p.group_prices?.length ? 'price by group size' : p.price == null ? 'no price yet' : inr(p.price) + ' per person'}${p.bookable === false ? ', opens in season' : ''}`, fields: () => [
     ['name', 'Name', 'text', 1], PHOTO, ['video_url', 'Short MP4 video, shown when the plan is opened', 'image', 0, 'video/mp4'], ['price', 'Price per person in ₹ (empty means we send it later)', 'int'], ['destination_slug', 'Place', 'select', dests], ['days', 'Number of days', 'int', 1],
-    ['group_prices', 'Price by group size. One per line: From how many people | Price each in ₹ | What this price covers', 'tiers'], ['level', 'How hard is it?', 'select', Object.fromEntries(Object.entries(LEVELS).map(([k, v]) => [k, v[0]]))], ['walk', 'How much walking', 'text'], ['season', 'Best time', 'text'], SORT, ['summary', 'Short description', 'area'],
+    ['photos', 'More photos and short videos for the trip page', 'photos'], ['regular_price', 'Regular price in ₹. Shown crossed out next to a lower price. Fill it only with a price you really charge at other times', 'int'], ['stops', 'Nights in each place, such as Kasol 1, Tosh 2', 'text'], ['highlights', 'Highlights. One per line', 'lines'],
+    ['choices', 'Choices people can pick. One per line: Stay | Premium | 800. The number is extra per person in ₹. Leave it empty for "Price in your quote"', 'choices'], ['group_prices', 'Price by group size. One per line: From how many people | Price each in ₹ | What this price covers', 'tiers'], ['level', 'How hard is it?', 'select', Object.fromEntries(Object.entries(LEVELS).map(([k, v]) => [k, v[0]]))], ['walk', 'How much walking', 'text'], ['season', 'Best time', 'text'], SORT, ['summary', 'Short description', 'area'],
     ['steps', 'What happens. One part per line: Title | What happens', 'days'], ['itinerary', 'Full itinerary. One line per time: Day 1, 9:00 am | What happens. To name a day, add Day 1 | Its name. For a one-day trip, leave out the day', 'days'], ['includes', 'What we arrange. One per line. If a line has the word guide, the guide is shown as included', 'lines'], ['good_to_know', 'Good to know', 'area'], ['likes', 'Good for', 'checks', LIKES], ['extras', 'Extras people can add. Set their names and prices under Experiences', 'checks', extras], ['pick', 'Main package. Show it in the Kasol or Manali section of the homepage', 'bool'], ['bookable', 'Open for booking. Untick to show the details with "Opens in season"', 'bool'], LIVE] },
   posts: { one: 'post', title: 'Blog', view: x => `blog.html?post=${encodeURIComponent(x.slug)}`, fresh: () => ({ published: false, published_on: new Date().toLocaleDateString('en-CA') }), sub: x => `${x.published ? 'On the website' : 'Draft, only admins can read it'}, ${x.published_on}`, fields: () => [
     ['name', 'Title', 'text', 1], PHOTO, ['published_on', 'Date shown', 'date'], ['summary', 'One or two lines for the list', 'area'],
     ['body', 'Post. Leave an empty line between paragraphs. Start a line with ## for a heading or - for a list. Write a link as [words](https://address)', 'long'], LIVE] },
   trips: { one: 'trip', title: 'Trips', sub: t => `${t.price == null ? 'Price on request' : inr(t.price) + ' per ' + t.price_unit}, ${plural(t.nights, 'night')}`, fields: () => [
     ['name', 'Name', 'text', 1], PHOTO, ['price', 'Price in ₹ (empty means on request)', 'int'], ['price_unit', 'Price is per', 'select', { person: 'Person', couple: 'Couple', group: 'Group' }],
-    ['group_prices', 'Price by group size. One per line: From how many people | Price each in ₹ | What this price covers', 'tiers'], ['nights', 'Nights', 'int', 1], ['dates', 'Dates shown', 'text'], ['destination_slug', 'Destination', 'select', dests], ['start_city', 'Starts in', 'text'], ['end_city', 'Ends in', 'text'], ['other_start', 'Same trip from another city', 'select', links], ['group_size', 'Group size, such as 6 to 12 people (empty hides it)', 'text'], ['badge', 'Label on the photo', 'text'], SORT,
+    ['photos', 'More photos and short videos for the trip page', 'photos'], ['regular_price', 'Regular price in ₹. Shown crossed out next to a lower price. Fill it only with a price you really charge at other times', 'int'], ['stops', 'Nights in each place, such as Kasol 1, Tosh 2', 'text'], ['highlights', 'Highlights. One per line', 'lines'],
+    ['choices', 'Choices people can pick. One per line: Stay | Premium | 800. The number is extra per person in ₹. Leave it empty for "Price in your quote"', 'choices'], ['group_prices', 'Price by group size. One per line: From how many people | Price each in ₹ | What this price covers', 'tiers'], ['nights', 'Nights', 'int', 1], ['dates', 'Dates shown', 'text'], ['destination_slug', 'Destination', 'select', dests], ['start_city', 'Starts in', 'text'], ['end_city', 'Ends in', 'text'], ['other_start', 'Same trip from another city', 'select', links], ['group_size', 'Group size, such as 6 to 12 people (empty hides it)', 'text'], ['badge', 'Label on the photo', 'text'], SORT,
     ['summary', 'Short description', 'area'], ['itinerary', 'Day by day. One day per line: Title | What happens | Distance and time | Where they sleep | Meals. Leave a part empty to hide it', 'route'], ['includes', 'Included. One per line', 'lines'], ['excludes', 'Not included. One per line', 'lines'], ['packing', 'Extra things to pack for this trip. One per line', 'lines'],
     ['good_to_know', 'Good to know', 'area'], ['audience', 'Good for', 'checks', WHO], ['tags', 'Filters', 'checks', TAGS], ['months', 'Months it runs', 'months', Object.fromEntries(MONTHS.map((m, i) => [i + 1, m]))], ['bookable', 'Open for booking. Untick to show the details with "Opens in season"', 'bool'], LIVE] },
   experiences: { one: 'experience', title: 'Experiences', sub: x => x.price == null ? x.price_note || 'Price on request' : `${inr(x.price)} per ${x.price_unit}`, fields: () => [
@@ -38,6 +40,8 @@ const KINDS = {
     ['guide_free_from', 'Guide is free for one day from how many people', 'int', 1], ['guide_price', 'Guide price in ₹ per day for the whole group (empty shows "extra cost")', 'int'],
     ['from_city', 'City we bring people from, for Kasol and Tosh trips (empty hides the choice)', 'text'], ['city_pickup', 'Pickup point in that city', 'text'], ['city_drop', 'Drop point in that city', 'text'], ['city_bus_price', 'Bus there and back in ₹ per person, as the customer pays it (empty: sent in the quote)', 'int'], ['city_cab_price', 'Private cab there and back in ₹ per cab, as the customer pays it (empty: sent in the quote)', 'int'], ['city_cab_from', 'Offer the cab from how many people', 'int', 1], ['city_cab_seats', 'How many people fit in one cab', 'int', 1],
     ['packing', 'What to pack, shown on every trip page. One per line', 'lines'], ['faqs', 'Questions, shown on every trip page. One per line: Question | Answer', 'days'],
+    ['start_points', 'Other places people can start from. One per line: Destination | Town | Extra per person in ₹, there and back. For example: kasol-tosh | Bhuntar | 500. Leave the number empty for "Price in your quote"', 'choices'],
+    ['reviews', 'Reviews from real travellers. One per line: Name | Stars | Exact trip name | What they said. They show on that trip only', 'reviews'],
     ['accounts_open', 'Let travellers create accounts (set up email sending first, see README)', 'bool']] }
 };
 const TABS = { enquiries: 'Enquiries', departures: 'Group trips', plans: 'Day plans', trips: 'Trips', experiences: 'Experiences', destinations: 'Destinations', gallery: 'Photos', posts: 'Blog', site_settings: 'Website details' };
@@ -114,6 +118,9 @@ function control([key, label, type, extra, accept], row) {
   if (type === 'lines') return `<label class="full">${label}<textarea id="${id}">${esc((v || []).join('\n'))}</textarea></label>`;
   if (type === 'days') return `<label class="full">${label}<textarea id="${id}" style="min-height:190px">${esc((v || []).map(d => d.title + ' | ' + d.text).join('\n'))}</textarea></label>`;
   if (type === 'tiers') return `<label class="full">${label}<textarea id="${id}">${esc((v || []).map(g => [g.people, g.price, g.note].join(' | ')).join('\n'))}</textarea></label>`;
+  if (type === 'photos') return `<fieldset class="full"><legend>${label}</legend><div class="shots" id="${id}-show"></div><input type="file" multiple id="${id}-file" aria-label="Add photos" accept="image/jpeg,image/png,image/webp,video/mp4"><input type="hidden" id="${id}" value="${esc(JSON.stringify(v || []))}"></fieldset>`;
+  if (type === 'choices') return `<label class="full">${label}<textarea id="${id}">${esc((v || []).map(o => [o.group, o.name, o.add ?? ''].join(' | ').trim()).join('\n'))}</textarea></label>`;
+  if (type === 'reviews') return `<label class="full">${label}<textarea id="${id}" style="min-height:190px">${esc((v || []).map(r => [r.name, r.stars, r.trip, r.text].join(' | ')).join('\n'))}</textarea></label>`;
   if (type === 'select') return `<label>${label}<select id="${id}">${opt(extra).map(([k, l]) => `<option value="${esc(k)}"${k === v ? ' selected' : ''}>${esc(l)}</option>`).join('')}</select></label>`;
   if (type === 'bool') return `<div class="full checks"><label><input type="checkbox" id="${id}" ${v === false ? '' : 'checked'}>${label}</label></div>`;
   if (type === 'checks' || type === 'months') return `<fieldset class="full" id="${id}"><legend>${label}</legend><div class="checks">${opt(extra).map(([k, l]) => `<label><input type="checkbox" value="${k}" ${(v || []).map(String).includes(k) ? 'checked' : ''}>${l}</label>`).join('')}</div></fieldset>`;
@@ -127,6 +134,9 @@ const read = ([key, , type]) => {
   if (type === 'days') return lines().map(l => { const i = l.indexOf('|'); return i < 0 ? { title: l, text: '' } : { title: l.slice(0, i).trim(), text: l.slice(i + 1).trim() }; });
   if (type === 'route') return lines().map(l => { const [title, text = '', drive, stay, meals] = l.split('|').map(x => x.trim()); return { title, text, ...(drive && { drive }), ...(stay && { stay }), ...(meals && { meals }) }; });
   if (type === 'tiers') return lines().map(l => l.split('|').map(x => x.trim())).map(([n, p, ...t]) => ({ people: Math.round(+n), price: Math.round(+(p || '').replace(/[₹,\s]/g, '')), note: t.join(' | ') })).filter(g => g.people > 0 && g.price > 0);
+  if (type === 'photos') return JSON.parse(e.value);
+  if (type === 'choices') return lines().map(l => l.split('|').map(x => x.trim())).filter(([g, n]) => g && n).map(([group, name, add = '']) => { const n = add.replace(/[₹+,\s]/g, ''); return { group, name, add: n === '' || !(+n >= 0) ? null : Math.round(+n) }; });
+  if (type === 'reviews') return lines().map(l => l.split('|').map(x => x.trim())).map(([name, stars, trip, ...t]) => ({ name, stars: Math.min(5, Math.max(1, Math.round(+stars) || 5)), trip: trip || '', text: t.join(' | ') })).filter(r => r.name && r.text);
   if (type === 'checks' || type === 'months') return [...e.querySelectorAll(':checked')].map(c => type === 'months' ? +c.value : c.value);
   return e.value.trim();
 };
@@ -165,6 +175,19 @@ function editor(el, tab, row, done, cancel) {
       const file = e.target.files[0]; if (!file) return;
       busy++; $('x-save').disabled = true; say('Uploading…');
       try { $(id).value = await upload(file); show(); say('Uploaded. Press Save to use it.'); } catch (x) { say('Not uploaded. ' + x.message); }
+      if (!--busy) $('x-save').disabled = false;
+    };
+  });
+  // Several photos for one trip. They show in this order, after the main photo.
+  fields.filter(f => f[2] === 'photos').forEach(([key]) => {
+    const id = 'x-' + key, list = () => JSON.parse($(id).value), put = a => { $(id).value = JSON.stringify(a); show(); };
+    const show = () => { $(id + '-show').innerHTML = list().map((u, i) => `<div>${/\.mp4$/i.test(u) ? `<video src="${esc(safeUrl(u))}" muted></video>` : `<img src="${esc(safeUrl(u))}" alt="Photo ${i + 1}">`}<button type="button" class="linkbtn" data-first="${i}">Move first</button><button type="button" class="linkbtn" data-gone="${i}">Remove</button></div>`).join('') || '<span class="small">None</span>'; };
+    show();
+    $(id + '-show').onclick = e => { const d = e.target.dataset, a = list(); if (d.gone) { a.splice(+d.gone, 1); put(a); } if (d.first) { a.unshift(...a.splice(+d.first, 1)); put(a); } };
+    $(id + '-file').onchange = async e => {
+      busy++; $('x-save').disabled = true;
+      try { let n = 0; for (const file of [...e.target.files]) { say(`Uploading ${++n}…`); put([...list(), await upload(file)]); } say('Uploaded. Press Save to use them.'); } catch (x) { say('Not uploaded. ' + x.message); }
+      e.target.value = '';
       if (!--busy) $('x-save').disabled = false;
     };
   });

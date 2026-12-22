@@ -1,11 +1,12 @@
 // The green WhatsApp button opens this short chat first. It asks a few questions, writes the message,
 // and lets the visitor change it. Nothing is sent from here: WhatsApp opens with the message ready to send.
-import { esc, MONTHS, WHO } from './common.js?v=17';
+import { esc, MONTHS, WHO } from './common.js?v=18';
 
 const KEY = 'taarova-chat';
 const UNSURE = 'Not sure yet';
 
-export function chat(button, { wa, places = [], item = '' }) {
+// `ready` returns a finished message, for a trip page where the choices are already made.
+export function chat(button, { wa, places = [], item = '', ready }) {
   const now = new Date();
   const months = [...Array(6)].map((_, i) => new Date(now.getFullYear(), now.getMonth() + i, 1)).map(d => `${MONTHS[d.getMonth()]} ${d.getFullYear()}`);
   const ASK = {
@@ -55,6 +56,10 @@ export function chat(button, { wa, places = [], item = '' }) {
   }
 
   function review() {
+    if (ready) {
+      q('.chat-body').innerHTML = `<p class="bot" id="chat-now" tabindex="-1">Here is your message with the options you picked. Change anything you like.</p><label class="chat-text">Your message<textarea rows="13" maxlength="1200">${esc(ready())}</textarea></label>`;
+      return finish(q('textarea'));
+    }
     const group = { [WHO.solo]: 'solo', [WHO.couple]: 'couple', [WHO.friends]: 'friends', [WHO.family]: 'family' }[a.who] || a.who;
     const rows = [
       ...(item ? [] : [['Place', a.place], ['Kind of trip', a.trip]]),
@@ -71,14 +76,18 @@ export function chat(button, { wa, places = [], item = '' }) {
       if (i < 0) lines.push(line); else lines[i] = line;
       box.value = lines.join('\n');
     };
+    finish(box);
+  }
+
+  function finish(box) {
     q('.chat-foot').innerHTML = `<a class="btn gold" id="chat-go" target="_blank" rel="noopener" href="https://wa.me/${wa}">Open in WhatsApp</a>
       <p class="small" role="status">WhatsApp opens with this message. Press send there.</p>
-      <button type="button" class="linkbtn" data-again>Start again</button>`;
+      ${ready ? '' : '<button type="button" class="linkbtn" data-again>Start again</button>'}`;
     q('#chat-go').onclick = e => {
       e.currentTarget.href = `https://wa.me/${wa}?text=${encodeURIComponent(box.value.trim())}`;
       q('.chat-foot .small').textContent = 'Your message is ready in WhatsApp. It reaches us when you press send there.';
     };
-    q('[data-again]').onclick = () => { a = {}; save(); draw(); };
+    if (!ready) q('[data-again]').onclick = () => { a = {}; save(); draw(); };
     q('.chat-body').scrollTop = 0;
     if (!panel.hidden) focus(q('#chat-now'));
   }
@@ -95,6 +104,6 @@ export function chat(button, { wa, places = [], item = '' }) {
       panel.onkeydown = e => { if (e.key === 'Escape') close(); };
     }
     panel.hidden = false; button.hidden = true; button.setAttribute('aria-expanded', 'true');
-    if (first) draw(); else focus(q('#chat-now'));
+    if (ready) review(); else if (first) draw(); else focus(q('#chat-now'));
   };
 }
