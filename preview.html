@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4/dist/umd/supabase.js; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https: data: blob:; media-src 'self' https:; connect-src 'self' https://eacxzjvvjocpnhgejeny.supabase.co; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#d3e8f6">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taarova new homepage preview</title>
+<meta name="description" content="Preview of the new Taarova homepage.">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/bright.css">
+</head>
+<body>
+<nav id="nav" aria-label="Main"></nav>
+
+<header class="hero"><div class="wrap">
+  <h1><span>You pick the mountain.</span> <span>We plan the rest.</span></h1>
+  <div class="lead">
+    <p>Group and private trips in Himachal, Uttarakhand and Ladakh, with drivers and stays we know ourselves.</p>
+    <a class="btn gold" href="#trips">See all trips</a>
+    <a class="btn line" href="#enquire">Ask for a custom trip</a>
+  </div>
+  <div class="collage" id="collage"></div>
+</div></header>
+
+<main>
+<section class="band" id="trips"><div class="wrap">
+  <h2>Trips</h2>
+  <form class="search" id="search" role="search">
+    <label>Where to?<select id="s-where"><option value="">Anywhere</option></select></label>
+    <label>When<select id="s-when"><option value="">Any month</option></select></label>
+    <label>Who's coming<select id="s-who"><option value="">Anyone</option></select></label>
+  </form>
+  <div class="chips" id="chips" role="group" aria-label="Filter trips"></div>
+  <p class="soft" id="count" role="status"></p>
+  <div class="trips" id="trip-grid"></div>
+</div></section>
+
+<section class="band" id="ride"><div class="wrap">
+  <div class="head"><h2>Cars, bikes, vans and a warm bed</h2>
+    <p class="soft">They all come from our own contacts in Himachal and Uttarakhand. Book them with a trip, or ask for just the one you need.</p></div>
+  <div class="ride" id="ride-grid"></div>
+</div></section>
+
+<section class="band" id="how"><div class="wrap">
+  <h2>How it works</h2>
+  <ol class="steps">
+    <li><img class="cut diamond" src="img/uttarakhand-valley.jpg" alt="" loading="lazy"><h3>Choose a trip</h3><p class="soft">Pick one of ours, or tell us your idea and your budget.</p></li>
+    <li><img class="cut temple" src="img/mountain-homestay.jpg" alt="" loading="lazy"><h3>We plan it with you</h3><p class="soft">We agree the dates, stay and vehicle on WhatsApp, and send you a full quote.</p></li>
+    <li><img class="cut peak" src="img/himachal-snow-peaks.jpg" alt="" loading="lazy"><h3>You go up</h3><p class="soft">Your driver and stays are arranged, with a plan ready for bad weather.</p></li>
+  </ol>
+</div></section>
+
+<section class="band" id="experiences"><div class="wrap">
+  <div class="head"><h2>Things to do by day</h2><p class="soft">Add one to a trip, or book it on its own if you're already in the hills.</p></div>
+  <div class="days" id="day-list"></div>
+</div></section>
+
+<section class="night" id="cinema">
+  <div class="dusk" id="dusk" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="film">
+      <div class="screen" id="screen"></div>
+      <div class="txt">
+        <h2>Then the sun goes down, and the film starts</h2>
+        <p>Blankets, hot chocolate, popcorn and a big screen in the mountains. When it's wet or too cold, we move indoors.</p>
+        <dl class="tiers" id="tiers"></dl>
+        <a class="btn gold" href="#enquire" data-item="Cinema under the stars">Ask about a film night</a>
+      </div>
+    </div>
+    <h3 class="after">More to do after dark</h3>
+    <div class="dark" id="night-list"></div>
+  </div>
+  <div class="dawn" id="dawn" aria-hidden="true"></div>
+</section>
+
+<section class="band" id="gallery"><div class="wrap">
+  <div class="head"><h2>From our journeys</h2><p class="soft">Our own photos from Uttarakhand and Himachal.</p></div>
+  <div class="gal" id="gal"></div>
+</div></section>
+
+<section class="band sky" id="enquire"><div class="wrap ask">
+  <div>
+    <h2>Plan your trip</h2>
+    <p>Tell us where and when. We'll contact you with dates and a quote.</p>
+    <h3>See everything before you pay</h3><p>Every trip page shows what's included and what isn't.</p>
+    <h3>Mountain roads close</h3><p>Each trip page says what we do when that happens.</p>
+  </div>
+  <div id="enquiry"></div>
+</div></section>
+</main>
+<footer id="footer"></footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4/dist/umd/supabase.js" integrity="sha384-sLWJsCmP+Z4Qn+HgF7Hi64Djta4fZMu0fcgi3uUL3GFV/ubx2G86LPOuMf7+ZIyX" crossorigin="anonymous"></script>
+<script type="module" src="js/bright.js"></script>
+</body>
+</html>
