@@ -38,7 +38,7 @@ img,video,svg.art{display:block;width:100%;height:100%;object-fit:cover}
 
 /* menu */
 #nav{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:22px;height:70px;padding:0 max(4vw,16px,(100% - 1280px)/2);background:var(--sky)}
-.logo{display:inline-flex;align-items:center;gap:10px;font-size:27px;font-weight:750;font-stretch:88%;text-decoration:none;color:var(--deodar)}
+.logo{display:inline-flex;align-items:center;flex:none}.logo img{display:block;width:auto;height:30px}
 .menu{display:flex;gap:22px;margin-right:auto}
 .menu a,.login{text-decoration:none;font-weight:600;white-space:nowrap}
 .menu a:hover,.login:hover{text-decoration:underline;text-underline-offset:5px}
@@ -154,7 +154,7 @@ textarea{min-height:96px;resize:vertical}
 @media(max-width:640px){.form{grid-template-columns:minmax(0,1fr)}}
 
 #footer{background:var(--deodar);color:#fff}
-#footer .logo{color:#fff}
+#footer .logo img{height:36px}
 #footer .wrap{max-width:calc(1280px + 8vw);display:flex;flex-wrap:wrap;justify-content:space-between;gap:26px;padding:40px max(4vw,16px)}
 .kullu{height:12px;background:repeating-linear-gradient(90deg,var(--red) 0 18px,var(--gold) 18px 24px,var(--ink) 24px 42px,var(--gold) 42px 48px,#fff 48px 54px)}
 .links{display:grid;gap:8px;align-content:start}
