@@ -2445,20 +2445,21 @@
    "steps": [
     {
      "title": "Day 1",
-     "text": "Pick-up and a room to freshen up. Hadimba Temple, Vashisht, Old Manali and Mall Road."
+     "text": "Pick-up and a room to freshen up. Hadimba Temple, Vashisht, Old Manali and Mall Road, then a small bonfire."
     },
     {
      "title": "Day 2",
-     "text": "Through the Atal Tunnel to Sissu, lunch in Lahaul, then back for drop-off."
+     "text": "Through the Atal Tunnel to Sissu, a stop for lunch, then back for drop-off."
     }
    ],
    "includes": [
-    "Pick-up by local cab",
+    "Private cab for both days",
     "One night in a room, booked by us",
-    "Itinerary and instructions on WhatsApp",
-    "Food, as listed in your quote"
+    "Breakfast and dinner, one of each",
+    "A small bonfire in the evening",
+    "Itinerary and instructions on WhatsApp"
    ],
-   "good_to_know": "Heavy snow can close the tunnel road. If it does, we go to Naggar instead.",
+   "good_to_know": "Lunch, activities and entry tickets are not included. Heavy snow can close the tunnel road. If it does, we go to Naggar instead.",
    "price": null,
    "image_url": "",
    "sort": 105,
@@ -2466,7 +2467,6 @@
    "video_url": "",
    "extras": [
     "cinema-under-the-stars",
-    "bonfire-night",
     "live-music-night",
     "stargazing",
     "snow-walk",
@@ -2474,8 +2474,81 @@
    ],
    "bookable": true,
    "pick": true,
-   "group_prices": [],
-   "itinerary": []
+   "group_prices": [
+    {
+     "people": 2,
+     "price": 6499,
+     "note": "One room for the two of you"
+    },
+    {
+     "people": 3,
+     "price": 5499,
+     "note": "A room for every 2 people"
+    },
+    {
+     "people": 4,
+     "price": 4499,
+     "note": "A room for every 2 people"
+    }
+   ],
+   "itinerary": [
+    {
+     "title": "Day 1",
+     "text": "Temples, Old Manali and Mall Road"
+    },
+    {
+     "title": "Day 2",
+     "text": "Atal Tunnel and Sissu"
+    },
+    {
+     "title": "Day 1, 10:00 am",
+     "text": "We pick you up in Manali. Freshen up and leave your bags."
+    },
+    {
+     "title": "Day 1, 11:30 am",
+     "text": "Hadimba Temple and the cedar forest around it."
+    },
+    {
+     "title": "Day 1, 1:00 pm",
+     "text": "Lunch at a café in Old Manali, at your own cost, and time to walk the lanes."
+    },
+    {
+     "title": "Day 1, 3:30 pm",
+     "text": "Vashisht for the temple and the hot springs."
+    },
+    {
+     "title": "Day 1, 5:30 pm",
+     "text": "Mall Road for shopping."
+    },
+    {
+     "title": "Day 1, 7:30 pm",
+     "text": "Dinner, included, and a small bonfire."
+    },
+    {
+     "title": "Day 2, 8:00 am",
+     "text": "Breakfast, included, then check out."
+    },
+    {
+     "title": "Day 2, 9:00 am",
+     "text": "Drive through the Atal Tunnel to Sissu in the Lahaul valley."
+    },
+    {
+     "title": "Day 2, 10:30 am",
+     "text": "Time at Sissu for the lake, the waterfall view and activities if you want them. Activities cost extra."
+    },
+    {
+     "title": "Day 2, 1:00 pm",
+     "text": "Lunch in Sissu, at your own cost."
+    },
+    {
+     "title": "Day 2, 2:30 pm",
+     "text": "Drive back through the tunnel."
+    },
+    {
+     "title": "Day 2, 4:30 pm",
+     "text": "We drop you in Manali."
+    }
+   ]
   },
   {
    "id": "2608e02a-74a6-4c0a-88c9-57d8b7ba449b",
