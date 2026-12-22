@@ -1260,7 +1260,7 @@
     }
    ],
    "from_city": "Delhi",
-   "city_bus_price": null,
+   "city_bus_price": 3000,
    "city_cab_price": null,
    "city_cab_from": 4,
    "city_cab_seats": 6,
