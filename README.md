@@ -55,6 +55,8 @@ The key in `js/config.js` is the publishable key and is safe in a public reposit
 
 Use `admin.html`. Photos are made smaller automatically before upload. Without a photo, a card shows a drawing. **Day plans** holds the 1 and 2 day plans for Kasol and Manali. Add a price there and the planner shows a total. Tick the **extras** each plan offers, such as a bonfire or live music; their names and prices are under **Experiences**. Tick **Main package** to show a plan in the Kasol or Manali section of the homepage, and use **Price by group size** to give it a price for 1, 2, 4 or 8 people; the text and the choices for **Make your own trip** are under **Destinations**. An experience with a photo gets its own scene to swipe to. Untick **Open for booking** to show a seasonal trek without letting people book it. The guide price and the group size that gets a free guide are in **Website details**. The homepage opens with a video. Change or remove it in **Website details**; without a video, the opening photo shows. The two opening videos, `opening-wide` and `opening-tall`, are stock clips from Pexels (numbers 11800509 and 19956283), so never present them as your own trips. To change the full-screen photo at the top of the homepage, open Photos, edit the photo that has 1 in the opening photo box and choose a new picture. Use a wide one, 2,500 pixels or more.
 
+**Group trips** holds trips with fixed dates. Add the dates, the last day to register and the number of places, and the trip appears at the top of the homepage, in the place bar and in a pop-up. People who register are listed under the trip in Admin only. Set someone to **Confirmed** to count them as booked, and type places booked by phone or WhatsApp in the trip itself. A trip leaves the website on the day after it starts. **Full itinerary** in a day plan takes one line per time, such as `Day 1, 9:00 am | What happens`.
+
 `data/content.json` is a saved copy that the site shows if the database can't be reached. It does not update by itself, so refresh it after big price changes.
 
 ## Look after it
@@ -70,7 +72,8 @@ Use `admin.html`. Photos are made smaller automatically before upload. Without a
 - Travellers read only their own profile and enquiries.
 - Only people listed in `public.admins` can change content, upload photos or read all enquiries.
 - If you change the Supabase project, change its address in the `Content-Security-Policy` line of each page too.
-- Enquiries are limited to 5 an hour per phone number and 60 an hour in total.
+- Visitors can register for a group trip but cannot read who else did. They see only the number of places booked.
+- Registrations and enquiries are each limited to 5 an hour per phone number and 60 an hour in total.
 
 ## WhatsApp chat
 

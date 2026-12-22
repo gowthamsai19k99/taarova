@@ -18,7 +18,7 @@
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Manrope:wght@400..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=12">
+<link rel="stylesheet" href="css/site.css?v=13">
 </head>
 <body>
 <nav id="nav" class="over" aria-label="Main"></nav>
@@ -34,10 +34,16 @@
     <a class="explore" href="#kasol">Scroll to explore<svg width="22" height="12" viewBox="0 0 22 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 1l10 10L21 1"/></svg></a></div>
   </div>
 </header>
+<div class="jump" id="jump" role="navigation" aria-label="Places"></div>
 
 <main>
+<section class="band" id="next" hidden><div class="wrap">
+  <div class="head"><h2>Next group trips</h2><p class="soft">Join a group on a fixed date. Places are limited, and yours is booked once we confirm it with you.</p></div>
+  <div id="next-list"></div>
+</div></section>
+
 <section class="band place" id="kasol"><div class="wrap">
-  <div class="intro"><h2>Start with Tosh from Kasol</h2><p class="big" data-about></p></div>
+  <div class="intro"><h2>Start with Kasol and Tosh</h2><p class="big" data-about></p></div>
   <div data-pack></div>
 </div></section>
 
@@ -140,6 +146,6 @@
 </main>
 <footer id="footer"></footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4/dist/umd/supabase.js" integrity="sha384-sLWJsCmP+Z4Qn+HgF7Hi64Djta4fZMu0fcgi3uUL3GFV/ubx2G86LPOuMf7+ZIyX" crossorigin="anonymous"></script>
-<script type="module" src="js/home.js?v=12"></script>
+<script type="module" src="js/home.js?v=13"></script>
 </body>
 </html>
