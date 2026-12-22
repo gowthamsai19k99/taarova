@@ -722,7 +722,8 @@
    "image_url": "img/himachal-snow-peaks.jpg",
    "shape": "tall",
    "sort": 10,
-   "published": true
+   "published": true,
+   "cover": null
   },
   {
    "id": "38225cb1-73b7-4f31-a131-ff2422777dfa",
@@ -730,7 +731,8 @@
    "image_url": "img/kedarnath-temple.jpg",
    "shape": "wide",
    "sort": 20,
-   "published": true
+   "published": true,
+   "cover": 1
   },
   {
    "id": "9d256789-143b-4a05-a84c-c74ed410c1a7",
@@ -738,7 +740,8 @@
    "image_url": "img/kedarnath-trek.jpg",
    "shape": "tall",
    "sort": 30,
-   "published": true
+   "published": true,
+   "cover": null
   },
   {
    "id": "d30ee09c-9266-47fc-8358-5a916a681fba",
@@ -746,7 +749,8 @@
    "image_url": "img/bonfire-sparks.jpg",
    "shape": "wide",
    "sort": 40,
-   "published": true
+   "published": true,
+   "cover": null
   },
   {
    "id": "425efb0a-2f94-42d0-aaf7-37cc94e7036d",
@@ -754,7 +758,8 @@
    "image_url": "img/neelkanth-sunrise.jpg",
    "shape": "tall",
    "sort": 50,
-   "published": true
+   "published": true,
+   "cover": 2
   },
   {
    "id": "c48a9188-72b8-477d-9947-883f79036ac1",
@@ -762,7 +767,8 @@
    "image_url": "img/mountain-homestay.jpg",
    "shape": "tall",
    "sort": 60,
-   "published": true
+   "published": true,
+   "cover": 5
   },
   {
    "id": "d39166d5-2a09-4811-88fe-5eb1c1cce593",
@@ -770,7 +776,8 @@
    "image_url": "img/night-sky-ridge.jpg",
    "shape": "tall",
    "sort": 70,
-   "published": true
+   "published": true,
+   "cover": null
   },
   {
    "id": "d983a835-bba6-45d1-8f5d-5ee2439da249",
@@ -778,7 +785,8 @@
    "image_url": "img/uttarakhand-valley.jpg",
    "shape": "tall",
    "sort": 80,
-   "published": true
+   "published": true,
+   "cover": 3
   },
   {
    "id": "ecdddc23-757a-4d95-afd4-a96ff52a29e1",
@@ -786,7 +794,8 @@
    "image_url": "img/dhari-devi-temple.jpg",
    "shape": "wide",
    "sort": 90,
-   "published": true
+   "published": true,
+   "cover": 6
   },
   {
    "id": "8bb52ac8-c946-49e6-8f50-f2a287e62723",
@@ -794,7 +803,8 @@
    "image_url": "img/badrinath-night.jpg",
    "shape": "square",
    "sort": 100,
-   "published": true
+   "published": true,
+   "cover": null
   },
   {
    "id": "eeda0128-0a9f-465d-92af-46e332d94a98",
@@ -802,14 +812,15 @@
    "image_url": "img/kedarnath-trishul.jpg",
    "shape": "square",
    "sort": 110,
-   "published": true
+   "published": true,
+   "cover": null
   }
  ],
  "site_settings": [
   {
    "id": 1,
-   "hero_title": "The mountains are calling",
-   "hero_note": "Group and private trips · Local drivers and stays · Pay by UPI",
+   "hero_title": "You pick the mountain. We plan the rest.",
+   "hero_note": "Group and private trips in Himachal, Uttarakhand and Ladakh, with drivers and stays we know ourselves.",
    "hero_media_url": "img/himachal-mist.mp4",
    "hero_poster_url": "img/himachal-mist-poster.jpg",
    "whatsapp": "917675983861",
