@@ -1,5 +1,5 @@
-import { SUPABASE_URL, SUPABASE_KEY } from './config.js?v=7';
-import { drawing, skyline } from './peaks.js?v=7';
+import { SUPABASE_URL, SUPABASE_KEY } from './config.js?v=8';
+import { drawing, skyline } from './peaks.js?v=8';
 
 export const sb = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
 // Trips and photos load through a client with no login, so a slow login check can never hold up the page.

@@ -1,4 +1,4 @@
-import { sb, $, esc, inr, pic, safeUrl, MONTHS, WHO, TAGS, LIKES, LEVELS, STATUS, plural, getUser, isAdmin } from './common.js?v=7';
+import { sb, $, esc, inr, pic, safeUrl, MONTHS, WHO, TAGS, LIKES, LEVELS, STATUS, plural, getUser, isAdmin } from './common.js?v=8';
 
 // The database checks admin rights on every read and write. This page only decides what to show.
 const main = $('main');
@@ -22,9 +22,10 @@ const KINDS = {
     ['name', 'Name', 'text', 1], PHOTO, ['price', 'Price in ₹ (empty shows the note)', 'int'], ['price_note', 'Note when there is no price', 'text'], ['destination_slug', 'Destination', 'select', dests],
     ['place', 'Place', 'text'], ['duration', 'Duration', 'text'], SORT, ['tags', 'Filters', 'checks', TAGS], LIVE] },
   destinations: { one: 'destination', title: 'Destinations', sub: d => d.tagline, fields: () => [['name', 'Name', 'text', 1], PHOTO, ['tagline', 'Short description', 'area'], SORT, LIVE] },
-  gallery: { one: 'photo', title: 'Photos', sub: g => /\.mp4$/i.test(g.image_url) ? 'Video' : ({ square: 'Square', tall: 'Tall', wide: 'Wide' })[g.shape], fields: () => [['image_url', 'Photo or short MP4 video', 'image', 1, 'image/jpeg,image/png,image/webp,video/mp4'], ['caption', 'Caption', 'text', 1], ['shape', 'Shape', 'select', { square: 'Square', tall: 'Tall', wide: 'Wide' }], ['cover', 'Opening photo: type 1 to fill the top of the homepage with this photo. Use a wide, sharp one', 'int'], SORT, LIVE] },
+  gallery: { one: 'photo', title: 'Photos', sub: g => /\.mp4$/i.test(g.image_url) ? 'Video' : ({ square: 'Square', tall: 'Tall', wide: 'Wide' })[g.shape], fields: () => [['image_url', 'Photo or short MP4 video', 'image', 1, 'image/jpeg,image/png,image/webp,video/mp4'], ['caption', 'Caption', 'text', 1], ['shape', 'Shape', 'select', { square: 'Square', tall: 'Tall', wide: 'Wide' }], ['cover', 'Opening photo: type 1 to fill the top of the homepage with this photo when there is no opening video. Use a wide, sharp one', 'int'], SORT, LIVE] },
   site_settings: { title: 'Website details', fields: () => [
     ['whatsapp', 'WhatsApp number with country code, digits only (919876543210)', 'text'], ['instagram', 'Instagram name', 'text'], ['email', 'Public email', 'text'], ['hero_title', 'Homepage headline', 'text', 1], ['hero_note', 'Line under the headline', 'text'],
+    ['opening_url', 'Opening video on computers, a wide MP4 (remove it to show the opening photo instead)', 'image', 0, 'video/mp4'], ['opening_tall_url', 'Opening video on phones, an upright MP4 (empty uses the wide one)', 'image', 0, 'video/mp4'],
     ['hero_media_url', 'Photo or MP4 video on the cinema screen', 'image'], ['hero_poster_url', 'Still picture shown while the video loads', 'image'], ['cinema_price', 'Cinema seat price in ₹', 'int'], ['cinema_couple_price', 'Cinema price for two in ₹', 'int'],
     ['guide_free_from', 'Guide is free from how many people', 'int', 1], ['guide_price', 'Guide price in ₹ for smaller groups (empty shows "extra cost")', 'int'],
     ['accounts_open', 'Let travellers create accounts (set up email sending first, see README)', 'bool']] }

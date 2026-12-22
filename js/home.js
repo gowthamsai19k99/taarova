@@ -1,6 +1,6 @@
-import { $, esc, inr, pic, priceText, tripUrl, safeUrl, plural, MONTHS, WHO, TAGS, loadContent, getUser, shell, footer, enquiryForm, isClip, clip, playClips } from './common.js?v=7';
-import { horizon, ridges } from './peaks.js?v=7';
-import { planner, planName } from './plan.js?v=7';
+import { $, esc, inr, pic, priceText, tripUrl, safeUrl, plural, MONTHS, WHO, TAGS, loadContent, getUser, shell, footer, enquiryForm, isClip, clip, playClips } from './common.js?v=8';
+import { horizon, ridges } from './peaks.js?v=8';
+import { planner, planName } from './plan.js?v=8';
 
 // On the homepage itself, menu links scroll instead of loading the page again.
 const nav = user => { shell(user); here($('nav')); paint(); };
@@ -24,11 +24,37 @@ const [c, user] = await Promise.all([loadContent(), getUser()]);
 nav(user);
 const s = c.site_settings[0] || {};
 
-// Full-screen opening. The photo given place 1 in admin fills it.
+// Full-screen opening: a wide video on computers and an upright one on phones, both chosen in admin.
+// Without a video, the photo given place 1 in admin fills it.
 if (s.hero_title) $('hero-title').innerHTML = s.hero_title.match(/[^.!?]+[.!?]*/g).map(x => `<span>${esc(x.trim())}</span>`).join(' ');
 if (s.hero_note) $('hero-note').textContent = s.hero_note;
 const cover = c.gallery.find(g => g.cover === 1 && safeUrl(g.image_url) && !isClip(g.image_url));
-if (cover && cover.image_url !== $('hero-photo').getAttribute('src')) Object.assign($('hero-photo'), { src: cover.image_url, alt: cover.caption });
+const upright = matchMedia('(max-width:900px) and (orientation:portrait)');
+const icon = held => { $('hold').innerHTML = `<svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><path d="${held ? 'M5 3l10 6-10 6z' : 'M4 3h3.5v12H4zM10.5 3H14v12h-3.5z'}"/></svg>`; $('hold').setAttribute('aria-label', held ? 'Play the background video' : 'Pause the background video'); };
+let film, held = false;
+function opening() {
+  const u = safeUrl((upright.matches && s.opening_tall_url) || s.opening_url), img = $('hero-photo');
+  const photo = !isClip(u), poster = !photo && u.startsWith('img/') ? u.replace(/mp4$/i, 'jpg') : '';
+  film?.remove(); film = null; $('hold').hidden = true;
+  $('top').classList.toggle('own', !poster);
+  if (!poster) {
+    $('hero-tall')?.remove();
+    img.src = cover?.image_url || 'img/kedarnath-temple.jpg'; img.alt = cover?.caption || 'Kedarnath temple';
+  }
+  // The still picture stays for visitors who save data, are on a slow connection or turn motion off.
+  const net = navigator.connection || {};
+  if (photo || net.saveData || /2g|3g/.test(net.effectiveType) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  film = Object.assign(document.createElement('video'), { muted: true, loop: true, playsInline: true, src: u });
+  film.setAttribute('aria-hidden', 'true');
+  film.onplaying = e => { e.target.classList.add('on'); $('hold').hidden = false; };
+  $('top').querySelector('picture').after(film);
+  if (!held) film.play().catch(() => {});
+}
+icon(false);
+$('hold').onclick = () => { held = !held; icon(held); held ? film?.pause() : film?.play().catch(() => {}); };
+opening();
+upright.addEventListener('change', opening);
+new IntersectionObserver(([e]) => { if (!film || held) return; e.isIntersecting ? film.play().catch(() => {}) : film.pause(); }).observe($('top'));
 
 // how it works: real plans to pick from, then what a quote covers
 const picks = c.destinations.map(d => (c.plans || []).filter(p => p.destination_slug === d.slug)).filter(a => a.length).flatMap(a => a.slice(0, 2)).slice(0, 4);
