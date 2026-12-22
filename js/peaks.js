@@ -74,6 +74,16 @@ export function ridges(colours) {
   return `<svg viewBox="0 -24 1200 244" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${colours.map((c, i) => `<path fill="${c}" d="${path(rock(LAYERS[from + i], .16, r))}V221H0Z"/>`).join('')}</svg>`;
 }
 
+// For Taarova Gatherings: a ridge whose last slope carries on as a sound wave.
+export function song() {
+  const r = random(12), wave = [[560, 150]];
+  for (let x = 566, i = 1; x <= 1200; x += 6, i++) {
+    const t = (x - 560) / 640, swell = Math.sin(Math.PI * Math.min(1, t * 1.06)) * (.42 + .58 * Math.abs(Math.sin(t * 9.2)));
+    wave.push([x, 150 + (i % 2 ? -1 : 1) * swell * 74 * (.6 + r() * .4)]);
+  }
+  return `<svg viewBox="0 0 1200 236" ${pen} aria-hidden="true">${range([[0, 158], [70, 150], [120, 122, .5], [160, 136], [232, 66, .8], [262, 92], [282, 84], [352, 14, .95], [384, 58], [410, 52], [470, 118], [506, 112, .5], [560, 150]], r, 162, 'none')}<path class="ink late" pathLength="1" d="${path(wave)}" stroke-width="1.3"/></svg>`;
+}
+
 // The line that closes every page, above the footer.
 export function skyline() {
   const r = random(41);

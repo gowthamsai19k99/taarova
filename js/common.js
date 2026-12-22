@@ -1,6 +1,6 @@
-import { SUPABASE_URL, SUPABASE_KEY } from './config.js?v=15';
-import { drawing, skyline } from './peaks.js?v=15';
-import { chat } from './chat.js?v=15';
+import { SUPABASE_URL, SUPABASE_KEY } from './config.js?v=16';
+import { drawing, skyline } from './peaks.js?v=16';
+import { chat } from './chat.js?v=16';
 
 export const sb = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
 // Trips and photos load through a client with no login, so a slow login check can never hold up the page.
@@ -106,7 +106,7 @@ export function shell(user) {
   $('nav').innerHTML = `<a class="logo" href="index.html">${logo('logo')}</a>
     <div class="menu" id="menu">
       <a href="index.html#kasol">Kasol and Tosh</a><a href="index.html#manali">Manali</a><a href="index.html#yatras">Yatras</a>
-      <a href="index.html#experiences">Experiences</a><a href="index.html#plan">Day plans</a><a href="index.html#solo">Solo</a><a href="index.html#gallery">Photos</a><a href="index.html#ride">Cars and stays</a>${stories ? '<a href="blog.html">Blog</a>' : ''}
+      <a href="index.html#experiences">Experiences</a><a href="gatherings.html">Gatherings</a><a href="index.html#plan">Day plans</a><a href="index.html#solo">Solo</a><a href="index.html#gallery">Photos</a><a href="index.html#ride">Cars and stays</a>${stories ? '<a href="blog.html">Blog</a>' : ''}
     </div>
     <a class="login" href="account.html">${user ? 'My trips' : 'Log in'}</a>
     <a class="btn red plan" href="index.html#kasol">Plan my trip</a>

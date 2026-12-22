@@ -1,9 +1,9 @@
-import { names, $, esc, inr, pic, priceText, tripUrl, safeUrl, plural, WHO, TAGS, loadContent, getUser, shell, footer, enquiryForm, isClip, clip, playClips, spy, postCard } from './common.js?v=15';
-import { horizon, ridges } from './peaks.js?v=15';
-import { planner, planName } from './plan.js?v=15';
-import { builder } from './build.js?v=15';
-import { packages, yatra } from './package.js?v=15';
-import { groupTrips, isOpen, joinLine, left, shortDay } from './groups.js?v=15';
+import { names, $, esc, inr, pic, priceText, tripUrl, safeUrl, plural, WHO, TAGS, loadContent, getUser, shell, footer, enquiryForm, isClip, clip, playClips, spy, postCard } from './common.js?v=16';
+import { horizon, ridges } from './peaks.js?v=16';
+import { planner, planName } from './plan.js?v=16';
+import { builder } from './build.js?v=16';
+import { packages, yatra } from './package.js?v=16';
+import { groupTrips, isOpen, joinLine, left, shortDay } from './groups.js?v=16';
 
 // On the homepage itself, menu links scroll instead of loading the page again.
 const nav = user => { shell(user); here($('nav')); paint(); };

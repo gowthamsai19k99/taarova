@@ -1,4 +1,4 @@
-import { esc, plural } from './common.js?v=15';
+import { esc, plural } from './common.js?v=16';
 
 // "Make your own trip" for one place: days, things to do and people, then `send` fills the enquiry form.
 export function builder(root, place, send) {
