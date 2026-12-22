@@ -18,8 +18,8 @@
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Manrope:wght@400..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=16">
-<link rel="stylesheet" href="css/gatherings.css?v=16">
+<link rel="stylesheet" href="css/site.css?v=17">
+<link rel="stylesheet" href="css/gatherings.css?v=17">
 </head>
 <body>
 <nav id="nav" class="over" aria-label="Main"></nav>
@@ -29,10 +29,10 @@
   <div class="wrap">
     <h1 id="hero-title"><span>You pick the mountain.</span> <span>We plan the rest.</span></h1>
     <p id="hero-note">Group and private trips in Himachal, Uttarakhand and Ladakh, with drivers and stays we know ourselves.</p>
-    <div class="go"><a class="btn gold" href="#kasol">Plan my trip</a>
+    <div class="go"><a class="btn gold" href="#trips">Plan my trip</a>
     <a class="btn line" href="#experiences">See experiences</a>
     <button type="button" class="hold" id="hold" hidden></button>
-    <a class="explore" href="#kasol">Scroll to explore<svg width="22" height="12" viewBox="0 0 22 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 1l10 10L21 1"/></svg></a></div>
+    <a class="explore" href="#trips">Scroll to explore<svg width="22" height="12" viewBox="0 0 22 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 1l10 10L21 1"/></svg></a></div>
   </div>
 </header>
 <div class="jump" id="jump" role="navigation" aria-label="Places"></div>
@@ -43,24 +43,17 @@
   <div id="next-list"></div>
 </div></section>
 
-<section class="band place" id="kasol"><div class="wrap">
-  <div class="intro"><h2>Start with Kasol and Tosh</h2><p class="big" data-about></p></div>
-  <div data-pack></div>
-</div></section>
-
-<section class="band place" id="valley"><div class="wrap">
-  <div class="intro"><h2>Go bigger: the whole valley</h2><p class="big">Kasol, Chalal, Manikaran, Tosh and Kutla in one trip. Choose the days and the places, and the plan changes to fit.</p></div>
-  <div data-pack></div>
-</div></section>
-
-<section class="band place manali" id="manali"><div class="wrap">
-  <div class="intro two"><div><h2>Or choose Manali</h2><p class="big" data-about></p></div><div class="horizon" id="horizon"></div></div>
-  <div data-pack></div>
-</div></section>
-
-<section class="band" id="yatras"><div class="wrap">
-  <div class="head"><h2>Do Dham and Char Dham</h2><p class="soft">Two yatras from Haridwar. The temples close for winter and open again in spring, so look through the plans now.</p></div>
-  <div class="yatras" id="yatra-grid"></div>
+<section class="choose" id="trips" data-on="kasol"><div class="wrap">
+  <h2>Where do you want to go?</h2>
+  <div class="worlds" id="worlds" role="group" aria-label="Choose a place">
+    <button type="button" data-world="kasol" aria-pressed="true"><span class="pic"><img src="img/himachal-snow-peaks.jpg" alt=""></span><strong>Kasol and Tosh</strong><span>1 to 5 days</span></button>
+    <button type="button" data-world="manali" aria-pressed="false"><span class="pic" id="manali-pic"></span><strong>Manali</strong><span>1 to 3 days</span></button>
+    <button type="button" data-world="yatras" aria-pressed="false"><span class="pic"><img src="img/kedarnath-temple.jpg" alt=""></span><strong>Do Dham and Char Dham</strong><span>Opens in season</span></button>
+  </div>
+  <div class="world" id="kasol"><div class="intro"><h3>Kasol and Tosh</h3><p data-about></p></div><div data-pack></div></div>
+  <div class="world" id="manali" hidden><div class="intro"><h3>Manali</h3><p data-about></p></div><div data-pack></div></div>
+  <div class="world" id="yatras" hidden><div class="intro"><h3>Do Dham and Char Dham</h3><p>Two yatras from Haridwar. The temples close for winter and open again in spring, so look through the plans now.</p></div>
+    <div class="yatras" id="yatra-grid"></div></div>
 </div></section>
 
 <section class="night" id="experiences">
@@ -163,6 +156,6 @@
 </main>
 <footer id="footer"></footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4/dist/umd/supabase.js" integrity="sha384-sLWJsCmP+Z4Qn+HgF7Hi64Djta4fZMu0fcgi3uUL3GFV/ubx2G86LPOuMf7+ZIyX" crossorigin="anonymous"></script>
-<script type="module" src="js/home.js?v=16"></script>
+<script type="module" src="js/home.js?v=17"></script>
 </body>
 </html>
