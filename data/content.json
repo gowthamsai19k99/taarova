@@ -1156,6 +1156,45 @@
    "video_url": "img/clip-forest-trail.mp4"
   },
   {
+   "id": "c609e382-8ce0-4f56-a971-e4edb4a46cd5",
+   "slug": "kutla-camping",
+   "destination_slug": "kasol-tosh",
+   "days": 2,
+   "name": "Kutla camping night",
+   "likes": [
+    "hiker",
+    "couple",
+    "friends"
+   ],
+   "level": "moderate",
+   "walk": "3 to 5 km uphill from Tosh, 2 to 3 hours",
+   "season": "May, June, September and early October",
+   "summary": "Walk up from Tosh, sleep in a tent on the Kutla meadow and wake up to snow peaks.",
+   "steps": [
+    {
+     "title": "Day 1",
+     "text": "Pick-up, a room to freshen up, then the drive to Tosh. Walk through the forest to Kutla, pitch camp and eat a hot dinner outdoors."
+    },
+    {
+     "title": "Day 2",
+     "text": "Breakfast in the meadow and time to explore, then the walk back to Tosh, the drive down and drop-off."
+    }
+   ],
+   "includes": [
+    "Pick-up by local cab",
+    "A room to freshen up and leave your bags",
+    "Tent, sleeping bag and mat",
+    "Itinerary and instructions on WhatsApp",
+    "Food, as listed in your quote"
+   ],
+   "good_to_know": "Nights are cold even in summer, so bring warm layers. We check the camping rules before you pay. If camping isn't allowed or the weather turns, you sleep in a room in Tosh instead.",
+   "price": null,
+   "image_url": "img/clip-kutla-camp.jpg",
+   "sort": 55,
+   "published": true,
+   "video_url": "img/clip-kutla-camp.mp4"
+  },
+  {
    "id": "ac7f1392-16b1-490e-b539-a8410e02927e",
    "slug": "kheerganga-day-trek",
    "destination_slug": "kasol-tosh",
