@@ -53,7 +53,7 @@ The key in `js/config.js` is the publishable key and is safe in a public reposit
 
 ## Change content
 
-Use `admin.html`. Photos are made smaller automatically before upload. Without a photo, a card shows a drawing. **Day plans** holds the 1 and 2 day plans for Kasol and Manali. Add a price there and the planner shows a total. The guide price and the group size that gets a free guide are in **Website details**. To change the photos at the top of the homepage, open Photos and give a photo a collage place from 1 to 6.
+Use `admin.html`. Photos are made smaller automatically before upload. Without a photo, a card shows a drawing. **Day plans** holds the 1 and 2 day plans for Kasol and Manali. Add a price there and the planner shows a total. The guide price and the group size that gets a free guide are in **Website details**. To change the full-screen photo at the top of the homepage, open Photos, edit the photo that has 1 in the opening photo box and choose a new picture. Use a wide one, 2,500 pixels or more.
 
 `data/content.json` is a saved copy that the site shows if the database can't be reached. It does not update by itself, so refresh it after big price changes.
 
