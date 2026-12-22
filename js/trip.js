@@ -1,4 +1,4 @@
-import { $, esc, inr, pic, priceText, tripUrl, plural, loadContent, getUser, shell, footer, enquiryForm } from './common.js?v=8';
+import { names, $, esc, inr, pic, priceText, tripUrl, plural, loadContent, getUser, shell, footer, enquiryForm } from './common.js?v=9';
 
 shell(null);
 const [c, user] = await Promise.all([loadContent(), getUser()]);
@@ -30,4 +30,4 @@ if (!t) {
   $('ask').onclick = e => { e.preventDefault(); $('enquire').scrollIntoView(); };
   enquiryForm($('enquiry'), { items: c.trips.map(x => x.name), selected: t.name, settings: s, user });
 }
-footer(s);
+footer(s, { places: names(c.destinations), item: t?.name });

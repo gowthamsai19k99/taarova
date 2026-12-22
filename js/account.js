@@ -1,8 +1,9 @@
-import { sb, $, esc, inr, STATUS, loadContent, getUser, isAdmin, shell, footer } from './common.js?v=8';
+import { names, sb, $, esc, inr, STATUS, loadContent, getUser, isAdmin, shell, footer } from './common.js?v=9';
 
 shell(null);
-const settings = (await loadContent()).site_settings[0] || {};
-footer(settings);
+const content = await loadContent();
+const settings = content.site_settings[0] || {};
+footer(settings, { places: names(content.destinations) });
 // New accounts need working email, so the owner switches them on in admin once that is set up.
 const canJoin = settings.accounts_open === true;
 const main = $('main');

@@ -1,6 +1,6 @@
-import { $, esc, inr, pic, priceText, tripUrl, safeUrl, plural, MONTHS, WHO, TAGS, loadContent, getUser, shell, footer, enquiryForm, isClip, clip, playClips } from './common.js?v=8';
-import { horizon, ridges } from './peaks.js?v=8';
-import { planner, planName } from './plan.js?v=8';
+import { names, $, esc, inr, pic, priceText, tripUrl, safeUrl, plural, MONTHS, WHO, TAGS, loadContent, getUser, shell, footer, enquiryForm, isClip, clip, playClips } from './common.js?v=9';
+import { horizon, ridges } from './peaks.js?v=9';
+import { planner, planName } from './plan.js?v=9';
 
 // On the homepage itself, menu links scroll instead of loading the page again.
 const nav = user => { shell(user); here($('nav')); paint(); };
@@ -128,7 +128,7 @@ const plans = planner(c, s, ({ item, people, party, note }) => {
   $('enq').dispatchEvent(new Event('input'));
 });
 $('solo-plans').onclick = () => plans?.solo();
-footer(s);
+footer(s, { places: names(c.destinations) });
 here($('footer'));
 document.addEventListener('click', e => {
   const a = e.target.closest('[data-item]');

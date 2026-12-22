@@ -1,5 +1,6 @@
-import { SUPABASE_URL, SUPABASE_KEY } from './config.js?v=8';
-import { drawing, skyline } from './peaks.js?v=8';
+import { SUPABASE_URL, SUPABASE_KEY } from './config.js?v=9';
+import { drawing, skyline } from './peaks.js?v=9';
+import { chat } from './chat.js?v=9';
 
 export const sb = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
 // Trips and photos load through a client with no login, so a slow login check can never hold up the page.
@@ -45,6 +46,7 @@ export const pic = (x, eager) => {
 };
 export const priceText = t => t.price == null ? 'Price on request' : `From <b>${inr(t.price)}</b> per ${esc(t.price_unit)}`;
 export const plural = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`;
+export const names = list => (list || []).map(x => x.name);
 export const tripUrl = t => `trip.html?trip=${encodeURIComponent(t.slug)}#${encodeURIComponent(t.slug)}`;
 
 const TABLES = ['destinations', 'trips', 'experiences', 'gallery', 'plans', 'site_settings'];
@@ -91,7 +93,8 @@ export function shell(user) {
   $('menu').onclick = () => toggle(false);
 }
 
-export function footer(s = {}) {
+// The WhatsApp button opens a short chat first. `ask` holds its places, and the trip when the page is about one.
+export function footer(s = {}, ask = {}) {
   const wa = /^[0-9]{8,15}$/.test(s.whatsapp || '') ? s.whatsapp : '';
   const ig = (s.instagram || '').replace(/^@/, '').replace(/[^\w.]/g, '');
   const rows = [
@@ -103,7 +106,8 @@ export function footer(s = {}) {
     <div><a class="logo" href="index.html">${logo('logo-white')}</a><p class="small">Himalayan trips in Himachal, Uttarakhand and Ladakh.</p></div>
     <div class="small links">${rows.join('') || '<a href="index.html#enquire">Send us an enquiry</a>'}</div>
     <div class="small links"><a href="account.html">My account</a><a href="terms.html">Booking terms</a><a href="privacy.html">Privacy</a><span>© ${new Date().getFullYear()} Taarova</span></div></div>
-    ${wa ? `<a class="wa" href="https://wa.me/${wa}" aria-label="Chat on WhatsApp"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3Zm5.8 15.7c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8 1 3.9.8a3.3 3.3 0 0 0 2.1-1.5 2.7 2.7 0 0 0 .2-1.5c-.1-.2-.3-.3-.6-.4Z"/></svg></a>` : ''}`;
+    ${wa ? `<button type="button" class="wa" id="wa" aria-label="Write to us on WhatsApp" aria-haspopup="dialog" aria-expanded="false"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3Zm5.8 15.7c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8 1 3.9.8a3.3 3.3 0 0 0 2.1-1.5 2.7 2.7 0 0 0 .2-1.5c-.1-.2-.3-.3-.6-.4Z"/></svg></button>` : ''}`;
+  if (wa) chat($('wa'), { wa, ...ask });
 }
 
 // ---------- enquiry form, used on the home page and on every trip page ----------
