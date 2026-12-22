@@ -72,13 +72,13 @@
    "id": "f0d1f848-c1c4-4cf4-8a28-453e0ef17423",
    "slug": "kedarnath-badrinath-yatra",
    "destination_slug": "kedarnath-badrinath",
-   "name": "Kedarnath & Badrinath yatra",
+   "name": "Do Dham yatra: Kedarnath and Badrinath",
    "summary": "Both dhams in six days from Haridwar, with one night at Kedarnath so you can attend the early morning darshan without rushing back down.",
    "nights": 5,
    "start_city": "Haridwar",
-   "price": 14999,
+   "price": null,
    "price_unit": "person",
-   "dates": "May to October, dates on request",
+   "dates": "May to October, opens in season",
    "months": [
     5,
     6,
@@ -140,7 +140,101 @@
    "good_to_know": "Yatra registration is compulsory. The trek to Kedarnath is long and steep, so check with your doctor if you have heart, breathing or blood pressure problems. Opening and closing dates are announced each year.",
    "sort": 10,
    "published": true,
-   "updated_at": "2026-12-22T00:06:22.959726+00:00"
+   "updated_at": "2026-12-22T00:06:22.959726+00:00",
+   "bookable": false,
+   "group_prices": []
+  },
+  {
+   "id": "024dc97e-b0b0-5078-890f-7e88ed417f3d",
+   "slug": "char-dham-yatra",
+   "destination_slug": "kedarnath-badrinath",
+   "name": "Char Dham yatra",
+   "summary": "All four dhams in ten days from Haridwar: Yamunotri, Gangotri, Kedarnath and Badrinath, in the traditional order.",
+   "nights": 9,
+   "start_city": "Haridwar",
+   "price": null,
+   "price_unit": "person",
+   "dates": "May to October, opens in season",
+   "months": [
+    5,
+    6,
+    9,
+    10
+   ],
+   "audience": [
+    "family",
+    "solo",
+    "friends",
+    "couple"
+   ],
+   "tags": [
+    "yatra",
+    "group",
+    "private"
+   ],
+   "badge": "Yatra",
+   "image_url": "img/uttarakhand-valley.jpg",
+   "itinerary": [
+    {
+     "title": "Haridwar to Barkot",
+     "text": "Drive up through Dehradun and Mussoorie into the Yamuna valley."
+    },
+    {
+     "title": "Yamunotri",
+     "text": "Drive to Janki Chatti, walk or ride up to the temple, then return to Barkot."
+    },
+    {
+     "title": "Barkot to Uttarkashi",
+     "text": "A shorter drive, with time for the Vishwanath temple in the evening."
+    },
+    {
+     "title": "Gangotri",
+     "text": "Drive along the Bhagirathi to Gangotri for darshan, then return to Uttarkashi."
+    },
+    {
+     "title": "Uttarkashi to Guptkashi",
+     "text": "A long mountain drive to the Mandakini valley."
+    },
+    {
+     "title": "Trek to Kedarnath",
+     "text": "Early transfer to Sonprayag and Gaurikund, then the trek up. Night at Kedarnath."
+    },
+    {
+     "title": "Kedarnath darshan and return",
+     "text": "Morning darshan, then walk down and drive to Guptkashi."
+    },
+    {
+     "title": "Drive to Badrinath",
+     "text": "A scenic drive, with evening aarti if the road is on time."
+    },
+    {
+     "title": "Badrinath and Mana village",
+     "text": "Morning darshan, a visit to Mana, then drive down to Rudraprayag."
+    },
+    {
+     "title": "Back to Haridwar",
+     "text": "Stop at Dhari Devi temple and reach Haridwar by evening."
+    }
+   ],
+   "includes": [
+    "Shared vehicle from Haridwar and back",
+    "9 nights on sharing basis",
+    "Breakfast and dinner",
+    "Help with yatra registration",
+    "Trip coordinator"
+   ],
+   "excludes": [
+    "Pony, palki or helicopter",
+    "Lunch and snacks",
+    "Special puja tickets",
+    "5% GST"
+   ],
+   "good_to_know": "Yatra registration is compulsory. Yamunotri and Kedarnath both need a steep walk, so check with your doctor if you have heart, breathing or blood pressure problems. Opening and closing dates are announced each year, and rain can change the route.",
+   "sort": 12,
+   "published": true,
+   "updated_at": "2026-12-22T00:06:22.959726+00:00",
+   "bookable": false,
+   "group_prices": []
   },
   {
    "id": "663db7b9-a3bd-47f9-87ba-1fdf5fb52b46",
@@ -210,7 +304,9 @@
    "good_to_know": "The road to Barshaini can close after snow or heavy rain. If it does, we stay in Kasol or a nearby village.",
    "sort": 20,
    "published": true,
-   "updated_at": "2026-12-22T00:06:22.959726+00:00"
+   "updated_at": "2026-12-22T00:06:22.959726+00:00",
+   "bookable": true,
+   "group_prices": []
   },
   {
    "id": "931ab161-53d3-4410-80ab-930b75e0f423",
@@ -277,7 +373,9 @@
    "good_to_know": "Snow depends on the weather. Roads past Solang and the tunnel are controlled by the local administration.",
    "sort": 30,
    "published": true,
-   "updated_at": "2026-12-22T00:06:22.959726+00:00"
+   "updated_at": "2026-12-22T00:06:22.959726+00:00",
+   "bookable": true,
+   "group_prices": []
   },
   {
    "id": "41230f1c-b3be-41eb-9d2a-3efd8913dc77",
@@ -346,7 +444,9 @@
    "good_to_know": "Outdoor film nights move indoors when it is wet or too cold.",
    "sort": 40,
    "published": true,
-   "updated_at": "2026-12-22T00:06:22.959726+00:00"
+   "updated_at": "2026-12-22T00:06:22.959726+00:00",
+   "bookable": true,
+   "group_prices": []
   },
   {
    "id": "d3e14917-694f-42f7-ab32-e3f50c988557",
@@ -417,7 +517,9 @@
    "good_to_know": "Price is per adult with at least four adults travelling. Ask us for child rates.",
    "sort": 50,
    "published": true,
-   "updated_at": "2026-12-22T00:06:22.959726+00:00"
+   "updated_at": "2026-12-22T00:06:22.959726+00:00",
+   "bookable": true,
+   "group_prices": []
   },
   {
    "id": "703b7c65-de36-4f83-9fec-828f0fbaf9fe",
@@ -498,7 +600,9 @@
    "good_to_know": "You will sleep above 3,000 metres. Talk to your doctor before booking if you have heart or breathing problems, and tell us straight away if you feel unwell on the trip.",
    "sort": 70,
    "published": true,
-   "updated_at": "2026-12-22T00:06:22.959726+00:00"
+   "updated_at": "2026-12-22T00:06:22.959726+00:00",
+   "bookable": true,
+   "group_prices": []
   }
  ],
  "experiences": [
@@ -518,7 +622,8 @@
    "sort": 10,
    "published": true,
    "price_unit": "person",
-   "summary": "Blankets, hot chocolate, popcorn and a big screen in the mountains."
+   "summary": "Blankets, hot chocolate, popcorn and a big screen in the mountains.",
+   "featured": false
   },
   {
    "id": "7c7ace63-acf8-4d24-af27-37a0b8e835e7",
@@ -537,7 +642,8 @@
    "sort": 20,
    "published": true,
    "price_unit": "group",
-   "summary": "Sit close, warm your hands and stay up talking. We bring the wood and look after the fire."
+   "summary": "Sit close, warm your hands and stay up talking. We bring the wood and look after the fire.",
+   "featured": true
   },
   {
    "id": "50feb3b9-0ff8-4dc0-a499-a712708641ee",
@@ -556,7 +662,27 @@
    "sort": 25,
    "published": true,
    "price_unit": "person",
-   "summary": "Local musicians play for your group, by the fire or indoors."
+   "summary": "Local musicians play for your group, by the fire or indoors.",
+   "featured": true
+  },
+  {
+   "id": "0b944271-59cf-5feb-999b-4ab2f99801ca",
+   "slug": "forest-food-kutla",
+   "destination_slug": "kasol-tosh",
+   "name": "Food in the forest at Kutla",
+   "place": "Kutla, above Tosh",
+   "duration": "Half a day, plus the walk",
+   "price": null,
+   "price_note": "Price on request",
+   "tags": [
+    "adventure"
+   ],
+   "image_url": "img/clip-kutla-camp.mp4",
+   "sort": 25,
+   "published": true,
+   "price_unit": "person",
+   "summary": "Walk up from Tosh, find a quiet spot in the forest and eat a hot meal cooked outdoors.",
+   "featured": true
   },
   {
    "id": "925275f4-af48-4984-a06c-0c82b9144d40",
@@ -575,7 +701,8 @@
    "sort": 30,
    "published": true,
    "price_unit": "person",
-   "summary": ""
+   "summary": "",
+   "featured": false
   },
   {
    "id": "694c8f3b-f95c-4840-bb50-86c7a511ac64",
@@ -593,7 +720,8 @@
    "sort": 40,
    "published": true,
    "price_unit": "person",
-   "summary": ""
+   "summary": "",
+   "featured": false
   },
   {
    "id": "39d9819d-3fb9-40cd-9842-022d164d9779",
@@ -611,7 +739,8 @@
    "sort": 50,
    "published": true,
    "price_unit": "person",
-   "summary": "Walk a little way from the lights and look up. It needs a clear night, so we pick the evening with you."
+   "summary": "Walk a little way from the lights and look up. It needs a clear night, so we pick the evening with you.",
+   "featured": true
   },
   {
    "id": "8c0ec3ad-deeb-4bef-8c06-acc4435518ff",
@@ -630,7 +759,8 @@
    "sort": 60,
    "published": true,
    "price_unit": "person",
-   "summary": ""
+   "summary": "",
+   "featured": false
   },
   {
    "id": "ac29f0a9-1dcf-484e-9999-01a5e4b8d1c2",
@@ -648,7 +778,65 @@
    "sort": 70,
    "published": true,
    "price_unit": "person",
-   "summary": ""
+   "summary": "Take off from Solang with a pilot and land in the valley. It depends on the wind.",
+   "featured": true
+  },
+  {
+   "id": "a2b63f41-5c3b-51ae-8e3f-f243b328d9aa",
+   "slug": "bir-billing-paragliding",
+   "destination_slug": "manali",
+   "name": "Paragliding in Bir Billing",
+   "place": "Bir Billing, Himachal",
+   "duration": "Half a day",
+   "price": null,
+   "price_note": "Price on request",
+   "tags": [
+    "adventure"
+   ],
+   "image_url": "",
+   "sort": 72,
+   "published": true,
+   "price_unit": "person",
+   "summary": "Fly with a pilot from Billing down to Bir. It depends on the wind, and it stops in the monsoon.",
+   "featured": true
+  },
+  {
+   "id": "74623a3f-35ba-5965-a270-51b7118bb24b",
+   "slug": "rafting-manali",
+   "destination_slug": "manali",
+   "name": "River rafting near Manali",
+   "place": "Beas river, Kullu valley",
+   "duration": "Half a day",
+   "price": null,
+   "price_note": "Price on request",
+   "tags": [
+    "adventure"
+   ],
+   "image_url": "",
+   "sort": 74,
+   "published": true,
+   "price_unit": "person",
+   "summary": "Rapids on the Beas with a guide, a helmet and a life jacket. It stops in the monsoon.",
+   "featured": true
+  },
+  {
+   "id": "1059aaef-001b-5d60-a4bc-d19040c2358f",
+   "slug": "rafting-rishikesh",
+   "destination_slug": "kedarnath-badrinath",
+   "name": "River rafting in Rishikesh",
+   "place": "Ganga, Rishikesh",
+   "duration": "Half a day",
+   "price": null,
+   "price_note": "Price on request",
+   "tags": [
+    "adventure"
+   ],
+   "image_url": "",
+   "sort": 76,
+   "published": true,
+   "price_unit": "person",
+   "summary": "Rapids on the Ganga with a guide, a helmet and a life jacket. It stops in the monsoon.",
+   "featured": true
   },
   {
    "id": "b0de6e9e-9d3f-41d3-a93d-a873084af9bd",
@@ -666,7 +854,8 @@
    "sort": 80,
    "published": true,
    "price_unit": "person",
-   "summary": "Help cook a mountain dinner over the fire in Tosh, then sit down and eat it together."
+   "summary": "Help cook a mountain dinner over the fire in Tosh, then sit down and eat it together.",
+   "featured": true
   },
   {
    "id": "118602c8-b788-4d5a-a705-c6eb334b5c21",
@@ -684,7 +873,8 @@
    "sort": 90,
    "published": true,
    "price_unit": "person",
-   "summary": ""
+   "summary": "",
+   "featured": false
   },
   {
    "id": "342ac3e2-dd53-4bfa-b71b-ee0527a0354c",
@@ -702,7 +892,8 @@
    "sort": 95,
    "published": true,
    "price_unit": "person",
-   "summary": ""
+   "summary": "",
+   "featured": false
   },
   {
    "id": "247a7e0b-4104-4345-8d10-573483c16557",
@@ -720,7 +911,8 @@
    "sort": 100,
    "published": true,
    "price_unit": "person",
-   "summary": ""
+   "summary": "",
+   "featured": false
   }
  ],
  "gallery": [
@@ -1014,7 +1206,8 @@
     "live-music-night"
    ],
    "bookable": true,
-   "pick": true
+   "pick": false,
+   "group_prices": []
   },
   {
    "id": "fc3fc1dd-41ec-443b-8b7c-3dd7a10cf38b",
@@ -1063,7 +1256,8 @@
     "live-music-night"
    ],
    "bookable": true,
-   "pick": true
+   "pick": false,
+   "group_prices": []
   },
   {
    "id": "a86a69ea-ae53-4796-b5d0-548efc6de5ea",
@@ -1119,7 +1313,8 @@
     "pahadi-cooking"
    ],
    "bookable": true,
-   "pick": true
+   "pick": true,
+   "group_prices": []
   },
   {
    "id": "e4e67382-83a5-40e5-bf81-bd25e07f3498",
@@ -1151,9 +1346,9 @@
    ],
    "includes": [
     "Pick-up by local cab",
-    "Your room for the night, booked by us",
-    "Itinerary and instructions on WhatsApp",
-    "Food, as listed in your quote"
+    "One night in a room, booked by us",
+    "Breakfast and dinner, one of each",
+    "Itinerary and instructions on WhatsApp"
    ],
    "good_to_know": "If snow closes the Tosh road, we stay in Kasol or a nearby village.",
    "price": null,
@@ -1170,7 +1365,205 @@
     "village-walk"
    ],
    "bookable": true,
-   "pick": true
+   "pick": true,
+   "group_prices": [
+    {
+     "people": 1,
+     "price": 2300,
+     "note": "Shared cab up to Tosh. You pay for the cab back"
+    },
+    {
+     "people": 2,
+     "price": 2650,
+     "note": "Private cab both ways, and a room for every 2 people"
+    },
+    {
+     "people": 4,
+     "price": 2150,
+     "note": "Private cab both ways, and a room for every 2 people"
+    },
+    {
+     "people": 8,
+     "price": 2250,
+     "note": "Private cabs both ways, a room for every 2 people, and a free local guide for one day"
+    }
+   ]
+  },
+  {
+   "id": "38bd754c-b40a-50aa-8cb0-f0140a71cb76",
+   "slug": "kasol-tosh-three-days",
+   "destination_slug": "kasol-tosh",
+   "days": 3,
+   "name": "The whole valley in 3 days",
+   "likes": [
+    "first",
+    "family",
+    "couple",
+    "cafe",
+    "friends",
+    "solo"
+   ],
+   "level": "easy",
+   "walk": "Short walks each day, up to 2 hours",
+   "season": "March to November",
+   "summary": "Kasol, Chalal, Manikaran and Tosh, with a day by the river and a night in the mountains.",
+   "steps": [
+    {
+     "title": "Day 1",
+     "text": "Pick-up, a room to freshen up and time in the Kasol cafés by the river. Then walk through the pines to Chalal village."
+    },
+    {
+     "title": "Day 2",
+     "text": "Manikaran for the gurudwara, the temple and the hot springs. Then drive up to Tosh for the night."
+    },
+    {
+     "title": "Day 3",
+     "text": "Walk to the Tosh waterfall and stop for a café lunch. Then the drive back down to Kasol."
+    }
+   ],
+   "includes": [
+    "Pick-up by local cab",
+    "Two nights in a room, booked by us",
+    "Itinerary and instructions on WhatsApp",
+    "Food, as listed in your quote"
+   ],
+   "good_to_know": "If snow closes the Tosh road, we stay in Kasol or a nearby village.",
+   "price": null,
+   "image_url": "img/tosh-cafe-view.jpg",
+   "sort": 42,
+   "published": true,
+   "video_url": "",
+   "extras": [
+    "cinema-under-the-stars",
+    "bonfire-night",
+    "live-music-night",
+    "pahadi-cooking",
+    "kutla-day-walk",
+    "village-walk"
+   ],
+   "bookable": true,
+   "pick": true,
+   "group_prices": []
+  },
+  {
+   "id": "f5e5ba8f-d71d-57cd-a6af-18c74b529bbf",
+   "slug": "kasol-tosh-four-days",
+   "destination_slug": "kasol-tosh",
+   "days": 4,
+   "name": "The whole valley in 4 days",
+   "likes": [
+    "couple",
+    "friends",
+    "hiker",
+    "solo"
+   ],
+   "level": "moderate",
+   "walk": "Short walks, and one steep climb to Kutla",
+   "season": "April to November",
+   "summary": "Kasol, Chalal, Manikaran and Tosh, with a full day walking up to the Kutla meadow.",
+   "steps": [
+    {
+     "title": "Day 1",
+     "text": "Pick-up, a room to freshen up and time in the Kasol cafés by the river. Then walk through the pines to Chalal village."
+    },
+    {
+     "title": "Day 2",
+     "text": "Manikaran for the gurudwara, the temple and the hot springs. Then drive up to Tosh for the night."
+    },
+    {
+     "title": "Day 3",
+     "text": "Walk up through the forest to Kutla. Lunch in the meadow, then walk back down to Tosh."
+    },
+    {
+     "title": "Day 4",
+     "text": "Walk to the Tosh waterfall and stop for a café lunch. Then the drive back down to Kasol."
+    }
+   ],
+   "includes": [
+    "Pick-up by local cab",
+    "Three nights in a room, booked by us",
+    "Itinerary and instructions on WhatsApp",
+    "Food, as listed in your quote"
+   ],
+   "good_to_know": "Kutla is a steep walk, best from April to November. Tell us if anyone in your group finds climbing hard.",
+   "price": null,
+   "image_url": "img/kutla-trail-rock.jpg",
+   "sort": 43,
+   "published": true,
+   "video_url": "",
+   "extras": [
+    "cinema-under-the-stars",
+    "bonfire-night",
+    "live-music-night",
+    "pahadi-cooking",
+    "kutla-day-walk",
+    "village-walk"
+   ],
+   "bookable": true,
+   "pick": true,
+   "group_prices": []
+  },
+  {
+   "id": "0db16c2b-f116-5365-af14-6cde97291e81",
+   "slug": "kasol-tosh-five-days",
+   "destination_slug": "kasol-tosh",
+   "days": 5,
+   "name": "The whole valley in 5 days",
+   "likes": [
+    "couple",
+    "friends",
+    "hiker"
+   ],
+   "level": "moderate",
+   "walk": "Short walks, and one steep climb to Kutla",
+   "season": "May, June, September and early October",
+   "summary": "Everything in the valley, with a night in a tent on the Kutla meadow.",
+   "steps": [
+    {
+     "title": "Day 1",
+     "text": "Pick-up, a room to freshen up and time in the Kasol cafés by the river. Then walk through the pines to Chalal village."
+    },
+    {
+     "title": "Day 2",
+     "text": "Manikaran for the gurudwara, the temple and the hot springs. Then drive up to Tosh for the night."
+    },
+    {
+     "title": "Day 3",
+     "text": "Walk up through the forest to Kutla. Pitch camp and eat dinner outdoors."
+    },
+    {
+     "title": "Day 4",
+     "text": "Breakfast in the meadow, then walk back down to Tosh. A free afternoon in the village."
+    },
+    {
+     "title": "Day 5",
+     "text": "Walk to the Tosh waterfall and stop for a café lunch. Then the drive back down to Kasol."
+    }
+   ],
+   "includes": [
+    "Pick-up by local cab",
+    "Three nights in a room, booked by us",
+    "One night in a tent, with sleeping bag and mat",
+    "Itinerary and instructions on WhatsApp",
+    "Food, as listed in your quote"
+   ],
+   "good_to_know": "Kutla is a steep walk, best from April to November. Tell us if anyone in your group finds climbing hard. We check the camping rules before you pay. If camping isn't allowed or the weather turns, you sleep in a room in Tosh instead.",
+   "price": null,
+   "image_url": "img/clip-kutla-camp.jpg",
+   "sort": 44,
+   "published": true,
+   "video_url": "",
+   "extras": [
+    "cinema-under-the-stars",
+    "bonfire-night",
+    "live-music-night",
+    "pahadi-cooking",
+    "kutla-day-walk",
+    "village-walk"
+   ],
+   "bookable": true,
+   "pick": true,
+   "group_prices": []
   },
   {
    "id": "1116a8b2-ae95-4305-a3a0-ec51c6b2c8b2",
@@ -1216,7 +1609,8 @@
     "village-walk"
    ],
    "bookable": true,
-   "pick": false
+   "pick": false,
+   "group_prices": []
   },
   {
    "id": "635dd833-f90b-4cb4-80f4-ea6b8a8a7fdc",
@@ -1261,7 +1655,8 @@
     "village-walk"
    ],
    "bookable": true,
-   "pick": true
+   "pick": false,
+   "group_prices": []
   },
   {
    "id": "ac7f1392-16b1-490e-b539-a8410e02927e",
@@ -1306,7 +1701,8 @@
     "village-walk"
    ],
    "bookable": false,
-   "pick": false
+   "pick": false,
+   "group_prices": []
   },
   {
    "id": "258874e9-eaeb-43cd-b193-240ae3f735c8",
@@ -1364,7 +1760,8 @@
     "live-music-night"
    ],
    "bookable": false,
-   "pick": false
+   "pick": false,
+   "group_prices": []
   },
   {
    "id": "21c6c4ce-6885-4ce3-b392-2f5e2d70479e",
@@ -1416,7 +1813,8 @@
     "paragliding"
    ],
    "bookable": true,
-   "pick": true
+   "pick": true,
+   "group_prices": []
   },
   {
    "id": "57d5145e-4fc1-4e35-8d97-57b8126b6a59",
@@ -1468,7 +1866,8 @@
     "stargazing"
    ],
    "bookable": true,
-   "pick": true
+   "pick": false,
+   "group_prices": []
   },
   {
    "id": "1d88188a-6a3a-40b8-990a-545bc5284473",
@@ -1519,7 +1918,8 @@
     "paragliding"
    ],
    "bookable": true,
-   "pick": true
+   "pick": false,
+   "group_prices": []
   },
   {
    "id": "4ae4e98b-7b2f-443c-85ed-85ad923ed0de",
@@ -1569,7 +1969,59 @@
     "paragliding"
    ],
    "bookable": true,
-   "pick": true
+   "pick": false,
+   "group_prices": []
+  },
+  {
+   "id": "51695c20-0a07-5e4d-8c07-fdee7e9b87bb",
+   "slug": "manali-sissu-two-days",
+   "destination_slug": "manali",
+   "days": 2,
+   "name": "Manali town and Sissu",
+   "likes": [
+    "first",
+    "family",
+    "couple",
+    "friends",
+    "solo"
+   ],
+   "level": "easy",
+   "walk": "Short walks around town",
+   "season": "All year, if the road is open",
+   "summary": "The old temples and lanes of Manali, then through the Atal Tunnel to a different valley.",
+   "steps": [
+    {
+     "title": "Day 1",
+     "text": "Pick-up and a room to freshen up. Hadimba Temple, Vashisht, Old Manali and Mall Road."
+    },
+    {
+     "title": "Day 2",
+     "text": "Through the Atal Tunnel to Sissu, lunch in Lahaul, then back for drop-off."
+    }
+   ],
+   "includes": [
+    "Pick-up by local cab",
+    "One night in a room, booked by us",
+    "Itinerary and instructions on WhatsApp",
+    "Food, as listed in your quote"
+   ],
+   "good_to_know": "Heavy snow can close the tunnel road. If it does, we go to Naggar instead.",
+   "price": null,
+   "image_url": "",
+   "sort": 105,
+   "published": true,
+   "video_url": "",
+   "extras": [
+    "cinema-under-the-stars",
+    "bonfire-night",
+    "live-music-night",
+    "stargazing",
+    "snow-walk",
+    "paragliding"
+   ],
+   "bookable": true,
+   "pick": true,
+   "group_prices": []
   },
   {
    "id": "2608e02a-74a6-4c0a-88c9-57d8b7ba449b",
@@ -1615,7 +2067,8 @@
     "paragliding"
    ],
    "bookable": true,
-   "pick": true
+   "pick": false,
+   "group_prices": []
   },
   {
    "id": "2a7e5ccd-3d5a-4719-9541-b0015c4ba789",
@@ -1664,7 +2117,63 @@
     "paragliding"
    ],
    "bookable": true,
-   "pick": false
+   "pick": false,
+   "group_prices": []
+  },
+  {
+   "id": "7db6ba00-54b4-55ac-b50e-4e47f42b5b2e",
+   "slug": "manali-three-days",
+   "destination_slug": "manali",
+   "days": 3,
+   "name": "Manali, Solang and Sissu, the full trip",
+   "likes": [
+    "first",
+    "family",
+    "couple",
+    "friends",
+    "solo"
+   ],
+   "level": "easy",
+   "walk": "Short walks, plus activities you choose",
+   "season": "All year, if the road is open",
+   "summary": "Town, snow valley and the far side of the tunnel, with a day for each.",
+   "steps": [
+    {
+     "title": "Day 1",
+     "text": "Pick-up and a room to freshen up. Hadimba Temple, Vashisht, Old Manali and Mall Road."
+    },
+    {
+     "title": "Day 2",
+     "text": "Solang Valley for the ropeway, snow play or paragliding. Evening by the river in Old Manali."
+    },
+    {
+     "title": "Day 3",
+     "text": "Through the Atal Tunnel to Sissu, lunch in Lahaul, then back for drop-off."
+    }
+   ],
+   "includes": [
+    "Pick-up by local cab",
+    "Two nights in a room, booked by us",
+    "Itinerary and instructions on WhatsApp",
+    "Food, as listed in your quote"
+   ],
+   "good_to_know": "Heavy snow can close the tunnel road. If it does, we go to Naggar instead. You pay for rides and activities separately.",
+   "price": null,
+   "image_url": "",
+   "sort": 125,
+   "published": true,
+   "video_url": "",
+   "extras": [
+    "cinema-under-the-stars",
+    "bonfire-night",
+    "live-music-night",
+    "stargazing",
+    "snow-walk",
+    "paragliding"
+   ],
+   "bookable": true,
+   "pick": true,
+   "group_prices": []
   },
   {
    "id": "4e54f6f8-19f9-4293-bb63-3bc3f0d1b1c6",
@@ -1707,7 +2216,8 @@
     "paragliding"
    ],
    "bookable": true,
-   "pick": false
+   "pick": false,
+   "group_prices": []
   }
  ]
 }
