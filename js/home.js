@@ -1,6 +1,6 @@
-import { names, $, esc, inr, pic, priceText, tripUrl, safeUrl, plural, MONTHS, WHO, TAGS, loadContent, getUser, shell, footer, enquiryForm, isClip, clip, playClips } from './common.js?v=9';
-import { horizon, ridges } from './peaks.js?v=9';
-import { planner, planName } from './plan.js?v=9';
+import { names, $, esc, inr, pic, priceText, tripUrl, safeUrl, plural, MONTHS, WHO, TAGS, loadContent, getUser, shell, footer, enquiryForm, isClip, clip, playClips } from './common.js?v=10';
+import { horizon, ridges } from './peaks.js?v=10';
+import { planner, planName } from './plan.js?v=10';
 
 // On the homepage itself, menu links scroll instead of loading the page again.
 const nav = user => { shell(user); here($('nav')); paint(); };
@@ -98,7 +98,7 @@ $('ride-grid').innerHTML = [
 ].map(([t, p, img, ask]) => `<a href="#enquire" data-item="Custom trip" data-note="I need: ${t}"><span class="pic"><img src="img/${img}.jpg" alt="" loading="lazy"></span><strong>${t}</strong><span class="soft">${p}</span><span class="go">${ask}</span></a>`).join('');
 
 // things to do, split into day and night
-const cost = x => x.price == null ? esc(x.price_note || 'Price on request') : `From <b>${inr(x.price)}</b>`;
+const cost = x => x.price == null ? esc(x.price_note || 'Price on request') : `From <b>${inr(x.price)}</b>${x.price_unit === 'group' ? ' per group' : ''}`;
 const card = x => `<a href="#enquire" data-item="${esc(x.name)}"><div class="pic">${pic(x)}</div><div><h3>${esc(x.name)}</h3><p class="soft">${esc(x.place)}</p><p class="soft">${esc(x.duration)}</p><p class="price">${cost(x)}</p></div></a>`;
 const isNight = x => x.tags.includes('night') || /night|evening/i.test(x.name + x.duration);
 $('day-list').innerHTML = c.experiences.filter(x => !isNight(x)).map(card).join('');
@@ -118,7 +118,7 @@ $('clips').hidden = !clips.length;
 playClips($('clips'));
 $('gal').innerHTML = c.gallery.filter(g => !isClip(g.image_url)).map(g => `<figure class="${esc(g.shape)}">${pic(g)}<figcaption>${esc(g.caption)}</figcaption></figure>`).join('');
 list();
-enquiryForm($('enquiry'), { items: [...(c.plans || []).map(planName), ...[...c.trips, ...c.experiences].map(x => x.name)], settings: s, user });
+enquiryForm($('enquiry'), { items: [...(c.plans || []).filter(p => p.bookable !== false).map(planName), ...[...c.trips, ...c.experiences].map(x => x.name)], settings: s, user });
 const plans = planner(c, s, ({ item, people, party, note }) => {
   $('e-item').value = item;
   $('e-count').value = people;

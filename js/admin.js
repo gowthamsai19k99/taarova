@@ -1,4 +1,4 @@
-import { sb, $, esc, inr, pic, safeUrl, MONTHS, WHO, TAGS, LIKES, LEVELS, STATUS, plural, getUser, isAdmin } from './common.js?v=9';
+import { sb, $, esc, inr, pic, safeUrl, MONTHS, WHO, TAGS, LIKES, LEVELS, STATUS, plural, getUser, isAdmin } from './common.js?v=10';
 
 // The database checks admin rights on every read and write. This page only decides what to show.
 const main = $('main');
@@ -6,20 +6,20 @@ const opt = o => Object.entries(o);
 const SORT = ['sort', 'Position (lower numbers come first)', 'int'];
 const LIVE = ['published', 'Show on the website', 'bool'];
 const PHOTO = ['image_url', 'Photo', 'image'];
-let dests = [];
+let dests = [], extras = {};
 
 const KINDS = {
-  plans: { one: 'plan', title: 'Day plans', sub: p => `${dests[p.destination_slug] || ''}, ${plural(p.days, 'day')}, ${p.price == null ? 'no price yet' : inr(p.price) + ' per person'}`, fields: () => [
+  plans: { one: 'plan', title: 'Day plans', sub: p => `${dests[p.destination_slug] || ''}, ${plural(p.days, 'day')}, ${p.price == null ? 'no price yet' : inr(p.price) + ' per person'}${p.bookable === false ? ', opens in season' : ''}`, fields: () => [
     ['name', 'Name', 'text', 1], PHOTO, ['video_url', 'Short MP4 video, shown when the plan is opened', 'image', 0, 'video/mp4'], ['price', 'Price per person in ₹ (empty means we send it later)', 'int'], ['destination_slug', 'Place', 'select', dests], ['days', 'Number of days', 'int', 1],
     ['level', 'How hard is it?', 'select', Object.fromEntries(Object.entries(LEVELS).map(([k, v]) => [k, v[0]]))], ['walk', 'How much walking', 'text'], ['season', 'Best time', 'text'], SORT, ['summary', 'Short description', 'area'],
-    ['steps', 'What happens. One part per line: Title | What happens', 'days'], ['includes', 'What we arrange. One per line', 'lines'], ['good_to_know', 'Good to know', 'area'], ['likes', 'Good for', 'checks', LIKES], LIVE] },
+    ['steps', 'What happens. One part per line: Title | What happens', 'days'], ['includes', 'What we arrange. One per line. If a line has the word guide, the guide is shown as included', 'lines'], ['good_to_know', 'Good to know', 'area'], ['likes', 'Good for', 'checks', LIKES], ['extras', 'Extras people can add. Set their names and prices under Experiences', 'checks', extras], ['bookable', 'Open for booking. Untick to show the details with "Opens in season"', 'bool'], LIVE] },
   trips: { one: 'trip', title: 'Trips', sub: t => `${t.price == null ? 'Price on request' : inr(t.price) + ' per ' + t.price_unit}, ${plural(t.nights, 'night')}`, fields: () => [
     ['name', 'Name', 'text', 1], PHOTO, ['price', 'Price in ₹ (empty means on request)', 'int'], ['price_unit', 'Price is per', 'select', { person: 'Person', couple: 'Couple', group: 'Group' }],
     ['nights', 'Nights', 'int', 1], ['dates', 'Dates shown', 'text'], ['destination_slug', 'Destination', 'select', dests], ['start_city', 'Starts in', 'text'], ['badge', 'Label on the photo', 'text'], SORT,
     ['summary', 'Short description', 'area'], ['itinerary', 'Day by day. One day per line: Title | What happens', 'days'], ['includes', 'Included. One per line', 'lines'], ['excludes', 'Not included. One per line', 'lines'],
     ['good_to_know', 'Good to know', 'area'], ['audience', 'Good for', 'checks', WHO], ['tags', 'Filters', 'checks', TAGS], ['months', 'Months it runs', 'months', Object.fromEntries(MONTHS.map((m, i) => [i + 1, m]))], LIVE] },
-  experiences: { one: 'experience', title: 'Experiences', sub: x => x.price == null ? x.price_note || 'Price on request' : inr(x.price), fields: () => [
-    ['name', 'Name', 'text', 1], PHOTO, ['price', 'Price in ₹ (empty shows the note)', 'int'], ['price_note', 'Note when there is no price', 'text'], ['destination_slug', 'Destination', 'select', dests],
+  experiences: { one: 'experience', title: 'Experiences', sub: x => x.price == null ? x.price_note || 'Price on request' : `${inr(x.price)} per ${x.price_unit}`, fields: () => [
+    ['name', 'Name', 'text', 1], PHOTO, ['price', 'Price in ₹ (empty shows the note)', 'int'], ['price_unit', 'Price is for', 'select', { person: 'Each person', group: 'The whole group' }], ['price_note', 'Note when there is no price', 'text'], ['destination_slug', 'Destination', 'select', dests],
     ['place', 'Place', 'text'], ['duration', 'Duration', 'text'], SORT, ['tags', 'Filters', 'checks', TAGS], LIVE] },
   destinations: { one: 'destination', title: 'Destinations', sub: d => d.tagline, fields: () => [['name', 'Name', 'text', 1], PHOTO, ['tagline', 'Short description', 'area'], SORT, LIVE] },
   gallery: { one: 'photo', title: 'Photos', sub: g => /\.mp4$/i.test(g.image_url) ? 'Video' : ({ square: 'Square', tall: 'Tall', wide: 'Wide' })[g.shape], fields: () => [['image_url', 'Photo or short MP4 video', 'image', 1, 'image/jpeg,image/png,image/webp,video/mp4'], ['caption', 'Caption', 'text', 1], ['shape', 'Shape', 'select', { square: 'Square', tall: 'Tall', wide: 'Wide' }], ['cover', 'Opening photo: type 1 to fill the top of the homepage with this photo when there is no opening video. Use a wide, sharp one', 'int'], SORT, LIVE] },
@@ -66,10 +66,11 @@ async function open(tab) {
   $('body').innerHTML = '<p class="soft">Loading…</p>';
   if (tab === 'enquiries') return enquiries();
   const order = tab === 'site_settings' ? 'id' : 'sort';
-  const [r, d] = await Promise.all([sb.from(tab).select('*').order(order), sb.from('destinations').select('slug,name').order('sort')]);
+  const [r, d, x] = await Promise.all([sb.from(tab).select('*').order(order), sb.from('destinations').select('slug,name').order('sort'), sb.from('experiences').select('slug,name').order('sort')]);
   if (current !== tab) return;
-  if (r.error || d.error) { $('body').innerHTML = fail(r.error || d.error); return; }
+  if (r.error || d.error || x.error) { $('body').innerHTML = fail(r.error || d.error || x.error); return; }
   dests = Object.fromEntries(d.data.map(x => [x.slug, x.name]));
+  extras = Object.fromEntries(x.data.map(e => [e.slug, esc(e.name)]));
   const k = KINDS[tab];
   if (tab === 'site_settings') { $('body').innerHTML = '<div id="one"></div>'; return editor($('one'), tab, r.data[0], () => open(tab)); }
   $('body').innerHTML = `<div class="head"><p class="soft">${r.data.length} in total. Changes appear on the website straight away.</p><button class="btn red" id="add">Add ${k.one}</button></div>
