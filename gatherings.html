@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4/dist/umd/supabase.js; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https: data: blob:; media-src 'self' https:; connect-src 'self' https://eacxzjvvjocpnhgejeny.supabase.co; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#0b2a25">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taarova Gatherings, coming soon</title>
+<meta name="claude:search" content="Coming soon page for Taarova Gatherings, a future idea for mountain music, performances, shared dinners and creative workshops in Himachal and Uttarakhand. Four concepts with large photos and a form to hear when it opens. Dark forest green editorial design. No events, dates or tickets yet.">
+<meta name="description" content="A future idea from Taarova: mountain music, unexpected performances, shared tables and creative gatherings in Himachal and Uttarakhand. Coming soon.">
+<meta property="og:title" content="Taarova Gatherings, coming soon">
+<meta property="og:description" content="Some journeys are about places. Others are about the people and moments you discover along the way.">
+<meta property="og:image" content="https://gowthamsai19k99.github.io/taarova/img/bonfire-sparks.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Manrope:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css?v=16">
+<link rel="stylesheet" href="css/gatherings.css?v=16">
+</head>
+<body class="gx">
+<nav id="nav" class="over" aria-label="Main"></nav>
+<main>
+<header class="gx-hero">
+  <div class="gx-hero-txt">
+    <p class="gx-name">Taarova Gatherings <span class="gx-soon">Coming soon</span></p>
+    <h1><span>Some journeys are about places.</span> <span>Others are about the people and moments you discover along the way.</span></h1>
+    <p class="gx-lead">We're imagining something different. Immersive mountain gatherings, unexpected performances, music, shared tables and experiences that bring people together. A new way to experience travel is coming.</p>
+    <div class="go"><a class="btn gold" href="#hear">Tell me when it opens</a><a class="btn line" href="#ideas">See the ideas</a></div>
+  </div>
+  <div class="gx-hero-pic"><img src="img/mountain-homestay.jpg" alt="A traveller walking up a path at dusk towards a lit wooden house" fetchpriority="high"></div>
+</header>
+
+<section class="gx-ideas" id="ideas"><div class="wrap">
+  <div class="gx-song" id="song"></div>
+  <div class="gx-top"><h2>Four ideas we're exploring</h2>
+  <p>These are concepts for the future. Nothing here can be booked yet, and we filmed these on our own travels, not at a Taarova event.</p></div>
+  <div class="gx-grid" id="idea-grid"></div>
+</div></section>
+
+<section class="gx-moment">
+  <img src="img/opening-wide.jpg" alt="Evening light on clouds above a dark mountain ridge" loading="lazy">
+  <div class="gx-moment-txt">
+    <h2><span>Come for the mountains.</span> <span>Stay for the moments.</span></h2>
+    <div><p>Imagine watching the sunset while a musician performs. Sharing dinner with people you've never met. Discovering an unexpected performance in the mountains. Creating memories beyond the usual itinerary.</p>
+    <p>We're working towards making these moments part of your next journey.</p></div>
+  </div>
+</section>
+
+<section class="gx-hear" id="hear"><div class="wrap">
+  <div><h2>Hear about it first</h2>
+  <p>Leave your number and tick the ideas you like. We'll write to you when there is something real to share.</p>
+  <p>Want to travel before then? <a href="index.html#experiences">See the experiences you can add to a trip now</a>.</p></div>
+  <form id="hear-form">
+    <label>Your name<input id="g-name" required maxlength="100" autocomplete="name"></label>
+    <label>Phone or WhatsApp number<input id="g-phone" required type="tel" inputmode="tel" autocomplete="tel" pattern="[0-9+ \(\)\-]{8,20}" title="A phone number with at least 8 digits"></label>
+    <fieldset><legend>Which ideas do you like?</legend><div id="g-ideas"></div></fieldset>
+    <label class="trap" aria-hidden="true">Leave this empty<input id="g-website" tabindex="-1" autocomplete="off"></label>
+    <button class="btn gx-send" id="g-send">Tell me when it opens</button>
+    <p class="gx-note">We use your name and number only to tell you about Gatherings. <a href="privacy.html">Privacy</a></p>
+    <p class="gx-msg" id="g-msg" role="status"></p>
+  </form>
+</div></section>
+</main>
+<footer id="footer"></footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4/dist/umd/supabase.js" integrity="sha384-sLWJsCmP+Z4Qn+HgF7Hi64Djta4fZMu0fcgi3uUL3GFV/ubx2G86LPOuMf7+ZIyX" crossorigin="anonymous"></script>
+<script type="module" src="js/gatherings.js?v=16"></script>
+</body>
+</html>

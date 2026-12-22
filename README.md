@@ -6,6 +6,7 @@ Website for Himalayan trips: public pages, traveller accounts and an admin area.
 |---|---|
 | `index.html`, `trip.html` | Everyone: search, trips, experiences, photos, enquiry form |
 | `blog.html` | Everyone: posts written in Admin |
+| `gatherings.html` | Everyone: Taarova Gatherings, a coming soon page |
 | `account.html` | Travellers: sign up, log in, see enquiries and quotes |
 | `admin.html` | The team: enquiries, trips, prices, photos, contact details |
 | `terms.html`, `privacy.html`, `404.html` | Everyone |
@@ -67,6 +68,8 @@ In **Website details**, the guide price is per day for the whole group, and the 
 **Blog** holds the posts. A new post is a draft that only admins can read until **Show on the website** is ticked. The Blog link and the homepage section appear once a post is live.
 
 `data/content.json` is a saved copy that the site shows if the database can't be reached. It does not update by itself, so refresh it after big price changes.
+
+**Taarova Gatherings** (`gatherings.html`) is a future idea, so it has no dates, prices or booking. The four ideas are a list at the top of `js/gatherings.js`, and the look is in `css/gatherings.css`. People who ask to hear about it appear in Admin under **Enquiries** as "Taarova Gatherings: tell me when it opens".
 
 ## Look after it
 
