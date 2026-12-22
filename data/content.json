@@ -1,0 +1,823 @@
+{
+ "destinations": [
+  {
+   "id": "206d8ad4-77f6-43a2-a764-b8e6df9f9447",
+   "slug": "kedarnath-badrinath",
+   "name": "Kedarnath & Badrinath",
+   "tagline": "Snow peaks, ancient temples and the evening aarti, with stays, transport and trek support arranged.",
+   "image_url": "img/uttarakhand-valley.jpg",
+   "sort": 10,
+   "published": true
+  },
+  {
+   "id": "313943ea-04a1-400a-af76-29396b5095a6",
+   "slug": "kasol-tosh",
+   "name": "Kasol & Tosh",
+   "tagline": "Riverside cafés in Parvati Valley and a hilltop village facing the snow.",
+   "image_url": "img/himachal-snow-peaks.jpg",
+   "sort": 20,
+   "published": true
+  },
+  {
+   "id": "4cb9c612-f192-4f8f-a1a1-c8e033a75b3a",
+   "slug": "manali",
+   "name": "Manali",
+   "tagline": "Snow days, Old Manali cafés and warm nights by the fire.",
+   "image_url": "",
+   "sort": 30,
+   "published": true
+  },
+  {
+   "id": "26449367-0870-4691-be23-d7e7b109ee34",
+   "slug": "jibhi",
+   "name": "Jibhi",
+   "tagline": "Wooden homestays, waterfalls and quiet pine forests.",
+   "image_url": "img/mountain-homestay.jpg",
+   "sort": 40,
+   "published": true
+  },
+  {
+   "id": "ce3d3a01-df68-446b-862e-b03f17368b34",
+   "slug": "ladakh",
+   "name": "Ladakh",
+   "tagline": "High passes, blue lakes and monasteries. Runs June to September.",
+   "image_url": "",
+   "sort": 50,
+   "published": true
+  }
+ ],
+ "trips": [
+  {
+   "id": "f0d1f848-c1c4-4cf4-8a28-453e0ef17423",
+   "slug": "kedarnath-badrinath-yatra",
+   "destination_slug": "kedarnath-badrinath",
+   "name": "Kedarnath & Badrinath yatra",
+   "summary": "Both dhams in six days from Haridwar, with one night at Kedarnath so you can attend the early morning darshan without rushing back down.",
+   "nights": 5,
+   "start_city": "Haridwar",
+   "price": 14999,
+   "price_unit": "person",
+   "dates": "May to October, dates on request",
+   "months": [
+    5,
+    6,
+    9,
+    10
+   ],
+   "audience": [
+    "family",
+    "solo",
+    "friends",
+    "couple"
+   ],
+   "tags": [
+    "yatra",
+    "group",
+    "private"
+   ],
+   "badge": "Yatra",
+   "image_url": "img/kedarnath-trek.jpg",
+   "itinerary": [
+    {
+     "text": "Drive along the Alaknanda and Mandakini rivers, with a stop at Dhari Devi temple.",
+     "title": "Haridwar to Guptkashi"
+    },
+    {
+     "text": "Early transfer to Sonprayag and Gaurikund, then the trek up. Night at Kedarnath.",
+     "title": "Trek to Kedarnath"
+    },
+    {
+     "text": "Morning darshan, then walk down and drive to Guptkashi.",
+     "title": "Kedarnath darshan and return"
+    },
+    {
+     "text": "A long, scenic mountain drive. Evening aarti at Badrinath if the road is on time.",
+     "title": "Drive to Badrinath"
+    },
+    {
+     "text": "Morning darshan, a visit to Mana, then drive down to Rudraprayag.",
+     "title": "Badrinath and Mana village"
+    },
+    {
+     "text": "Reach Haridwar by evening.",
+     "title": "Back to Haridwar"
+    }
+   ],
+   "includes": [
+    "Shared vehicle from Haridwar and back",
+    "5 nights on sharing basis",
+    "Breakfast and dinner",
+    "Help with yatra registration",
+    "Trip coordinator"
+   ],
+   "excludes": [
+    "Pony, palki or helicopter",
+    "Lunch and snacks",
+    "Special puja tickets",
+    "5% GST"
+   ],
+   "good_to_know": "Yatra registration is compulsory. The trek to Kedarnath is long and steep, so check with your doctor if you have heart, breathing or blood pressure problems. Opening and closing dates are announced each year.",
+   "sort": 10,
+   "published": true,
+   "updated_at": "2026-12-22T00:06:22.959726+00:00"
+  },
+  {
+   "id": "663db7b9-a3bd-47f9-87ba-1fdf5fb52b46",
+   "slug": "kasol-tosh-group-trip",
+   "destination_slug": "kasol-tosh",
+   "name": "Kasol + Tosh group trip",
+   "summary": "A long weekend from Delhi: one night by the river in Kasol, one night up in Tosh with a bonfire.",
+   "nights": 2,
+   "start_city": "Delhi",
+   "price": 6799,
+   "price_unit": "person",
+   "dates": "Weekends, dates on request",
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    9,
+    10,
+    11,
+    12
+   ],
+   "audience": [
+    "solo",
+    "friends"
+   ],
+   "tags": [
+    "weekend",
+    "group",
+    "adventure"
+   ],
+   "badge": "Group trip",
+   "image_url": "img/himachal-snow-peaks.jpg",
+   "itinerary": [
+    {
+     "text": "Overnight travel with the group.",
+     "title": "Friday night: leave Delhi"
+    },
+    {
+     "text": "Check in, walk to Chalal village and spend the evening at the riverside cafés.",
+     "title": "Saturday: Kasol"
+    },
+    {
+     "text": "Visit Manikaran, drive to Barshaini and go up to Tosh. Bonfire at night, weather permitting.",
+     "title": "Sunday: Manikaran and Tosh"
+    },
+    {
+     "text": "Morning walk around the village, then overnight travel. Reach Delhi on Tuesday morning.",
+     "title": "Monday: Tosh and return"
+    }
+   ],
+   "includes": [
+    "Transport from Delhi and back",
+    "2 nights on quad sharing",
+    "2 breakfasts and 2 dinners",
+    "Bonfire night in Tosh",
+    "Trip coordinator"
+   ],
+   "excludes": [
+    "Lunch and café bills",
+    "Personal expenses",
+    "Double or triple room upgrade",
+    "5% GST"
+   ],
+   "good_to_know": "The road to Barshaini can close after snow or heavy rain. If it does, we stay in Kasol or a nearby village.",
+   "sort": 20,
+   "published": true,
+   "updated_at": "2026-12-22T00:06:22.959726+00:00"
+  },
+  {
+   "id": "931ab161-53d3-4410-80ab-930b75e0f423",
+   "slug": "manali-snow-trip",
+   "destination_slug": "manali",
+   "name": "Old Manali snow trip",
+   "summary": "Three nights in Old Manali with a snow day, café evenings and an easy-going group.",
+   "nights": 3,
+   "start_city": "Delhi",
+   "price": 7999,
+   "price_unit": "person",
+   "dates": "December to March, dates on request",
+   "months": [
+    12,
+    1,
+    2,
+    3
+   ],
+   "audience": [
+    "solo",
+    "friends"
+   ],
+   "tags": [
+    "group",
+    "snow",
+    "night"
+   ],
+   "badge": "Winter",
+   "image_url": "",
+   "itinerary": [
+    {
+     "text": "Overnight bus to Manali.",
+     "title": "Night before: leave Delhi"
+    },
+    {
+     "text": "Check in, rest, then Manu temple and the café street.",
+     "title": "Old Manali"
+    },
+    {
+     "text": "Solang Valley, or Sissu if the Atal Tunnel road is open.",
+     "title": "Snow day"
+    },
+    {
+     "text": "Naggar Castle and a slow evening around the fire.",
+     "title": "Naggar and bonfire"
+    },
+    {
+     "text": "Free morning, then overnight travel. Reach Delhi the next morning.",
+     "title": "Return"
+    }
+   ],
+   "includes": [
+    "Bus from Delhi and back",
+    "3 nights on quad sharing",
+    "3 breakfasts and 3 dinners",
+    "Shared cab for the snow day and Naggar"
+   ],
+   "excludes": [
+    "Snow clothes and adventure activities",
+    "4x4 vehicle if snow makes it necessary",
+    "Lunch",
+    "5% GST"
+   ],
+   "good_to_know": "Snow depends on the weather. Roads past Solang and the tunnel are controlled by the local administration.",
+   "sort": 30,
+   "published": true,
+   "updated_at": "2026-12-22T00:06:22.959726+00:00"
+  },
+  {
+   "id": "41230f1c-b3be-41eb-9d2a-3efd8913dc77",
+   "slug": "manali-couple-escape",
+   "destination_slug": "manali",
+   "name": "Manali escape for two",
+   "summary": "A private trip with your own cab, a room with a view and one evening kept just for the two of you.",
+   "nights": 3,
+   "start_city": "Delhi",
+   "price": 21999,
+   "price_unit": "couple",
+   "dates": "Any date",
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    9,
+    10,
+    11,
+    12
+   ],
+   "audience": [
+    "couple"
+   ],
+   "tags": [
+    "private",
+    "snow",
+    "night"
+   ],
+   "badge": "For couples",
+   "image_url": "",
+   "itinerary": [
+    {
+     "text": "Check in, rest and take an easy walk through Old Manali.",
+     "title": "Arrive in Manali"
+    },
+    {
+     "text": "A private cab day in the snow or meadows, depending on the season.",
+     "title": "Solang Valley"
+    },
+    {
+     "text": "Naggar Castle, then a private film night or candlelight dinner.",
+     "title": "Naggar and your evening"
+    },
+    {
+     "text": "Hadimba temple and Mall Road before your bus.",
+     "title": "Leave Manali"
+    }
+   ],
+   "includes": [
+    "Volvo seats from Delhi and back",
+    "3 nights in a private double room",
+    "Breakfast and dinner",
+    "Private cab for sightseeing",
+    "One private film night or candlelight dinner"
+   ],
+   "excludes": [
+    "Adventure activities",
+    "Lunch",
+    "Rohtang permit",
+    "5% GST"
+   ],
+   "good_to_know": "Outdoor film nights move indoors when it is wet or too cold.",
+   "sort": 40,
+   "published": true,
+   "updated_at": "2026-12-22T00:06:22.959726+00:00"
+  },
+  {
+   "id": "d3e14917-694f-42f7-ab32-e3f50c988557",
+   "slug": "manali-family-trip",
+   "destination_slug": "manali",
+   "name": "Manali family trip",
+   "summary": "Five easy days with a private cab, short drives and plenty of time to stop.",
+   "nights": 4,
+   "start_city": "Manali",
+   "price": 12999,
+   "price_unit": "person",
+   "dates": "Any date",
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    9,
+    10,
+    11,
+    12
+   ],
+   "audience": [
+    "family"
+   ],
+   "tags": [
+    "private",
+    "snow"
+   ],
+   "badge": "For families",
+   "image_url": "",
+   "itinerary": [
+    {
+     "text": "Check in and a relaxed evening near the hotel.",
+     "title": "Arrive in Manali"
+    },
+    {
+     "text": "Hadimba temple, Vashisht hot springs and Mall Road.",
+     "title": "Around Manali"
+    },
+    {
+     "text": "A full day for snow play or the ropeway.",
+     "title": "Solang Valley"
+    },
+    {
+     "text": "Naggar Castle, the art gallery and shawl shops.",
+     "title": "Naggar and Kullu"
+    },
+    {
+     "text": "Breakfast and drop at the bus stand.",
+     "title": "Leave Manali"
+    }
+   ],
+   "includes": [
+    "4 nights in family rooms",
+    "Breakfast and dinner",
+    "Private cab for all sightseeing",
+    "Pickup and drop in Manali"
+   ],
+   "excludes": [
+    "Travel to Manali",
+    "Ropeway and activity tickets",
+    "Lunch",
+    "5% GST"
+   ],
+   "good_to_know": "Price is per adult with at least four adults travelling. Ask us for child rates.",
+   "sort": 50,
+   "published": true,
+   "updated_at": "2026-12-22T00:06:22.959726+00:00"
+  },
+  {
+   "id": "3c84ad63-74d4-43bd-b2a7-6661c067ff5d",
+   "slug": "jibhi-weekend",
+   "destination_slug": "jibhi",
+   "name": "Jibhi forest weekend",
+   "summary": "Two nights in a wooden homestay, with waterfalls and Jalori Pass, away from the crowds.",
+   "nights": 2,
+   "start_city": "Delhi",
+   "price": 6299,
+   "price_unit": "person",
+   "dates": "Weekends, dates on request",
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    9,
+    10,
+    11,
+    12
+   ],
+   "audience": [
+    "solo",
+    "friends",
+    "couple"
+   ],
+   "tags": [
+    "weekend",
+    "group"
+   ],
+   "badge": "Weekend",
+   "image_url": "img/mountain-homestay.jpg",
+   "itinerary": [
+    {
+     "text": "Overnight travel to Aut and Jibhi.",
+     "title": "Friday night: leave Delhi"
+    },
+    {
+     "text": "Check in, then walk to the waterfall and through the village.",
+     "title": "Saturday: Jibhi"
+    },
+    {
+     "text": "Drive to the pass and walk towards Serolsar Lake if conditions allow.",
+     "title": "Sunday: Jalori Pass"
+    },
+    {
+     "text": "River time in Tirthan Valley, then overnight travel. Reach Delhi on Tuesday morning.",
+     "title": "Monday: Tirthan and return"
+    }
+   ],
+   "includes": [
+    "Transport from Delhi and back",
+    "2 nights on quad sharing",
+    "2 breakfasts and 2 dinners",
+    "Local sightseeing",
+    "Trip coordinator"
+   ],
+   "excludes": [
+    "Lunch",
+    "Personal expenses",
+    "Double or triple room upgrade",
+    "5% GST"
+   ],
+   "good_to_know": "Jalori Pass is usually closed by snow for part of the winter. We replace it with a forest walk when it is.",
+   "sort": 60,
+   "published": true,
+   "updated_at": "2026-12-22T00:06:22.959726+00:00"
+  },
+  {
+   "id": "703b7c65-de36-4f83-9fec-828f0fbaf9fe",
+   "slug": "ladakh-road-trip",
+   "destination_slug": "ladakh",
+   "name": "Manali to Leh road trip",
+   "summary": "Eight days over the high passes to Leh, Nubra and Pangong in a shared SUV.",
+   "nights": 7,
+   "start_city": "Manali",
+   "price": 27999,
+   "price_unit": "person",
+   "dates": "June to September, dates on request",
+   "months": [
+    6,
+    7,
+    8,
+    9
+   ],
+   "audience": [
+    "friends",
+    "solo",
+    "couple"
+   ],
+   "tags": [
+    "adventure",
+    "group"
+   ],
+   "badge": "Summer",
+   "image_url": "",
+   "itinerary": [
+    {
+     "text": "Through the Atal Tunnel into Lahaul.",
+     "title": "Manali to Jispa"
+    },
+    {
+     "text": "A long day over Baralacha La and Tanglang La.",
+     "title": "Jispa to Leh"
+    },
+    {
+     "text": "A slow day to get used to the altitude.",
+     "title": "Rest in Leh"
+    },
+    {
+     "text": "Over Khardung La to Diskit and Hunder.",
+     "title": "Leh to Nubra Valley"
+    },
+    {
+     "text": "Along the Shyok river to the lake.",
+     "title": "Nubra to Pangong"
+    },
+    {
+     "text": "Sunrise at the lake, then back over Chang La.",
+     "title": "Pangong to Leh"
+    },
+    {
+     "text": "Thiksey, Hemis and Shanti Stupa.",
+     "title": "Monasteries around Leh"
+    },
+    {
+     "text": "Breakfast and airport drop.",
+     "title": "Leave Leh"
+    }
+   ],
+   "includes": [
+    "Seat in a shared SUV",
+    "7 nights on sharing basis",
+    "Breakfast and dinner",
+    "Inner line permits for Indian citizens",
+    "Trip coordinator"
+   ],
+   "excludes": [
+    "Flight from Leh",
+    "Motorbike rental",
+    "Lunch",
+    "Travel insurance",
+    "5% GST"
+   ],
+   "good_to_know": "You will sleep above 3,000 metres. Talk to your doctor before booking if you have heart or breathing problems, and tell us straight away if you feel unwell on the trip.",
+   "sort": 70,
+   "published": true,
+   "updated_at": "2026-12-22T00:06:22.959726+00:00"
+  }
+ ],
+ "experiences": [
+  {
+   "id": "62dfb5be-4e53-4ecb-8473-ad549f4b2738",
+   "slug": "cinema-under-the-stars",
+   "destination_slug": "manali",
+   "name": "Cinema under the stars",
+   "place": "Manali and Kasol",
+   "duration": "3 hours, evening",
+   "price": 599,
+   "price_note": "",
+   "tags": [
+    "night"
+   ],
+   "image_url": "",
+   "sort": 10,
+   "published": true
+  },
+  {
+   "id": "7c7ace63-acf8-4d24-af27-37a0b8e835e7",
+   "slug": "bonfire-night",
+   "destination_slug": "kasol-tosh",
+   "name": "Bonfire and music night",
+   "place": "Tosh and Kasol",
+   "duration": "3 hours, evening",
+   "price": 499,
+   "price_note": "",
+   "tags": [
+    "night",
+    "group"
+   ],
+   "image_url": "img/bonfire-sparks.jpg",
+   "sort": 20,
+   "published": true
+  },
+  {
+   "id": "925275f4-af48-4984-a06c-0c82b9144d40",
+   "slug": "badrinath-aarti",
+   "destination_slug": "kedarnath-badrinath",
+   "name": "Badrinath evening aarti",
+   "place": "Badrinath",
+   "duration": "Evening",
+   "price": null,
+   "price_note": "Part of the yatra",
+   "tags": [
+    "yatra",
+    "night"
+   ],
+   "image_url": "img/badrinath-night.jpg",
+   "sort": 30,
+   "published": true
+  },
+  {
+   "id": "694c8f3b-f95c-4840-bb50-86c7a511ac64",
+   "slug": "dhari-devi",
+   "destination_slug": "kedarnath-badrinath",
+   "name": "Dhari Devi temple stop",
+   "place": "Near Srinagar, Uttarakhand",
+   "duration": "1 hour",
+   "price": null,
+   "price_note": "Part of the yatra",
+   "tags": [
+    "yatra"
+   ],
+   "image_url": "img/dhari-devi-temple.jpg",
+   "sort": 40,
+   "published": true
+  },
+  {
+   "id": "39d9819d-3fb9-40cd-9842-022d164d9779",
+   "slug": "stargazing",
+   "destination_slug": "jibhi",
+   "name": "Stargazing night",
+   "place": "Jibhi and Manali",
+   "duration": "2 hours, night",
+   "price": 699,
+   "price_note": "",
+   "tags": [
+    "night"
+   ],
+   "image_url": "img/night-sky-ridge.jpg",
+   "sort": 50,
+   "published": true
+  },
+  {
+   "id": "8c0ec3ad-deeb-4bef-8c06-acc4435518ff",
+   "slug": "snow-walk",
+   "destination_slug": "manali",
+   "name": "Snow walk at sunrise",
+   "place": "Solang Valley",
+   "duration": "Half day",
+   "price": 899,
+   "price_note": "",
+   "tags": [
+    "snow",
+    "adventure"
+   ],
+   "image_url": "",
+   "sort": 60,
+   "published": true
+  },
+  {
+   "id": "ac29f0a9-1dcf-484e-9999-01a5e4b8d1c2",
+   "slug": "paragliding",
+   "destination_slug": "manali",
+   "name": "Paragliding, high fly",
+   "place": "Solang Valley",
+   "duration": "12 to 20 minutes in the air",
+   "price": 3299,
+   "price_note": "",
+   "tags": [
+    "adventure"
+   ],
+   "image_url": "",
+   "sort": 70,
+   "published": true
+  },
+  {
+   "id": "b0de6e9e-9d3f-41d3-a93d-a873084af9bd",
+   "slug": "pahadi-cooking",
+   "destination_slug": "kasol-tosh",
+   "name": "Pahadi cooking evening",
+   "place": "A home in Tosh",
+   "duration": "2 hours",
+   "price": 799,
+   "price_note": "",
+   "tags": [
+    "night"
+   ],
+   "image_url": "",
+   "sort": 80,
+   "published": true
+  },
+  {
+   "id": "118602c8-b788-4d5a-a705-c6eb334b5c21",
+   "slug": "cafe-trail",
+   "destination_slug": "manali",
+   "name": "Old Manali café trail",
+   "place": "Old Manali",
+   "duration": "3 hours",
+   "price": 499,
+   "price_note": "",
+   "tags": [
+    "group"
+   ],
+   "image_url": "",
+   "sort": 90,
+   "published": true
+  },
+  {
+   "id": "247a7e0b-4104-4345-8d10-573483c16557",
+   "slug": "village-walk",
+   "destination_slug": "kasol-tosh",
+   "name": "Village and waterfall walk",
+   "place": "Tosh",
+   "duration": "Half day",
+   "price": 399,
+   "price_note": "",
+   "tags": [
+    "adventure"
+   ],
+   "image_url": "",
+   "sort": 100,
+   "published": true
+  }
+ ],
+ "gallery": [
+  {
+   "id": "6a5b424b-3068-40b2-b12f-c597e9ade60e",
+   "caption": "Himachal in the evening light",
+   "image_url": "img/himachal-snow-peaks.jpg",
+   "shape": "tall",
+   "sort": 10,
+   "published": true
+  },
+  {
+   "id": "38225cb1-73b7-4f31-a131-ff2422777dfa",
+   "caption": "Kedarnath temple",
+   "image_url": "img/kedarnath-temple.jpg",
+   "shape": "wide",
+   "sort": 20,
+   "published": true
+  },
+  {
+   "id": "9d256789-143b-4a05-a84c-c74ed410c1a7",
+   "caption": "On the Kedarnath trail",
+   "image_url": "img/kedarnath-trek.jpg",
+   "shape": "tall",
+   "sort": 30,
+   "published": true
+  },
+  {
+   "id": "d30ee09c-9266-47fc-8358-5a916a681fba",
+   "caption": "Sparks from the evening fire",
+   "image_url": "img/bonfire-sparks.jpg",
+   "shape": "wide",
+   "sort": 40,
+   "published": true
+  },
+  {
+   "id": "425efb0a-2f94-42d0-aaf7-37cc94e7036d",
+   "caption": "First light on the peaks",
+   "image_url": "img/neelkanth-sunrise.jpg",
+   "shape": "tall",
+   "sort": 50,
+   "published": true
+  },
+  {
+   "id": "c48a9188-72b8-477d-9947-883f79036ac1",
+   "caption": "Walking home before dark",
+   "image_url": "img/mountain-homestay.jpg",
+   "shape": "tall",
+   "sort": 60,
+   "published": true
+  },
+  {
+   "id": "d39166d5-2a09-4811-88fe-5eb1c1cce593",
+   "caption": "Stars over the ridge",
+   "image_url": "img/night-sky-ridge.jpg",
+   "shape": "tall",
+   "sort": 70,
+   "published": true
+  },
+  {
+   "id": "d983a835-bba6-45d1-8f5d-5ee2439da249",
+   "caption": "River valley in Uttarakhand",
+   "image_url": "img/uttarakhand-valley.jpg",
+   "shape": "tall",
+   "sort": 80,
+   "published": true
+  },
+  {
+   "id": "ecdddc23-757a-4d95-afd4-a96ff52a29e1",
+   "caption": "Dhari Devi temple",
+   "image_url": "img/dhari-devi-temple.jpg",
+   "shape": "wide",
+   "sort": 90,
+   "published": true
+  },
+  {
+   "id": "8bb52ac8-c946-49e6-8f50-f2a287e62723",
+   "caption": "Badrinath at night",
+   "image_url": "img/badrinath-night.jpg",
+   "shape": "square",
+   "sort": 100,
+   "published": true
+  },
+  {
+   "id": "eeda0128-0a9f-465d-92af-46e332d94a98",
+   "caption": "Trishul at Kedarnath",
+   "image_url": "img/kedarnath-trishul.jpg",
+   "shape": "square",
+   "sort": 110,
+   "published": true
+  }
+ ],
+ "site_settings": [
+  {
+   "id": 1,
+   "hero_title": "The mountains are calling",
+   "hero_note": "Group and private trips · Local drivers and stays · Pay by UPI",
+   "hero_media_url": "img/himachal-mist.mp4",
+   "hero_poster_url": "img/himachal-mist-poster.jpg",
+   "whatsapp": "917675983861",
+   "instagram": "",
+   "email": "",
+   "cinema_price": 599,
+   "cinema_couple_price": 1999,
+   "accounts_open": false
+  }
+ ]
+}

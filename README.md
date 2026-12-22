@@ -1,0 +1,73 @@
+# Taarova
+
+Website for Himalayan trips: public pages, traveller accounts and an admin area. Plain HTML, CSS and JavaScript, so there is nothing to build. Content, logins and photos live in Supabase.
+
+| Page | Who it is for |
+|---|---|
+| `index.html`, `trip.html` | Everyone: search, trips, experiences, photos, enquiry form |
+| `account.html` | Travellers: sign up, log in, see enquiries and quotes |
+| `admin.html` | The team: enquiries, trips, prices, photos, contact details |
+| `terms.html`, `privacy.html`, `404.html` | Everyone |
+
+## Run it on your computer
+
+```
+python -m http.server 3000
+```
+
+Run this in the project folder, then open http://localhost:3000. Opening `index.html` by double-clicking does not work, because browsers block the scripts.
+
+## Make the first admin
+
+1. In Supabase, open the project, then **Authentication > Users > Add user**. Enter your email and a strong password, and tick **Auto Confirm User**.
+2. Open **SQL Editor** and run this with your own email:
+
+   ```sql
+   insert into public.admins (user_id)
+   select id from auth.users where email = 'you@example.com';
+   ```
+
+3. Log in at `admin.html`.
+
+To remove an admin, delete their row from `public.admins`. Nobody can make themselves an admin from the website.
+
+## Before travellers can sign up
+
+- **Email sending.** Supabase's built-in email is only for testing and does not deliver to the public. Add your own SMTP service under **Authentication > Emails > SMTP Settings**. Then log in at `admin.html`, open **Website details** and tick **Let travellers create accounts**. Until then, sign-up is hidden and visitors send enquiries without an account.
+- **Website address.** After hosting the site, set it under **Authentication > URL Configuration**: the Site URL, plus `https://your-address/account.html` under Redirect URLs.
+
+## Put it on GitHub and online
+
+1. Create an empty repository on GitHub and upload everything in this folder, including `.nojekyll`.
+2. In the repository: **Settings > Pages > Deploy from a branch > main > / (root)**.
+
+Cloudflare Pages also works: connect the repository, leave the build command empty and set the output folder to `/`.
+
+## Move to your own domain
+
+1. In the repository: **Settings > Pages > Custom domain**. Enter the domain, add the DNS records GitHub shows at the place you bought it, then tick **Enforce HTTPS**.
+2. Change the website address under **Authentication > URL Configuration** in Supabase.
+3. Replace the old address in `index.html`, `trip.html`, `robots.txt` and `sitemap.xml`.
+
+The key in `js/config.js` is the publishable key and is safe in a public repository. Never commit a `secret` or `service_role` key.
+
+## Change content
+
+Use `admin.html`. Photos are made smaller automatically before upload. Without a photo, a card shows a drawing.
+
+`data/content.json` is a saved copy that the site shows if the database can't be reached. It does not update by itself, so refresh it after big price changes.
+
+## Look after it
+
+- New enquiries appear in `admin.html`. The site does not send an alert, so check it daily.
+- Supabase's free plan pauses a project after about a week with no activity and keeps no backups. Use **Download as spreadsheet** under Enquiries regularly.
+
+## Database
+
+`supabase/migrations` has the full setup, in order. To create a second copy of the site, run all the files in a new Supabase project's SQL Editor and change `js/config.js`.
+
+- Visitors read published content and can send enquiries, but cannot read them.
+- Travellers read only their own profile and enquiries.
+- Only people listed in `public.admins` can change content, upload photos or read all enquiries.
+- If you change the Supabase project, change its address in the `Content-Security-Policy` line of each page too.
+- Enquiries are limited to 5 an hour per phone number and 60 an hour in total.

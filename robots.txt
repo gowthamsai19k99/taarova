@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://gowthamsai19k99.github.io/taarova/sitemap.xml

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4/dist/umd/supabase.js; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https: data: blob:; media-src 'self' https:; connect-src 'self' https://eacxzjvvjocpnhgejeny.supabase.co; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#060b1d">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taarova Himalayan trips</title>
+<meta name="claude:search" content="Homepage of Taarova, a Himalayan travel brand with trips to Kedarnath, Badrinath, Kasol, Tosh, Manali, Jibhi and Ladakh. Visitors search by place, month and company, filter trips, browse experiences and photos, open a trip page and send an enquiry. Dark blue design with a looping video of a misty valley and travel photos. A travel agency or tour operator website.">
+<meta name="description" content="Group and private Himalayan trips: Kedarnath and Badrinath yatra, Kasol and Tosh, Manali, Jibhi and Ladakh, with local drivers and stays.">
+<meta property="og:title" content="Taarova Himalayan trips">
+<meta property="og:description" content="Group and private trips in Himachal, Uttarakhand and Ladakh.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gowthamsai19k99.github.io/taarova/">
+<meta property="og:image" content="https://gowthamsai19k99.github.io/taarova/img/kedarnath-temple.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Manrope:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<nav id="nav" aria-label="Main"></nav>
+
+<header class="hero">
+  <div id="hero-media"></div>
+  <div class="shade"></div>
+  <div class="in">
+    <h1 id="hero-title">The mountains are calling</h1>
+    <form class="search" id="search" role="search">
+      <label>Where to?<select id="s-where"><option value="">Anywhere</option></select></label>
+      <label>When<select id="s-when"><option value="">Any month</option></select></label>
+      <label>Who's coming<select id="s-who"><option value="">Anyone</option></select></label>
+      <button class="btn red">Search</button>
+    </form>
+    <p class="note" id="hero-note"></p>
+  </div>
+</header>
+<div class="chips" id="chips" role="group" aria-label="Filter trips and experiences"></div>
+
+<main>
+<section class="band" id="destinations"><div class="wrap">
+  <div class="head"><h2>Where will you wake up next?</h2></div>
+  <div class="dest"><div class="feat" id="feat"></div><div class="tiles" id="tiles"></div></div>
+</div></section>
+
+<section class="band" id="trips"><div class="wrap">
+  <div class="head"><div><h2>Trips</h2><p class="soft" id="count" role="status"></p></div>
+    <div class="arrows"><button data-d="-1" aria-label="Previous trips">‹</button><button data-d="1" aria-label="Next trips">›</button></div></div>
+  <div class="row" id="trip-row"></div>
+</div></section>
+
+<section class="band" id="experiences"><div class="wrap">
+  <div class="head"><div><h2>Things to do in the mountains</h2><p class="soft">Add one to a trip, or book it on its own if you're already in the hills.</p></div></div>
+  <div class="xgrid" id="exp"></div>
+</div></section>
+
+<section class="band" id="day"><div class="wrap">
+  <div class="head"><h2>One day, from river to stars</h2></div>
+  <div class="hours" id="hours"></div>
+</div></section>
+
+<section class="band" id="cinema"><div class="wrap cinema">
+  <div class="pic" id="cin-art"></div>
+  <div class="txt">
+    <h2>Cinema under the stars</h2>
+    <p class="soft">Blankets, hot chocolate, popcorn and a big screen in the mountains. When it's wet or too cold, we move indoors.</p>
+    <dl class="tiers" id="tiers"></dl>
+    <a class="btn white" href="#enquire" data-item="Cinema under the stars">Ask about a film night</a>
+  </div>
+</div></section>
+
+<section class="band" id="gallery"><div class="wrap">
+  <div class="head"><div><h2>From our journeys</h2><p class="soft">Our own photos from Uttarakhand and Himachal.</p></div></div>
+  <div class="gal" id="gal"></div>
+</div></section>
+
+<section class="band"><div class="wrap why">
+  <div><h3>People we know</h3><p class="soft">Cars, bikes, vans and hotels come from our own contacts in Himachal and Uttarakhand.</p></div>
+  <div><h3>The full list, before you pay</h3><p class="soft">Every trip page shows what's included and what isn't.</p></div>
+  <div><h3>A plan for bad weather</h3><p class="soft">Mountain roads close. Each trip page says what we do when that happens.</p></div>
+</div></section>
+
+<section class="band deep" id="enquire"><div class="wrap">
+  <div class="head"><div><h2>Plan your trip</h2><p class="soft">Tell us where and when. We'll contact you with dates and a quote.</p></div></div>
+  <div id="enquiry"></div>
+</div></section>
+</main>
+<footer id="footer"></footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4/dist/umd/supabase.js" integrity="sha384-sLWJsCmP+Z4Qn+HgF7Hi64Djta4fZMu0fcgi3uUL3GFV/ubx2G86LPOuMf7+ZIyX" crossorigin="anonymous"></script>
+<script type="module" src="js/home.js"></script>
+</body>
+</html>

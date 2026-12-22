@@ -1,0 +1,210 @@
+import { sb, $, esc, inr, pic, safeUrl, MONTHS, WHO, TAGS, STATUS, plural, getUser, isAdmin } from './common.js';
+
+// The database checks admin rights on every read and write. This page only decides what to show.
+const main = $('main');
+const opt = o => Object.entries(o);
+const SORT = ['sort', 'Position (lower numbers come first)', 'int'];
+const LIVE = ['published', 'Show on the website', 'bool'];
+const PHOTO = ['image_url', 'Photo', 'image'];
+let dests = [];
+
+const KINDS = {
+  trips: { one: 'trip', title: 'Trips', sub: t => `${t.price == null ? 'Price on request' : inr(t.price) + ' per ' + t.price_unit}, ${plural(t.nights, 'night')}`, fields: () => [
+    ['name', 'Name', 'text', 1], PHOTO, ['price', 'Price in ₹ (empty means on request)', 'int'], ['price_unit', 'Price is per', 'select', { person: 'Person', couple: 'Couple', group: 'Group' }],
+    ['nights', 'Nights', 'int', 1], ['dates', 'Dates shown', 'text'], ['destination_slug', 'Destination', 'select', dests], ['start_city', 'Starts in', 'text'], ['badge', 'Label on the photo', 'text'], SORT,
+    ['summary', 'Short description', 'area'], ['itinerary', 'Day by day. One day per line: Title | What happens', 'days'], ['includes', 'Included. One per line', 'lines'], ['excludes', 'Not included. One per line', 'lines'],
+    ['good_to_know', 'Good to know', 'area'], ['audience', 'Good for', 'checks', WHO], ['tags', 'Filters', 'checks', TAGS], ['months', 'Months it runs', 'months', Object.fromEntries(MONTHS.map((m, i) => [i + 1, m]))], LIVE] },
+  experiences: { one: 'experience', title: 'Experiences', sub: x => x.price == null ? x.price_note || 'Price on request' : inr(x.price), fields: () => [
+    ['name', 'Name', 'text', 1], PHOTO, ['price', 'Price in ₹ (empty shows the note)', 'int'], ['price_note', 'Note when there is no price', 'text'], ['destination_slug', 'Destination', 'select', dests],
+    ['place', 'Place', 'text'], ['duration', 'Duration', 'text'], SORT, ['tags', 'Filters', 'checks', TAGS], LIVE] },
+  destinations: { one: 'destination', title: 'Destinations', sub: d => d.tagline, fields: () => [['name', 'Name', 'text', 1], PHOTO, ['tagline', 'Short description', 'area'], SORT, LIVE] },
+  gallery: { one: 'photo', title: 'Photos', sub: g => ({ square: 'Square', tall: 'Tall', wide: 'Wide' })[g.shape], fields: () => [['image_url', 'Photo', 'image', 1], ['caption', 'Caption', 'text', 1], ['shape', 'Shape', 'select', { square: 'Square', tall: 'Tall', wide: 'Wide' }], SORT, LIVE] },
+  site_settings: { title: 'Website details', fields: () => [
+    ['whatsapp', 'WhatsApp number with country code, digits only (919876543210)', 'text'], ['instagram', 'Instagram name', 'text'], ['email', 'Public email', 'text'], ['hero_title', 'Cover headline', 'text', 1], ['hero_note', 'Line under the search bar', 'text'],
+    ['hero_media_url', 'Cover photo or MP4 video', 'image'], ['hero_poster_url', 'Still picture shown while the video loads', 'image'], ['cinema_price', 'Cinema seat price in ₹', 'int'], ['cinema_couple_price', 'Cinema price for two in ₹', 'int'],
+    ['accounts_open', 'Let travellers create accounts (set up email sending first, see README)', 'bool']] }
+};
+const TABS = { enquiries: 'Enquiries', trips: 'Trips', experiences: 'Experiences', destinations: 'Destinations', gallery: 'Photos', site_settings: 'Website details' };
+
+function login(message = '') {
+  main.innerHTML = `<section class="band"><div class="narrow"><div class="head"><div><h1>Admin log in</h1><p class="soft">For the Taarova team. Travellers can <a href="account.html">log in here</a>.</p></div></div>
+    <form class="form" id="f"><label>Email<input id="l-email" type="email" required autocomplete="email"></label><label>Password<input id="l-pass" type="password" required autocomplete="current-password"></label>
+    <button class="btn red">Log in</button><p class="msg" id="l-msg" role="status">${esc(message)}</p></form></div></section>`;
+  $('f').onsubmit = async e => {
+    e.preventDefault(); $('l-msg').textContent = 'One moment…';
+    const { error } = await sb.auth.signInWithPassword({ email: $('l-email').value.trim(), password: $('l-pass').value });
+    error ? $('l-msg').textContent = error.message : start();
+  };
+}
+
+async function start() {
+  const user = await getUser(15000);
+  if (!user) return login();
+  if (!await isAdmin()) {
+    main.innerHTML = `<section class="band"><div class="narrow"><h1>No admin access</h1><p class="soft" style="margin:16px 0">${esc(user.email)} is a traveller account. Ask the site owner to add it as an admin.</p><div class="actions"><a class="btn red" href="account.html">My trips</a><button class="btn line" id="out">Log out</button></div></div></section>`;
+    $('out').onclick = out; return;
+  }
+  main.innerHTML = `<section class="band"><div class="wrap"><div class="head"><h1>Admin</h1><div class="actions"><a class="btn line" href="index.html">View website</a><button class="btn line" id="out">Log out</button></div></div>
+    <div class="tabs" id="tabs">${opt(TABS).map(([k, v]) => `<button data-t="${k}">${v}</button>`).join('')}</div><div id="body"></div></div></section>`;
+  $('out').onclick = out;
+  $('tabs').onclick = e => { if (e.target.dataset.t) open(e.target.dataset.t); };
+  open('enquiries');
+}
+const out = async () => { await sb.auth.signOut(); login(); };
+const fail = e => `<p class="empty">Something went wrong: ${esc(e.message)}</p>`;
+let current;
+
+async function open(tab) {
+  current = tab;
+  document.querySelectorAll('#tabs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.t === tab));
+  $('body').innerHTML = '<p class="soft">Loading…</p>';
+  if (tab === 'enquiries') return enquiries();
+  const order = tab === 'site_settings' ? 'id' : 'sort';
+  const [r, d] = await Promise.all([sb.from(tab).select('*').order(order), sb.from('destinations').select('slug,name').order('sort')]);
+  if (current !== tab) return;
+  if (r.error || d.error) { $('body').innerHTML = fail(r.error || d.error); return; }
+  dests = Object.fromEntries(d.data.map(x => [x.slug, x.name]));
+  const k = KINDS[tab];
+  if (tab === 'site_settings') { $('body').innerHTML = '<div id="one"></div>'; return editor($('one'), tab, r.data[0], () => open(tab)); }
+  $('body').innerHTML = `<div class="head"><p class="soft">${r.data.length} in total. Changes appear on the website straight away.</p><button class="btn red" id="add">Add ${k.one}</button></div>
+    <div class="list">${r.data.map((x, i) => `<article class="item"><div class="thumb">${pic(x)}</div><div class="grow"><h3>${esc(x.name || x.caption)}</h3><p class="small">${esc(k.sub(x))}</p></div>${x.published ? '' : '<span class="state cancelled">Hidden</span>'}<button class="btn white" data-i="${i}">Edit</button></article>`).join('')}</div>`;
+  $('add').onclick = () => dialog(tab, {});
+  $('body').querySelector('.list').onclick = e => { if (e.target.dataset.i) dialog(tab, r.data[e.target.dataset.i]); };
+}
+
+function dialog(tab, row) {
+  const d = document.createElement('dialog');
+  d.setAttribute('aria-label', (row.id ? 'Edit ' : 'Add ') + KINDS[tab].one);
+  d.innerHTML = '<div></div>'; document.body.append(d);
+  // Remove at once: the form fields use ids, so two open editors would mix up their rows.
+  const shut = () => { d.close(); d.remove(); };
+  d.onclose = () => d.remove();
+  editor(d.firstChild, tab, row, () => { shut(); open(tab); }, shut);
+  d.showModal();
+}
+
+function control([key, label, type, extra], row) {
+  const id = 'x-' + key, v = row[key];
+  if (type === 'text') return `<label>${label}<input id="${id}" value="${esc(v)}" ${extra ? 'required' : ''}></label>`;
+  if (type === 'int') return `<label>${label}<input id="${id}" type="number" min="0" step="1" value="${esc(v ?? (key === 'sort' ? 100 : ''))}" ${extra || key === 'sort' ? 'required' : ''}></label>`;
+  if (type === 'area') return `<label class="full">${label}<textarea id="${id}">${esc(v)}</textarea></label>`;
+  if (type === 'lines') return `<label class="full">${label}<textarea id="${id}">${esc((v || []).join('\n'))}</textarea></label>`;
+  if (type === 'days') return `<label class="full">${label}<textarea id="${id}" style="min-height:190px">${esc((v || []).map(d => d.title + ' | ' + d.text).join('\n'))}</textarea></label>`;
+  if (type === 'select') return `<label>${label}<select id="${id}">${opt(extra).map(([k, l]) => `<option value="${esc(k)}"${k === v ? ' selected' : ''}>${esc(l)}</option>`).join('')}</select></label>`;
+  if (type === 'bool') return `<div class="full checks"><label><input type="checkbox" id="${id}" ${v === false ? '' : 'checked'}>${label}</label></div>`;
+  if (type === 'checks' || type === 'months') return `<fieldset class="full" id="${id}"><legend>${label}</legend><div class="checks">${opt(extra).map(([k, l]) => `<label><input type="checkbox" value="${k}" ${(v || []).map(String).includes(k) ? 'checked' : ''}>${l}</label>`).join('')}</div></fieldset>`;
+  return `<fieldset class="full"><legend>${label}</legend><div class="up"><div class="thumb" id="${id}-show"></div><input type="file" id="${id}-file" aria-label="Choose a file for ${esc(label)}" accept="image/jpeg,image/png,image/webp${key === 'hero_media_url' ? ',video/mp4' : ''}"><button type="button" class="linkbtn" id="${id}-none">Remove</button></div><input type="hidden" id="${id}" value="${esc(v)}"></fieldset>`;
+}
+const read = ([key, , type]) => {
+  const e = $('x-' + key), lines = () => e.value.split('\n').map(x => x.trim()).filter(Boolean);
+  if (type === 'int') return e.value === '' ? null : +e.value;
+  if (type === 'bool') return e.checked;
+  if (type === 'lines') return lines();
+  if (type === 'days') return lines().map(l => { const i = l.indexOf('|'); return i < 0 ? { title: l, text: '' } : { title: l.slice(0, i).trim(), text: l.slice(i + 1).trim() }; });
+  if (type === 'checks' || type === 'months') return [...e.querySelectorAll(':checked')].map(c => type === 'months' ? +c.value : c.value);
+  return e.value.trim();
+};
+
+// Phone photos are large, so they are made smaller before upload.
+async function shrink(file) {
+  if (!file.type.startsWith('image/')) return file;
+  const img = await createImageBitmap(file).catch(() => { throw new Error('This picture can\'t be read. Save it as JPG and try again.'); });
+  const k = Math.min(1, 1800 / Math.max(img.width, img.height));
+  const c = Object.assign(document.createElement('canvas'), { width: Math.round(img.width * k), height: Math.round(img.height * k) });
+  const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(img, 0, 0, c.width, c.height);
+  return new Promise(r => c.toBlob(r, 'image/jpeg', .84));
+}
+async function upload(file) {
+  const blob = await shrink(file);
+  if (blob.size > 20 * 1024 * 1024) throw new Error('This file is over 20 MB.');
+  const name = crypto.randomUUID() + (blob.type === 'video/mp4' ? '.mp4' : '.jpg');
+  const { error } = await sb.storage.from('photos').upload(name, blob, { contentType: blob.type, cacheControl: '31536000' });
+  if (error) throw error;
+  return sb.storage.from('photos').getPublicUrl(name).data.publicUrl;
+}
+
+function editor(el, tab, row, done, cancel) {
+  const k = KINDS[tab], fields = k.fields();
+  el.innerHTML = `<form class="form"><h2 class="full">${row.id ? (k.one ? 'Edit ' + k.one : k.title) : 'Add ' + k.one}</h2>${fields.map(f => control(f, row)).join('')}
+    <div class="full actions"><button class="btn red" id="x-save">Save</button>${cancel ? '<button type="button" class="btn line" id="x-cancel">Cancel</button>' : ''}${cancel && row.id ? '<button type="button" class="linkbtn" id="x-del">Delete</button>' : ''}<p id="x-msg" role="status"></p></div></form>`;
+  const say = t => { $('x-msg').textContent = t; };
+  let busy = 0;
+  fields.filter(f => f[2] === 'image').forEach(([key]) => {
+    const id = 'x-' + key;
+    const show = () => { const u = safeUrl($(id).value); $(id + '-show').innerHTML = !u ? '<span class="small">None</span>' : /\.mp4$/i.test(u) ? `<video src="${esc(u)}" muted></video>` : `<img src="${esc(u)}" alt="">`; };
+    show();
+    $(id + '-none').onclick = () => { $(id).value = ''; $(id + '-file').value = ''; show(); };
+    $(id + '-file').onchange = async e => {
+      const file = e.target.files[0]; if (!file) return;
+      busy++; $('x-save').disabled = true; say('Uploading…');
+      try { $(id).value = await upload(file); show(); say('Uploaded. Press Save to use it.'); } catch (x) { say('Not uploaded. ' + x.message); }
+      if (!--busy) $('x-save').disabled = false;
+    };
+  });
+  if (cancel) $('x-cancel').onclick = cancel;
+  if ($('x-del')) $('x-del').onclick = async () => {
+    if (!confirm(`Delete "${row.name || row.caption}"? This can't be undone.`)) return;
+    const { data, error } = await sb.from(tab).delete().eq('id', row.id).select('id');
+    if (error?.code === '23503') return say('Trips or experiences still use this destination. Move or delete them first.');
+    error || !data.length ? say('Not deleted. ' + (error?.message || '')) : done();
+  };
+  el.querySelector('form').onsubmit = async e => {
+    e.preventDefault();
+    const data = Object.fromEntries(fields.map(f => [f[0], read(f)]));
+    if (tab === 'gallery' && !data.image_url) return say('Choose a photo first.');
+    if (tab === 'site_settings') {
+      data.whatsapp = data.whatsapp.replace(/\D/g, '');
+      if (data.whatsapp && data.whatsapp.length < 11) return say('Add the country code to the WhatsApp number, for example 91 for India.');
+    }
+    if (!row.id && tab !== 'gallery') data.slug = (data.name.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 50) || 'item') + '-' + Math.random().toString(36).slice(2, 6);
+    $('x-save').disabled = true; say('Saving…');
+    const q = row.id ? sb.from(tab).update(data).eq('id', row.id) : sb.from(tab).insert(data);
+    const r = await q.select('id');
+    if (r.error || !r.data.length) { $('x-save').disabled = false; return say('Not saved. ' + (r.error?.message || 'Log in again and retry.')); }
+    if (tab === 'site_settings') { $('x-save').disabled = false; return say('Saved.'); }
+    done();
+  };
+}
+
+// A copy to keep. Cells that start like a formula get a quote mark, so a spreadsheet never runs text a visitor typed.
+function saveCsv(data) {
+  const cols = ['created_at', 'name', 'phone', 'item', 'party', 'travellers', 'travel_month', 'start_city', 'notes', 'status', 'quoted_price', 'reply'];
+  const cell = v => { const t = String(v ?? ''); return '"' + (/^[=+\-@\t\r]/.test(t) ? "'" + t : t).replace(/"/g, '""') + '"'; };
+  const text = '\ufeff' + [cols, ...data.map(x => cols.map(c => x[c]))].map(r => r.map(cell).join(',')).join('\r\n');
+  const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(new Blob([text], { type: 'text/csv' })), download: 'taarova-enquiries.csv' });
+  a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+
+async function enquiries() {
+  const { data, error } = await sb.from('enquiries').select('*').order('created_at', { ascending: false }).limit(1000);
+  if (current !== 'enquiries') return;
+  if (error) { $('body').innerHTML = fail(error); return; }
+  const fresh = data.filter(x => x.status === 'new').length;
+  $('body').innerHTML = `<div class="head"><p class="soft">${data.length ? `${fresh} new, ${data.length} in total` : ''}</p>${data.length ? '<button class="btn line" id="csv">Download as spreadsheet</button>' : ''}</div><div class="list">${data.map((x, i) => {
+    const digits = x.phone.replace(/\D/g, ''), wa = digits.length === 10 ? '91' + digits : digits.replace(/^0+/, '');
+    return `<form class="item" data-i="${i}"><div class="grow"><h3>${esc(x.name)}: ${esc(x.item)}</h3>
+      <p class="small">${plural(x.travellers, 'traveller')}, ${esc(x.party)}. ${esc(x.travel_month)}. From ${esc(x.start_city || 'not given')}. Sent ${new Date(x.created_at).toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' })}${x.user_id ? '. Has an account' : ''}</p>
+      ${x.notes ? `<p style="margin-top:6px">${esc(x.notes)}</p>` : ''}<p style="margin-top:6px"><a href="tel:+${wa}">${esc(x.phone)}</a> · <a href="https://wa.me/${wa}" target="_blank" rel="noopener">WhatsApp</a></p></div>
+      <div class="form" style="flex:2 1 420px;padding:0"><label>Status<select name="status">${opt(STATUS).map(([k, l]) => `<option value="${k}"${k === x.status ? ' selected' : ''}>${l}</option>`).join('')}</select></label>
+      <label>Quote in ₹<input name="quoted_price" type="number" min="0" value="${x.quoted_price ?? ''}"></label><label class="full">Message the traveller sees in their account<input name="reply" maxlength="1000" value="${esc(x.reply)}"></label>
+      <div class="full actions"><button class="btn white">Save</button><button type="button" class="linkbtn" data-del>Delete</button><p role="status"></p></div></div></form>`;
+  }).join('') || '<p class="empty">No enquiries yet. They appear here as soon as someone sends the form.</p>'}</div>`;
+  if (data.length) $('csv').onclick = () => saveCsv(data);
+  $('body').querySelectorAll('form').forEach(f => {
+    const x = data[f.dataset.i], say = t => { f.querySelector('[role=status]').textContent = t; };
+    f.onsubmit = async e => {
+      e.preventDefault();
+      const r = await sb.from('enquiries').update({ status: f.status.value, quoted_price: f.quoted_price.value === '' ? null : +f.quoted_price.value, reply: f.reply.value.trim() }).eq('id', x.id).select('id');
+      say(r.error || !r.data.length ? 'Not saved. ' + (r.error?.message || '') : 'Saved.');
+    };
+    f.querySelector('[data-del]').onclick = async () => {
+      if (!confirm(`Delete the enquiry from ${x.name}? This can't be undone.`)) return;
+      const r = await sb.from('enquiries').delete().eq('id', x.id);
+      r.error ? say('Not deleted. ' + r.error.message) : enquiries();
+    };
+  });
+}
+
+// Never run inside another website's frame, where clicks could be tricked.
+if (window.top !== window.self) main.textContent = 'Open the admin page in its own tab.';
+else sb ? start() : main.innerHTML = '<section class="band"><div class="wrap"><h1>Can\'t reach the database</h1><p class="soft">Check your connection and refresh.</p></div></section>';

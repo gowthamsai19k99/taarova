@@ -1,0 +1,134 @@
+import { SUPABASE_URL, SUPABASE_KEY } from './config.js';
+import { artFor } from './scenes.js';
+
+export const sb = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
+// Trips and photos load through a client with no login, so a slow login check can never hold up the page.
+const open = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false, storageKey: 'taarova-public' } }) : null;
+export const $ = id => document.getElementById(id);
+export const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+export const inr = n => '₹' + Number(n).toLocaleString('en-IN');
+export const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+export const WHO = { solo: 'Just me', couple: 'My partner', friends: 'My friends', family: 'My family' };
+export const TAGS = { yatra: 'Temple yatra', weekend: 'Weekend', snow: 'Snow', group: 'Group trips', private: 'Private trips', night: 'Evenings', adventure: 'Adventure' };
+export const STATUS = { new: 'Received', quoted: 'Quote sent', confirmed: 'Confirmed', completed: 'Completed', cancelled: 'Cancelled' };
+
+// Only pictures from this site or an https address are ever put on the page.
+export const safeUrl = u => /^img\/[\w.-]+$/.test(u || '') || /^(https:\/\/|http:\/\/localhost:)[^\s"'<>]+$/.test(u || '') ? u : '';
+export const pic = (x, eager) => {
+  const u = safeUrl(x.image_url);
+  return u ? `<img src="${esc(u)}" alt="${esc(x.name || x.caption)}"${eager ? '' : ' loading="lazy"'}>` : artFor(x.slug);
+};
+export const priceText = t => t.price == null ? 'Price on request' : `From <b>${inr(t.price)}</b> per ${esc(t.price_unit)}`;
+export const plural = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`;
+export const tripUrl = t => `trip.html?trip=${encodeURIComponent(t.slug)}#${encodeURIComponent(t.slug)}`;
+
+const TABLES = ['destinations', 'trips', 'experiences', 'gallery', 'site_settings'];
+export async function loadContent() {
+  if (open) {
+    try {
+      const live = Promise.all(TABLES.map(async t => {
+        let q = open.from(t).select('*');
+        if (t !== 'site_settings') q = q.eq('published', true).order('sort');
+        const { data, error } = await q;
+        if (error) throw error;
+        return [t, data];
+      }));
+      const late = new Promise((_, no) => setTimeout(() => no(new Error('timeout')), 6000));
+      return Object.fromEntries(await Promise.race([live, late]));
+    } catch (e) { console.warn('Live content unavailable, using the saved copy.', e.message); }
+  }
+  return (await fetch('data/content.json')).json();
+}
+
+export const getUser = async (wait = 2500) => {
+  if (!sb) return null;
+  const late = new Promise(r => setTimeout(r, wait));
+  try { return (await Promise.race([sb.auth.getSession(), late]))?.data.session?.user || null; } catch { return null; }
+};
+export const isAdmin = async () => {
+  const { data } = await sb.from('admins').select('user_id').maybeSingle();
+  return !!data;
+};
+
+const LOGO = '<svg width="28" height="28" viewBox="0 0 30 30" aria-hidden="true"><path d="M2 26 11 11l5 8 4-6 8 13Z" fill="#fff"/><path d="M22 3l1.2 2.8L26 7l-2.8 1.2L22 11l-1.2-2.8L18 7l2.8-1.2Z" fill="#ef3b55"/></svg>Taarova';
+
+export function shell(user) {
+  $('nav').innerHTML = `<a class="logo" href="index.html">${LOGO}</a>
+    <div class="menu" id="menu">
+      <a href="index.html#destinations">Destinations</a><a href="index.html#trips">Trips</a>
+      <a href="index.html#experiences">Experiences</a><a href="index.html#cinema">Cinema nights</a><a href="index.html#gallery">Photos</a>
+    </div>
+    <a class="login" href="account.html">${user ? 'My trips' : 'Log in'}</a>
+    <a class="btn red plan" href="index.html#enquire">Plan my trip</a>
+    <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M2 6h18M2 11h18M2 16h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>`;
+  const toggle = open => { $('menu').classList.toggle('open', open); $('burger').setAttribute('aria-expanded', open); };
+  $('burger').onclick = () => toggle(!$('menu').classList.contains('open'));
+  $('menu').onclick = () => toggle(false);
+}
+
+export function footer(s = {}) {
+  const wa = /^[0-9]{8,15}$/.test(s.whatsapp || '') ? s.whatsapp : '';
+  const ig = (s.instagram || '').replace(/^@/, '').replace(/[^\w.]/g, '');
+  const rows = [
+    wa && `<a href="https://wa.me/${wa}">WhatsApp +${wa}</a>`,
+    ig && `<a href="https://instagram.com/${ig}">Instagram @${ig}</a>`,
+    s.email && `<a href="mailto:${esc(s.email)}">${esc(s.email)}</a>`
+  ].filter(Boolean);
+  $('footer').innerHTML = `<div class="kullu" aria-hidden="true"></div><div class="wrap">
+    <div><a class="logo" href="index.html">${LOGO}</a><p class="small">Himalayan trips in Himachal, Uttarakhand and Ladakh.</p></div>
+    <div class="small links">${rows.join('') || '<a href="index.html#enquire">Send us an enquiry</a>'}</div>
+    <div class="small links"><a href="account.html">My account</a><a href="terms.html">Booking terms</a><a href="privacy.html">Privacy</a><span>© ${new Date().getFullYear()} Taarova</span></div></div>
+    ${wa ? `<a class="wa" href="https://wa.me/${wa}" aria-label="Chat on WhatsApp"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3Zm5.8 15.7c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8 1 3.9.8a3.3 3.3 0 0 0 2.1-1.5 2.7 2.7 0 0 0 .2-1.5c-.1-.2-.3-.3-.6-.4Z"/></svg></a>` : ''}`;
+}
+
+// ---------- enquiry form, used on the home page and on every trip page ----------
+export function enquiryForm(el, { items, selected, settings, user }) {
+  const KEY = 'taarova-enquiry';
+  const opts = (list, v) => list.map(x => `<option${x === v ? ' selected' : ''}>${esc(x)}</option>`).join('');
+  el.innerHTML = `<form class="form" id="enq">
+    <label>Your name<input id="e-name" required maxlength="100" autocomplete="name"></label>
+    <label>Phone or WhatsApp number<input id="e-phone" required type="tel" inputmode="tel" autocomplete="tel" pattern="[0-9+ \\(\\)\\-]{8,20}" title="A phone number with at least 8 digits"></label>
+    <label>Trip or experience<select id="e-item">${opts([...items, 'Custom trip'], selected)}</select></label>
+    <label>Travelling with<select id="e-party">${opts(Object.values(WHO))}</select></label>
+    <label>Number of travellers<input id="e-count" type="number" min="1" max="60" value="2" required></label>
+    <label>Month<select id="e-month">${opts(['Not sure yet', ...MONTHS])}</select></label>
+    <label class="full">Starting from<input id="e-from" maxlength="80" placeholder="Delhi, Chandigarh, Haridwar"></label>
+    <label class="full">Anything else?<textarea id="e-notes" maxlength="1000" placeholder="Budget, special occasion, food preferences"></textarea></label>
+    <label class="trap" aria-hidden="true">Leave this empty<input id="e-website" tabindex="-1" autocomplete="off"></label>
+    <div class="full actions"><button class="btn red" id="e-send">Send enquiry</button>
+    <p class="small">We use these details only to plan your trip. <a href="privacy.html">Privacy</a></p></div>
+    <p class="full msg" id="e-msg" role="status"></p></form>`;
+  const ids = ['name', 'phone', 'item', 'party', 'count', 'month', 'from', 'notes'];
+  try {
+    const d = JSON.parse(sessionStorage.getItem(KEY) || '{}');
+    ids.forEach(i => { if (d[i] && !(i === 'item' && selected)) $('e-' + i).value = d[i]; });
+    if (!$('e-item').value) $('e-item').value = 'Custom trip';
+  } catch { /* storage is optional */ }
+  const form = $('enq');
+  form.oninput = () => { try { sessionStorage.setItem(KEY, JSON.stringify(Object.fromEntries(ids.map(i => [i, $('e-' + i).value])))); } catch { /* optional */ } };
+  form.onsubmit = async e => {
+    e.preventDefault();
+    if ($('e-website').value) return;
+    const digits = $('e-phone').value.replace(/\D/g, '').length;
+    if (digits < 8 || digits > 15) { $('e-msg').textContent = 'Check your phone number. It needs 8 to 15 digits.'; $('e-phone').focus(); return; }
+    // Ask again now: the visitor may have logged in or out in another tab.
+    const now = await getUser(10000);
+    const v = i => $('e-' + i).value.trim();
+    const row = { user_id: now?.id || null, name: v('name'), phone: v('phone'), item: v('item'), party: v('party'), travellers: +v('count'), travel_month: v('month'), start_city: v('from'), notes: v('notes') };
+    const wa = /^[0-9]{8,15}$/.test(settings?.whatsapp || '') ? settings.whatsapp : '';
+    const text = `Hi Taarova! I'm ${row.name}.\nTrip: ${row.item}\nTravelling with: ${row.party}, ${plural(row.travellers, 'traveller')}\nMonth: ${row.travel_month}\nFrom: ${row.start_city || 'not sure yet'}${row.notes ? '\n' + row.notes : ''}`;
+    const waBtn = wa ? ` <a class="btn white" target="_blank" rel="noopener" href="https://wa.me/${wa}?text=${encodeURIComponent(text)}">Send on WhatsApp</a>` : '';
+    $('e-send').disabled = true; $('e-msg').textContent = 'Sending…';
+    let error;
+    try { error = sb ? (await sb.from('enquiries').insert(row)).error : { message: 'offline' }; } catch (x) { error = x; }
+    $('e-send').disabled = false;
+    if (error) {
+      const many = /Too many/.test(error.message);
+      $('e-msg').innerHTML = `<b>Your enquiry was not sent.</b> ${many ? 'Too many enquiries came in. Please try again in an hour.' : 'Check your connection and try again.'}${waBtn}`;
+      return;
+    }
+    try { sessionStorage.removeItem(KEY); } catch { /* optional */ }
+    form.reset();
+    $('e-msg').innerHTML = `<b>Enquiry received.</b> We'll contact you on ${esc(row.phone)}. ${wa ? 'For a faster reply, send it on WhatsApp as well. ' : ''}${now ? 'You can follow it in <a href="account.html">My trips</a>.' : ''}${waBtn}`;
+  };
+}
