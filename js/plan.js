@@ -1,4 +1,4 @@
-import { $, esc, inr, pic, plural, clip, playClips, LIKES, LEVELS } from './common.js?v=5';
+import { $, esc, inr, pic, plural, clip, playClips, LIKES, LEVELS } from './common.js?v=6';
 
 // Pick a place, a style and the days, then a plan. `send` hands the choice to the enquiry form.
 export function planner(c, s, send) {
@@ -47,7 +47,7 @@ export function planner(c, s, send) {
     $('p-people').onchange = e => { e.target.value = st.people; };
     $('p-send').onclick = () => {
       const g = st.people >= free ? 'Guide: yes, free for our group' : st.guide ? 'Guide: yes, please add one' : 'Guide: no';
-      send({ item: planName(p), people: st.people, party: { family: 'family', couple: 'couple', friends: 'friends' }[st.like], note: `My plan: ${length(p.days)}. ${g}` });
+      send({ item: planName(p), people: st.people, party: st.people === 1 ? 'solo' : { family: 'family', couple: 'couple', friends: 'friends' }[st.like], note: `My plan: ${length(p.days)}. ${g}` });
     };
     money(p);
   }
@@ -63,10 +63,13 @@ export function planner(c, s, send) {
     $('p-price').innerHTML = `<p>${inr(p.price)} × ${plural(st.people, 'person', 'people')}${guide ? (known ? ` + ${inr(s.guide_price)} guide` : ' + guide') : ''}</p><strong>${inr(total)}</strong><p class="small">Estimate before GST. Your quote has the final price.</p>`;
   }
 
+  // A solo traveller starts at one person, everyone else at two.
+  const crowd = like => { if (like === 'solo') st.people = 1; else if (st.like === 'solo' && st.people === 1) st.people = 2; };
   root.onclick = e => {
     const b = e.target.closest('[data-k]');
     if (!b) return;
     const { k, v } = b.dataset;
+    if (k === 'like') crowd(v);
     if (k === 'reset') Object.assign(st, { like: '', days: 0 });
     else if (k === 'days') st.days = +v;
     else { if (k === 'plan') st.guide = null; st[k] = v; }
@@ -76,5 +79,6 @@ export function planner(c, s, send) {
     else (root.querySelector(`[data-k="${k}"][data-v="${CSS.escape(v ?? '')}"]`) || root.querySelector('#p-like button')).focus({ preventScroll: true });
   };
   draw();
+  return { solo() { crowd('solo'); Object.assign(st, { like: 'solo', days: 0 }); draw(); } };
 }
 export const planName = p => `${p.name} (${plural(p.days, 'day')})`;

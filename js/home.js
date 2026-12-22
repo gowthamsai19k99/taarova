@@ -1,6 +1,6 @@
-import { $, esc, inr, pic, priceText, tripUrl, safeUrl, plural, MONTHS, WHO, TAGS, loadContent, getUser, shell, footer, enquiryForm, isClip, clip, playClips } from './common.js?v=5';
-import { horizon, ridges } from './peaks.js?v=5';
-import { planner, planName } from './plan.js?v=5';
+import { $, esc, inr, pic, priceText, tripUrl, safeUrl, plural, MONTHS, WHO, TAGS, loadContent, getUser, shell, footer, enquiryForm, isClip, clip, playClips } from './common.js?v=6';
+import { horizon, ridges } from './peaks.js?v=6';
+import { planner, planName } from './plan.js?v=6';
 
 // On the homepage itself, menu links scroll instead of loading the page again.
 const nav = user => { shell(user); here($('nav')); };
@@ -26,8 +26,18 @@ const spot = ({ cls, photo }) => `<div class="${cls}">${pic(photo, true)}</div>`
 $('collage').innerHTML = SPOTS.slice(0, 2).map(spot).join('')
   + (lead ? `<a class="lead-trip" href="${tripUrl(lead)}">${pic(lead, true)}<span><strong>${esc(lead.name)}</strong><span>${plural(lead.nights, 'night')}${lead.start_city ? ' from ' + esc(lead.start_city) : ''}</span><span class="price">${priceText(lead)}</span><span class="btn gold">See this trip</span></span></a>` : '')
   + SPOTS.slice(2).map(spot).join('');
-const steps = ['kutla-trail-rock', 'tosh-cafe-view', 'clip-forest-trail'];
-document.querySelectorAll('[data-step]').forEach((el, i) => { el.innerHTML = `<img src="img/${steps[i]}.jpg" alt="" loading="lazy">`; });
+
+// how it works: real plans to pick from, then what a quote covers
+const picks = c.destinations.map(d => (c.plans || []).filter(p => p.destination_slug === d.slug)).filter(a => a.length).flatMap(a => a.slice(0, 2)).slice(0, 4);
+$('step-pick').innerHTML = `<ul>${picks.map(p => `<li><b>${esc(p.name)}</b><span>${plural(p.days, 'day')}</span></li>`).join('')}</ul>`;
+$('step-quote').innerHTML = `<strong>Your quote</strong><dl>${[['Dates', 'The ones you choose'], ['Cab', 'With a local driver'], ['Room', 'To suit your budget'], ['Guide', `Free from ${s.guide_free_from || 8} people`], ['Price', 'In full, before you pay']].map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>`;
+
+// solo travellers
+$('solo-clip').innerHTML = clip('img/clip-stream-bridge.mp4', 'Walking across a mountain stream with a dog');
+playClips($('solo-clip'));
+const joins = c.trips.filter(t => t.audience.includes('solo') && t.tags.includes('group'));
+$('solo-title').hidden = !joins.length;
+$('solo-trips').innerHTML = joins.map(t => `<li><a href="${tripUrl(t)}"><strong>${esc(t.name)}</strong><span>${plural(t.nights, 'night')}</span><span class="price">${priceText(t)}</span></a></li>`).join('');
 
 // trips
 const st = { tag: '', where: '', when: '', who: '' };
@@ -80,20 +90,22 @@ playClips($('clips'));
 $('gal').innerHTML = c.gallery.filter(g => !isClip(g.image_url)).map(g => `<figure class="${esc(g.shape)}">${pic(g)}<figcaption>${esc(g.caption)}</figcaption></figure>`).join('');
 list();
 enquiryForm($('enquiry'), { items: [...(c.plans || []).map(planName), ...[...c.trips, ...c.experiences].map(x => x.name)], settings: s, user });
-planner(c, s, ({ item, people, party, note }) => {
+const plans = planner(c, s, ({ item, people, party, note }) => {
   $('e-item').value = item;
   $('e-count').value = people;
-  if (party) $('e-party').value = WHO[party];
+  if (party || (people > 1 && $('e-party').value === WHO.solo)) $('e-party').value = WHO[party || 'friends'];
   // Choosing again replaces the last plan and keeps anything the visitor typed.
-  $('e-notes').value = [note, ...$('e-notes').value.split('\n').filter(l => !l.startsWith('My plan:'))].join('\n').trim();
+  $('e-notes').value = [note, ...$('e-notes').value.split('\n').filter(l => !l.startsWith('My plan:') && l !== "I'm travelling solo.")].join('\n').trim();
   $('enq').dispatchEvent(new Event('input'));
 });
+$('solo-plans').onclick = () => plans?.solo();
 footer(s);
 here($('footer'));
 document.addEventListener('click', e => {
   const a = e.target.closest('[data-item]');
   if (!a) return;
   $('e-item').value = a.dataset.item;
+  if (a.dataset.party) { $('e-party').value = WHO[a.dataset.party]; $('e-party').dispatchEvent(new Event('change')); }
   if (a.dataset.note && !$('e-notes').value.includes(a.dataset.note)) $('e-notes').value = ($('e-notes').value + '\n' + a.dataset.note).trim();
 });
 if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();

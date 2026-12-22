@@ -1,5 +1,5 @@
-import { SUPABASE_URL, SUPABASE_KEY } from './config.js?v=5';
-import { drawing, skyline } from './peaks.js?v=5';
+import { SUPABASE_URL, SUPABASE_KEY } from './config.js?v=6';
+import { drawing, skyline } from './peaks.js?v=6';
 
 export const sb = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
 // Trips and photos load through a client with no login, so a slow login check can never hold up the page.
@@ -8,9 +8,9 @@ export const $ = id => document.getElementById(id);
 export const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 export const inr = n => '₹' + Number(n).toLocaleString('en-IN');
 export const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-export const WHO = { solo: 'Just me', couple: 'My partner', friends: 'My friends', family: 'My family' };
+export const WHO = { solo: 'Just me (solo)', couple: 'My partner', friends: 'My friends', family: 'My family' };
 export const TAGS = { yatra: 'Temple yatra', weekend: 'Weekend', snow: 'Snow', group: 'Group trips', private: 'Private trips', night: 'Evenings', adventure: 'Adventure' };
-export const LIKES = { first: 'First time here', family: 'Families', hiker: 'Hikers', cafe: 'Cafés and slow days', couple: 'Couples', friends: 'Friends' };
+export const LIKES = { first: 'First time here', solo: 'Solo travellers', family: 'Families', hiker: 'Hikers', cafe: 'Cafés and slow days', couple: 'Couples', friends: 'Friends' };
 export const LEVELS = { easy: ['Easy', 'Fine for most people.'], moderate: ['Moderate', 'Some steep walking.'], hard: ['Hard', 'A long day, so you need to be fit.'] };
 export const STATUS = { new: 'Received', quoted: 'Quote sent', confirmed: 'Confirmed', completed: 'Completed', cancelled: 'Cancelled' };
 
@@ -80,8 +80,8 @@ const logo = (file) => `<img src="img/${file}.svg" width="156" height="30" alt="
 export function shell(user) {
   $('nav').innerHTML = `<a class="logo" href="index.html">${logo('logo')}</a>
     <div class="menu" id="menu">
-      <a href="index.html#plan">Day plans</a><a href="index.html#trips">Trips</a><a href="index.html#ride">Cars and stays</a>
-      <a href="index.html#experiences">Things to do</a><a href="index.html#cinema">Cinema nights</a><a href="index.html#gallery">Photos</a>
+      <a href="index.html#plan">Day plans</a><a href="index.html#solo">Solo</a><a href="index.html#trips">Trips</a>
+      <a href="index.html#cinema">Cinema nights</a><a href="index.html#gallery">Photos</a><a href="index.html#ride">Cars and stays</a><a href="index.html#experiences">Things to do</a>
     </div>
     <a class="login" href="account.html">${user ? 'My trips' : 'Log in'}</a>
     <a class="btn red plan" href="index.html#plan">Plan my trip</a>
@@ -115,7 +115,7 @@ export function enquiryForm(el, { items, selected, settings, user }) {
     <label>Phone or WhatsApp number<input id="e-phone" required type="tel" inputmode="tel" autocomplete="tel" pattern="[0-9+ \\(\\)\\-]{8,20}" title="A phone number with at least 8 digits"></label>
     <label>Trip or experience<select id="e-item">${opts([...items, 'Custom trip'], selected)}</select></label>
     <label>Travelling with<select id="e-party">${opts(Object.values(WHO))}</select></label>
-    <label>Number of travellers<input id="e-count" type="number" min="1" max="60" value="2" required></label>
+    <label>Number of travellers<input id="e-count" type="number" min="1" max="60" value="1" required></label>
     <label>Month<select id="e-month">${opts(['Not sure yet', ...MONTHS])}</select></label>
     <label class="full">Starting from<input id="e-from" maxlength="80" placeholder="Delhi, Chandigarh, Haridwar"></label>
     <label class="full">Anything else?<textarea id="e-notes" maxlength="1000" placeholder="Budget, special occasion, food preferences"></textarea></label>
@@ -131,6 +131,11 @@ export function enquiryForm(el, { items, selected, settings, user }) {
   } catch { /* storage is optional */ }
   const form = $('enq');
   form.oninput = () => { try { sessionStorage.setItem(KEY, JSON.stringify(Object.fromEntries(ids.map(i => [i, $('e-' + i).value])))); } catch { /* optional */ } };
+  // One person is solo and a couple is two, until the visitor says otherwise.
+  $('e-party').onchange = e => {
+    const n = { [WHO.solo]: 1, [WHO.couple]: 2 }[e.target.value];
+    if (n) $('e-count').value = n; else if ($('e-count').value === '1') $('e-count').value = 2;
+  };
   form.onsubmit = async e => {
     e.preventDefault();
     if ($('e-website').value) return;
