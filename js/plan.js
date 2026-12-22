@@ -1,0 +1,79 @@
+import { $, esc, inr, pic, plural, LIKES, LEVELS } from './common.js?v=3';
+
+// Pick a place, a style and the days, then a plan. `send` hands the choice to the enquiry form.
+export function planner(c, s, send) {
+  const root = $('planner');
+  const places = c.destinations.filter(d => (c.plans || []).some(p => p.destination_slug === d.slug));
+  if (!places.length) { $('plan').hidden = true; return; }
+  const free = s.guide_free_from || 8;
+  const st = { place: places[0].slug, like: '', days: 0, plan: '', people: 2, guide: null };
+  const press = (k, v, label, on) => `<button type="button" data-k="${k}" data-v="${esc(v)}" aria-pressed="${on}">${label}</button>`;
+  const length = n => plural(n, 'day');
+  root.innerHTML = `<fieldset class="ask1"><legend>Where are you going?</legend><div class="places">${places.map(d =>
+      `<button type="button" data-k="place" data-v="${esc(d.slug)}"><span class="pic">${pic(d)}</span><strong>${esc(d.name)}</strong><span>${esc(d.tagline)}</span></button>`).join('')}</div></fieldset>
+    <div class="asks"><fieldset><legend>What suits you?</legend><div class="chips" id="p-like"></div></fieldset>
+    <fieldset><legend>How long?</legend><div class="chips" id="p-days"></div></fieldset></div>
+    <p class="soft" id="p-count" role="status"></p><div class="plans" id="p-list"></div><div id="p-detail" tabindex="-1"></div>`;
+
+  function draw() {
+    const here = c.plans.filter(p => p.destination_slug === st.place);
+    const days = [...new Set(here.map(p => p.days))].sort((a, b) => a - b);
+    if (st.days && !days.includes(st.days)) st.days = 0;
+    root.querySelectorAll('.places button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === st.place));
+    $('p-like').innerHTML = press('like', '', 'Show all', !st.like) + Object.entries(LIKES).filter(([k]) => here.some(p => p.likes.includes(k))).map(([k, l]) => press('like', k, l, st.like === k)).join('');
+    $('p-days').innerHTML = press('days', 0, 'Any', !st.days) + days.map(n => press('days', n, length(n), st.days === n)).join('');
+    const list = here.filter(p => (!st.like || p.likes.includes(st.like)) && (!st.days || p.days === st.days));
+    if (!list.some(p => p.slug === st.plan)) st.plan = '';
+    $('p-count').innerHTML = list.length ? `${plural(list.length, 'plan')}. Tap one to see what happens.` : 'No plan fits both choices yet. <button type="button" class="linkbtn" data-k="reset">Show all plans here</button>';
+    $('p-list').innerHTML = list.map(p => `<button type="button" class="planc" data-k="plan" data-v="${esc(p.slug)}" aria-pressed="${p.slug === st.plan}"><span class="pic">${pic(p)}</span>
+      <span class="body"><span class="meta"><b>${length(p.days)}</b><b class="lv ${esc(p.level)}">${esc((LEVELS[p.level] || LEVELS.easy)[0])}</b></span><strong>${esc(p.name)}</strong><span class="soft">${esc(p.walk)}</span></span></button>`).join('');
+    detail();
+  }
+
+  function detail() {
+    const p = c.plans.find(x => x.slug === st.plan);
+    if (!p) { $('p-detail').innerHTML = ''; return; }
+    const lv = LEVELS[p.level] || LEVELS.easy;
+    $('p-detail').innerHTML = `<div class="chosen"><div><h3>${esc(p.name)}</h3><p>${esc(p.summary)}</p>
+        <dl class="know"><div><dt>Time</dt><dd>${length(p.days)}</dd></div><div><dt>Walking</dt><dd>${esc(p.walk)}</dd></div><div><dt>Level</dt><dd>${esc(lv[0])}. ${esc(lv[1])}</dd></div>${p.season ? `<div><dt>Best time</dt><dd>${esc(p.season)}</dd></div>` : ''}</dl>
+        <ol class="days">${p.steps.map(x => `<li><h4>${esc(x.title)}</h4><p class="soft">${esc(x.text)}</p></li>`).join('')}</ol>
+        ${p.good_to_know ? `<p><b>Good to know:</b> ${esc(p.good_to_know)}</p>` : ''}</div>
+      <aside class="yours"><h4>What we arrange</h4><ul>${p.includes.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+        <label>How many people?<input id="p-people" type="number" min="1" max="60" value="${st.people}" inputmode="numeric"></label><div id="p-guide"></div>
+        <div id="p-price" role="status"></div><a class="btn gold" href="#enquire" id="p-send">Ask for this plan</a><p class="small">Asking is free. You pay only after you agree to the quote.</p></aside></div>`;
+    if (st.guide === null) st.guide = p.level !== 'easy';
+    $('p-people').oninput = e => { const n = Math.round(+e.target.value); if (n >= 1 && n <= 60) { st.people = n; money(p); } };
+    $('p-people').onchange = e => { e.target.value = st.people; };
+    $('p-send').onclick = () => {
+      const g = st.people >= free ? 'Guide: yes, free for our group' : st.guide ? 'Guide: yes, please add one' : 'Guide: no';
+      send({ item: planName(p), people: st.people, party: { family: 'family', couple: 'couple', friends: 'friends' }[st.like], note: `My plan: ${length(p.days)}. ${g}` });
+    };
+    money(p);
+  }
+
+  function money(p) {
+    const gift = st.people >= free;
+    $('p-guide').innerHTML = gift ? `<p><b>A local guide is free</b> for groups of ${free} or more.</p>`
+      : `<label class="tick"><input type="checkbox" id="p-g" ${st.guide ? 'checked' : ''}><span>Add a local guide${s.guide_price == null ? ' (extra cost)' : ` for ${inr(s.guide_price)}`}. Free from ${free} people.${p.level === 'easy' ? '' : ' We recommend one for this trek.'}</span></label>`;
+    if (!gift) $('p-g').onchange = e => { st.guide = e.target.checked; money(p); $('p-g').focus(); };
+    const guide = !gift && st.guide;
+    if (p.price == null) { $('p-price').innerHTML = '<p>We\'ll send you the full price before you decide.</p>'; return; }
+    const known = !guide || s.guide_price != null, total = p.price * st.people + (guide && known ? s.guide_price * 1 : 0);
+    $('p-price').innerHTML = `<p>${inr(p.price)} × ${plural(st.people, 'person', 'people')}${guide ? (known ? ` + ${inr(s.guide_price)} guide` : ' + guide') : ''}</p><strong>${inr(total)}</strong><p class="small">Estimate before GST. Your quote has the final price.</p>`;
+  }
+
+  root.onclick = e => {
+    const b = e.target.closest('[data-k]');
+    if (!b) return;
+    const { k, v } = b.dataset;
+    if (k === 'reset') Object.assign(st, { like: '', days: 0 });
+    else if (k === 'days') st.days = +v;
+    else { if (k === 'plan') st.guide = null; st[k] = v; }
+    draw();
+    // The buttons were drawn again, so put the keyboard back where it was.
+    if (k === 'plan') { $('p-detail').focus({ preventScroll: true }); $('p-detail').scrollIntoView({ block: 'start' }); }
+    else (root.querySelector(`[data-k="${k}"][data-v="${CSS.escape(v ?? '')}"]`) || root.querySelector('#p-like button')).focus({ preventScroll: true });
+  };
+  draw();
+}
+export const planName = p => `${p.name} (${plural(p.days, 'day')})`;

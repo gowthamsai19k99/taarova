@@ -1,4 +1,4 @@
-import { sb, $, esc, inr, pic, safeUrl, MONTHS, WHO, TAGS, STATUS, plural, getUser, isAdmin } from './common.js?v=2';
+import { sb, $, esc, inr, pic, safeUrl, MONTHS, WHO, TAGS, LIKES, LEVELS, STATUS, plural, getUser, isAdmin } from './common.js?v=3';
 
 // The database checks admin rights on every read and write. This page only decides what to show.
 const main = $('main');
@@ -9,6 +9,10 @@ const PHOTO = ['image_url', 'Photo', 'image'];
 let dests = [];
 
 const KINDS = {
+  plans: { one: 'plan', title: 'Day plans', sub: p => `${dests[p.destination_slug] || ''}, ${plural(p.days, 'day')}, ${p.price == null ? 'no price yet' : inr(p.price) + ' per person'}`, fields: () => [
+    ['name', 'Name', 'text', 1], PHOTO, ['price', 'Price per person in ₹ (empty means we send it later)', 'int'], ['destination_slug', 'Place', 'select', dests], ['days', 'Number of days', 'int', 1],
+    ['level', 'How hard is it?', 'select', Object.fromEntries(Object.entries(LEVELS).map(([k, v]) => [k, v[0]]))], ['walk', 'How much walking', 'text'], ['season', 'Best time', 'text'], SORT, ['summary', 'Short description', 'area'],
+    ['steps', 'What happens. One part per line: Title | What happens', 'days'], ['includes', 'What we arrange. One per line', 'lines'], ['good_to_know', 'Good to know', 'area'], ['likes', 'Good for', 'checks', LIKES], LIVE] },
   trips: { one: 'trip', title: 'Trips', sub: t => `${t.price == null ? 'Price on request' : inr(t.price) + ' per ' + t.price_unit}, ${plural(t.nights, 'night')}`, fields: () => [
     ['name', 'Name', 'text', 1], PHOTO, ['price', 'Price in ₹ (empty means on request)', 'int'], ['price_unit', 'Price is per', 'select', { person: 'Person', couple: 'Couple', group: 'Group' }],
     ['nights', 'Nights', 'int', 1], ['dates', 'Dates shown', 'text'], ['destination_slug', 'Destination', 'select', dests], ['start_city', 'Starts in', 'text'], ['badge', 'Label on the photo', 'text'], SORT,
@@ -22,9 +26,10 @@ const KINDS = {
   site_settings: { title: 'Website details', fields: () => [
     ['whatsapp', 'WhatsApp number with country code, digits only (919876543210)', 'text'], ['instagram', 'Instagram name', 'text'], ['email', 'Public email', 'text'], ['hero_title', 'Homepage headline', 'text', 1], ['hero_note', 'Line under the headline', 'text'],
     ['hero_media_url', 'Photo or MP4 video on the cinema screen', 'image'], ['hero_poster_url', 'Still picture shown while the video loads', 'image'], ['cinema_price', 'Cinema seat price in ₹', 'int'], ['cinema_couple_price', 'Cinema price for two in ₹', 'int'],
+    ['guide_free_from', 'Guide is free from how many people', 'int', 1], ['guide_price', 'Guide price in ₹ for smaller groups (empty shows "extra cost")', 'int'],
     ['accounts_open', 'Let travellers create accounts (set up email sending first, see README)', 'bool']] }
 };
-const TABS = { enquiries: 'Enquiries', trips: 'Trips', experiences: 'Experiences', destinations: 'Destinations', gallery: 'Photos', site_settings: 'Website details' };
+const TABS = { enquiries: 'Enquiries', plans: 'Day plans', trips: 'Trips', experiences: 'Experiences', destinations: 'Destinations', gallery: 'Photos', site_settings: 'Website details' };
 
 function login(message = '') {
   main.innerHTML = `<section class="band"><div class="narrow"><div class="head"><div><h1>Admin log in</h1><p class="soft">For the Taarova team. Travellers can <a href="account.html">log in here</a>.</p></div></div>

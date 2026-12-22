@@ -1,5 +1,5 @@
-import { SUPABASE_URL, SUPABASE_KEY } from './config.js?v=2';
-import { weave } from './weave.js?v=2';
+import { SUPABASE_URL, SUPABASE_KEY } from './config.js?v=3';
+import { weave } from './weave.js?v=3';
 
 export const sb = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
 // Trips and photos load through a client with no login, so a slow login check can never hold up the page.
@@ -10,6 +10,8 @@ export const inr = n => '₹' + Number(n).toLocaleString('en-IN');
 export const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 export const WHO = { solo: 'Just me', couple: 'My partner', friends: 'My friends', family: 'My family' };
 export const TAGS = { yatra: 'Temple yatra', weekend: 'Weekend', snow: 'Snow', group: 'Group trips', private: 'Private trips', night: 'Evenings', adventure: 'Adventure' };
+export const LIKES = { first: 'First time here', family: 'Families', hiker: 'Hikers', cafe: 'Cafés and slow days', couple: 'Couples', friends: 'Friends' };
+export const LEVELS = { easy: ['Easy', 'Fine for most people.'], moderate: ['Moderate', 'Some steep walking.'], hard: ['Hard', 'A long day, so you need to be fit.'] };
 export const STATUS = { new: 'Received', quoted: 'Quote sent', confirmed: 'Confirmed', completed: 'Completed', cancelled: 'Cancelled' };
 
 // Only pictures from this site or an https address are ever put on the page.
@@ -22,7 +24,7 @@ export const priceText = t => t.price == null ? 'Price on request' : `From <b>${
 export const plural = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`;
 export const tripUrl = t => `trip.html?trip=${encodeURIComponent(t.slug)}#${encodeURIComponent(t.slug)}`;
 
-const TABLES = ['destinations', 'trips', 'experiences', 'gallery', 'site_settings'];
+const TABLES = ['destinations', 'trips', 'experiences', 'gallery', 'plans', 'site_settings'];
 export async function loadContent() {
   if (open) {
     try {
@@ -55,11 +57,11 @@ const LOGO = '<svg width="28" height="28" viewBox="0 0 30 30" aria-hidden="true"
 export function shell(user) {
   $('nav').innerHTML = `<a class="logo" href="index.html">${LOGO}</a>
     <div class="menu" id="menu">
-      <a href="index.html#trips">Trips</a><a href="index.html#ride">Cars and stays</a>
+      <a href="index.html#plan">Day plans</a><a href="index.html#trips">Trips</a><a href="index.html#ride">Cars and stays</a>
       <a href="index.html#experiences">Things to do</a><a href="index.html#cinema">Cinema nights</a><a href="index.html#gallery">Photos</a>
     </div>
     <a class="login" href="account.html">${user ? 'My trips' : 'Log in'}</a>
-    <a class="btn red plan" href="index.html#enquire">Plan my trip</a>
+    <a class="btn red plan" href="index.html#plan">Plan my trip</a>
     <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M2 6h18M2 11h18M2 16h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>`;
   const toggle = open => { $('menu').classList.toggle('open', open); $('burger').setAttribute('aria-expanded', open); };
   $('burger').onclick = () => toggle(!$('menu').classList.contains('open'));

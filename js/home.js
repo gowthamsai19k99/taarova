@@ -1,5 +1,6 @@
-import { $, esc, inr, pic, priceText, tripUrl, safeUrl, plural, MONTHS, WHO, TAGS, loadContent, getUser, shell, footer, enquiryForm } from './common.js?v=2';
-import { weave, ridge } from './weave.js?v=2';
+import { $, esc, inr, pic, priceText, tripUrl, safeUrl, plural, MONTHS, WHO, TAGS, loadContent, getUser, shell, footer, enquiryForm } from './common.js?v=3';
+import { weave, ridge } from './weave.js?v=3';
+import { planner, planName } from './plan.js?v=3';
 
 // On the homepage itself, menu links scroll instead of loading the page again.
 const nav = user => { shell(user); here($('nav')); };
@@ -68,7 +69,15 @@ $('tiers').innerHTML = [['Seat', s.cinema_price], ['Private setup for two', s.ci
 
 $('gal').innerHTML = c.gallery.map(g => `<figure class="${esc(g.shape)}">${pic(g)}<figcaption>${esc(g.caption)}</figcaption></figure>`).join('');
 list();
-enquiryForm($('enquiry'), { items: [...c.trips, ...c.experiences].map(x => x.name), settings: s, user });
+enquiryForm($('enquiry'), { items: [...(c.plans || []).map(planName), ...[...c.trips, ...c.experiences].map(x => x.name)], settings: s, user });
+planner(c, s, ({ item, people, party, note }) => {
+  $('e-item').value = item;
+  $('e-count').value = people;
+  if (party) $('e-party').value = WHO[party];
+  // Choosing again replaces the last plan and keeps anything the visitor typed.
+  $('e-notes').value = [note, ...$('e-notes').value.split('\n').filter(l => !l.startsWith('My plan:'))].join('\n').trim();
+  $('enq').dispatchEvent(new Event('input'));
+});
 footer(s);
 here($('footer'));
 document.addEventListener('click', e => {
