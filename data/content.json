@@ -952,7 +952,8 @@
     "first",
     "family",
     "couple",
-    "cafe"
+    "cafe",
+    "solo"
    ],
    "level": "easy",
    "walk": "A gentle riverside walk, up to 2 hours",
@@ -998,7 +999,8 @@
    "likes": [
     "cafe",
     "couple",
-    "friends"
+    "friends",
+    "solo"
    ],
    "level": "easy",
    "walk": "Short walks between cafés",
@@ -1041,7 +1043,8 @@
     "family",
     "couple",
     "friends",
-    "hiker"
+    "hiker",
+    "solo"
    ],
    "level": "easy",
    "walk": "About 45 minutes uphill to the waterfall",
@@ -1089,7 +1092,8 @@
     "family",
     "couple",
     "cafe",
-    "friends"
+    "friends",
+    "solo"
    ],
    "level": "easy",
    "walk": "Two short walks, up to 2 hours each",
@@ -1126,7 +1130,8 @@
    "name": "Kutla trek from Tosh",
    "likes": [
     "hiker",
-    "friends"
+    "friends",
+    "solo"
    ],
    "level": "moderate",
    "walk": "3 to 5 km uphill from Tosh, 2 to 3 hours",
@@ -1202,7 +1207,8 @@
    "name": "Kheerganga trek",
    "likes": [
     "hiker",
-    "friends"
+    "friends",
+    "solo"
    ],
    "level": "hard",
    "walk": "About 12 km each way, a full day",
@@ -1240,7 +1246,8 @@
    "likes": [
     "first",
     "family",
-    "couple"
+    "couple",
+    "solo"
    ],
    "level": "easy",
    "walk": "Short walks around town",
@@ -1283,7 +1290,8 @@
     "first",
     "family",
     "couple",
-    "friends"
+    "friends",
+    "solo"
    ],
    "level": "easy",
    "walk": "Very little walking",
@@ -1325,7 +1333,8 @@
    "likes": [
     "hiker",
     "family",
-    "friends"
+    "friends",
+    "solo"
    ],
    "level": "easy",
    "walk": "About 3 km from Vashisht, 4 to 6 hours in all",
@@ -1367,7 +1376,8 @@
    "likes": [
     "cafe",
     "couple",
-    "friends"
+    "friends",
+    "solo"
    ],
    "level": "easy",
    "walk": "Short uphill lanes",
@@ -1445,7 +1455,8 @@
    "likes": [
     "couple",
     "friends",
-    "cafe"
+    "cafe",
+    "solo"
    ],
    "level": "easy",
    "walk": "Very little walking",
