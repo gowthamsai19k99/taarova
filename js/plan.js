@@ -1,4 +1,4 @@
-import { $, esc, inr, pic, plural, priceFor, clip, playClips, LIKES, LEVELS } from './common.js?v=13';
+import { $, esc, inr, pic, plural, priceFor, clip, playClips, LIKES, LEVELS } from './common.js?v=14';
 
 // Pick a place, a style and the days, then a plan. `send` hands the choice to the enquiry form.
 export function planner(c, s, send) {
@@ -61,15 +61,15 @@ export function planner(c, s, send) {
   function money(p) {
     const own = guided(p), gift = own || st.people >= free;
     $('p-guide').innerHTML = own ? '<p><b>A local guide is included.</b></p>' : gift ? `<p><b>A local guide is free</b> for groups of ${free} or more.</p>`
-      : `<label class="tick"><input type="checkbox" id="p-g" ${st.guide ? 'checked' : ''}><span>Add a local guide${s.guide_price == null ? ' (extra cost)' : ` for ${inr(s.guide_price)}`}. Free from ${free} people.${p.level === 'easy' ? '' : ' We recommend one for this trek.'}</span></label>`;
+      : `<label class="tick"><input type="checkbox" id="p-g" ${st.guide ? 'checked' : ''}><span>Add a local guide${s.guide_price == null ? ' (extra cost)' : ` for ${inr(s.guide_price)} a day, for the whole group`}. Free from ${free} people.${p.level === 'easy' ? '' : ' We recommend one for this trek.'}</span></label>`;
     if (!gift) $('p-g').onchange = e => { st.guide = e.target.checked; money(p); $('p-g').focus(); };
     const guide = !gift && st.guide;
     const picked = extrasOf(p).filter(x => st.extras.includes(x.slug)), more = picked.reduce((n, x) => n + (x.price || 0) * (x.price_unit === 'group' ? 1 : st.people), 0);
     const g = priceFor(p, st.people), ask = picked.filter(x => x.price == null).map(x => esc(x.name)).join(', ');
     const sum = (more ? `<p>Extras for ${plural(st.people, 'person', 'people')}: from <b>${inr(more)}</b></p>` : '') + (ask ? `<p>We'll add the price of: ${ask}</p>` : '');
-    if (!g) { $('p-price').innerHTML = `${sum}<p>We'll send you the full price before you decide.</p>`; return; }
-    const known = !guide || s.guide_price != null, total = g.price * st.people + (guide && known ? s.guide_price * 1 : 0) + more;
-    $('p-price').innerHTML = `${g.note ? `<p>${esc(g.note)}.</p>` : ''}<p>${inr(g.price)} × ${plural(st.people, 'person', 'people')}${guide ? (known ? ` + ${inr(s.guide_price)} guide` : ' + guide') : ''}</p>${sum}<strong>${inr(total)}</strong><p class="small">Estimate before GST. Your quote has the final price.</p>`;
+    if (!g) { $('p-price').innerHTML = `${sum}${guide && s.guide_price != null ? `<p>Guide for ${length(p.days)}: <b>${inr(s.guide_price * p.days)}</b> for the group</p>` : ''}<p>We'll send you the full price before you decide.</p>`; return; }
+    const known = !guide || s.guide_price != null, total = g.price * st.people + (guide && known ? s.guide_price * p.days : 0) + more;
+    $('p-price').innerHTML = `${g.note ? `<p>${esc(g.note)}.</p>` : ''}<p>${inr(g.price)} × ${plural(st.people, 'person', 'people')}${guide ? (known ? ` + ${inr(s.guide_price * p.days)} guide` : ' + guide') : ''}</p>${sum}<strong>${inr(total)}</strong><p class="small">Estimate before GST. Your quote has the final price.</p>`;
   }
 
   // A solo traveller starts at one person, everyone else at two.

@@ -1,4 +1,4 @@
-import { sb, $, esc, inr, pic, safeUrl, MONTHS, WHO, TAGS, LIKES, LEVELS, STATUS, plural, getUser, isAdmin } from './common.js?v=13';
+import { sb, $, esc, inr, pic, safeUrl, MONTHS, WHO, TAGS, LIKES, LEVELS, STATUS, plural, getUser, isAdmin } from './common.js?v=14';
 
 // The database checks admin rights on every read and write. This page only decides what to show.
 const main = $('main');
@@ -17,11 +17,14 @@ const KINDS = {
   plans: { one: 'plan', title: 'Day plans', sub: p => `${dests[p.destination_slug] || ''}, ${plural(p.days, 'day')}, ${p.group_prices?.length ? 'price by group size' : p.price == null ? 'no price yet' : inr(p.price) + ' per person'}${p.bookable === false ? ', opens in season' : ''}`, fields: () => [
     ['name', 'Name', 'text', 1], PHOTO, ['video_url', 'Short MP4 video, shown when the plan is opened', 'image', 0, 'video/mp4'], ['price', 'Price per person in ₹ (empty means we send it later)', 'int'], ['destination_slug', 'Place', 'select', dests], ['days', 'Number of days', 'int', 1],
     ['group_prices', 'Price by group size. One per line: From how many people | Price each in ₹ | What this price covers', 'tiers'], ['level', 'How hard is it?', 'select', Object.fromEntries(Object.entries(LEVELS).map(([k, v]) => [k, v[0]]))], ['walk', 'How much walking', 'text'], ['season', 'Best time', 'text'], SORT, ['summary', 'Short description', 'area'],
-    ['steps', 'What happens. One part per line: Title | What happens', 'days'], ['itinerary', 'Full itinerary. One line per time: Day 1, 9:00 am | What happens. For a one-day trip, leave out the day', 'days'], ['includes', 'What we arrange. One per line. If a line has the word guide, the guide is shown as included', 'lines'], ['good_to_know', 'Good to know', 'area'], ['likes', 'Good for', 'checks', LIKES], ['extras', 'Extras people can add. Set their names and prices under Experiences', 'checks', extras], ['pick', 'Main package. Show it in the Kasol or Manali section of the homepage', 'bool'], ['bookable', 'Open for booking. Untick to show the details with "Opens in season"', 'bool'], LIVE] },
+    ['steps', 'What happens. One part per line: Title | What happens', 'days'], ['itinerary', 'Full itinerary. One line per time: Day 1, 9:00 am | What happens. To name a day, add Day 1 | Its name. For a one-day trip, leave out the day', 'days'], ['includes', 'What we arrange. One per line. If a line has the word guide, the guide is shown as included', 'lines'], ['good_to_know', 'Good to know', 'area'], ['likes', 'Good for', 'checks', LIKES], ['extras', 'Extras people can add. Set their names and prices under Experiences', 'checks', extras], ['pick', 'Main package. Show it in the Kasol or Manali section of the homepage', 'bool'], ['bookable', 'Open for booking. Untick to show the details with "Opens in season"', 'bool'], LIVE] },
+  posts: { one: 'post', title: 'Blog', view: x => `blog.html?post=${encodeURIComponent(x.slug)}`, fresh: () => ({ published: false, published_on: new Date().toLocaleDateString('en-CA') }), sub: x => `${x.published ? 'On the website' : 'Draft, only admins can read it'}, ${x.published_on}`, fields: () => [
+    ['name', 'Title', 'text', 1], PHOTO, ['published_on', 'Date shown', 'date'], ['summary', 'One or two lines for the list', 'area'],
+    ['body', 'Post. Leave an empty line between paragraphs. Start a line with ## for a heading or - for a list. Write a link as [words](https://address)', 'long'], LIVE] },
   trips: { one: 'trip', title: 'Trips', sub: t => `${t.price == null ? 'Price on request' : inr(t.price) + ' per ' + t.price_unit}, ${plural(t.nights, 'night')}`, fields: () => [
     ['name', 'Name', 'text', 1], PHOTO, ['price', 'Price in ₹ (empty means on request)', 'int'], ['price_unit', 'Price is per', 'select', { person: 'Person', couple: 'Couple', group: 'Group' }],
-    ['group_prices', 'Price by group size. One per line: From how many people | Price each in ₹ | What this price covers', 'tiers'], ['nights', 'Nights', 'int', 1], ['dates', 'Dates shown', 'text'], ['destination_slug', 'Destination', 'select', dests], ['start_city', 'Starts in', 'text'], ['badge', 'Label on the photo', 'text'], SORT,
-    ['summary', 'Short description', 'area'], ['itinerary', 'Day by day. One day per line: Title | What happens', 'days'], ['includes', 'Included. One per line', 'lines'], ['excludes', 'Not included. One per line', 'lines'],
+    ['group_prices', 'Price by group size. One per line: From how many people | Price each in ₹ | What this price covers', 'tiers'], ['nights', 'Nights', 'int', 1], ['dates', 'Dates shown', 'text'], ['destination_slug', 'Destination', 'select', dests], ['start_city', 'Starts in', 'text'], ['end_city', 'Ends in', 'text'], ['other_start', 'Same trip from another city', 'select', links], ['group_size', 'Group size, such as 6 to 12 people (empty hides it)', 'text'], ['badge', 'Label on the photo', 'text'], SORT,
+    ['summary', 'Short description', 'area'], ['itinerary', 'Day by day. One day per line: Title | What happens | Distance and time | Where they sleep | Meals. Leave a part empty to hide it', 'route'], ['includes', 'Included. One per line', 'lines'], ['excludes', 'Not included. One per line', 'lines'], ['packing', 'Extra things to pack for this trip. One per line', 'lines'],
     ['good_to_know', 'Good to know', 'area'], ['audience', 'Good for', 'checks', WHO], ['tags', 'Filters', 'checks', TAGS], ['months', 'Months it runs', 'months', Object.fromEntries(MONTHS.map((m, i) => [i + 1, m]))], ['bookable', 'Open for booking. Untick to show the details with "Opens in season"', 'bool'], LIVE] },
   experiences: { one: 'experience', title: 'Experiences', sub: x => x.price == null ? x.price_note || 'Price on request' : `${inr(x.price)} per ${x.price_unit}`, fields: () => [
     ['name', 'Name', 'text', 1], PHOTO, ['price', 'Price in ₹ (empty shows the note)', 'int'], ['price_unit', 'Price is for', 'select', { person: 'Each person', group: 'The whole group' }], ['price_note', 'Note when there is no price', 'text'], ['destination_slug', 'Destination', 'select', dests],
@@ -32,10 +35,12 @@ const KINDS = {
     ['whatsapp', 'WhatsApp number with country code, digits only (919876543210)', 'text'], ['instagram', 'Instagram name', 'text'], ['email', 'Public email', 'text'], ['hero_title', 'Homepage headline', 'text', 1], ['hero_note', 'Line under the headline', 'text'],
     ['opening_url', 'Opening video on computers, a wide MP4 (remove it to show the opening photo instead)', 'image', 0, 'video/mp4'], ['opening_tall_url', 'Opening video on phones, an upright MP4 (empty uses the wide one)', 'image', 0, 'video/mp4'],
     ['hero_media_url', 'Photo or MP4 video on the cinema screen', 'image'], ['hero_poster_url', 'Still picture shown while the video loads', 'image'], ['cinema_price', 'Cinema seat price in ₹', 'int'], ['cinema_couple_price', 'Cinema price for two in ₹', 'int'],
-    ['guide_free_from', 'Guide is free from how many people', 'int', 1], ['guide_price', 'Guide price in ₹ for smaller groups (empty shows "extra cost")', 'int'],
+    ['guide_free_from', 'Guide is free from how many people', 'int', 1], ['guide_price', 'Guide price in ₹ per day for the whole group (empty shows "extra cost")', 'int'],
+    ['from_city', 'City we bring people from, for Kasol and Tosh trips (empty hides the choice)', 'text'], ['city_pickup', 'Pickup point in that city', 'text'], ['city_drop', 'Drop point in that city', 'text'], ['city_bus_price', 'Bus there and back in ₹ per person, as the customer pays it (empty: sent in the quote)', 'int'], ['city_cab_price', 'Private cab there and back in ₹ per cab, as the customer pays it (empty: sent in the quote)', 'int'], ['city_cab_from', 'Offer the cab from how many people', 'int', 1], ['city_cab_seats', 'How many people fit in one cab', 'int', 1],
+    ['packing', 'What to pack, shown on every trip page. One per line', 'lines'], ['faqs', 'Questions, shown on every trip page. One per line: Question | Answer', 'days'],
     ['accounts_open', 'Let travellers create accounts (set up email sending first, see README)', 'bool']] }
 };
-const TABS = { enquiries: 'Enquiries', departures: 'Group trips', plans: 'Day plans', trips: 'Trips', experiences: 'Experiences', destinations: 'Destinations', gallery: 'Photos', site_settings: 'Website details' };
+const TABS = { enquiries: 'Enquiries', departures: 'Group trips', plans: 'Day plans', trips: 'Trips', experiences: 'Experiences', destinations: 'Destinations', gallery: 'Photos', posts: 'Blog', site_settings: 'Website details' };
 
 function login(message = '') {
   main.innerHTML = `<section class="band"><div class="narrow"><div class="head"><div><h1>Admin log in</h1><p class="soft">For the Taarova team. Travellers can <a href="account.html">log in here</a>.</p></div></div>
@@ -70,18 +75,20 @@ async function open(tab) {
   document.querySelectorAll('#tabs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.t === tab));
   $('body').innerHTML = '<p class="soft">Loading…</p>';
   if (tab === 'enquiries') return enquiries();
-  const order = tab === 'site_settings' ? 'id' : tab === 'departures' ? 'starts_on' : 'sort';
-  const [r, d, x] = await Promise.all([sb.from(tab).select('*').order(order), sb.from('destinations').select('slug,name').order('sort'), sb.from('experiences').select('slug,name').order('sort')]);
+  const order = tab === 'site_settings' ? 'id' : tab === 'departures' ? 'starts_on' : tab === 'posts' ? 'published_on' : 'sort';
+  const [r, d, x, p, t] = await Promise.all([sb.from(tab).select('*').order(order), sb.from('destinations').select('slug,name').order('sort'), sb.from('experiences').select('slug,name').order('sort'), sb.from('plans').select('slug,name,days').order('sort'), sb.from('trips').select('slug,name').order('sort')]);
   if (current !== tab) return;
-  if (r.error || d.error || x.error) { $('body').innerHTML = fail(r.error || d.error || x.error); return; }
+  const bad = [r, d, x, p, t].find(y => y.error);
+  if (bad) { $('body').innerHTML = fail(bad.error); return; }
+  links = Object.fromEntries([['', 'None'], ...p.data.map(y => ['plan:' + y.slug, `${esc(y.name)} (${plural(y.days, 'day')})`]), ...t.data.map(y => ['trip:' + y.slug, esc(y.name)])]);
   dests = Object.fromEntries(d.data.map(x => [x.slug, x.name]));
   extras = Object.fromEntries(x.data.map(e => [e.slug, esc(e.name)]));
   if (tab === 'departures') return groups(r.data);
   const k = KINDS[tab];
   if (tab === 'site_settings') { $('body').innerHTML = '<div id="one"></div>'; return editor($('one'), tab, r.data[0], () => open(tab)); }
   $('body').innerHTML = `<div class="head"><p class="soft">${r.data.length} in total. Changes appear on the website straight away.</p><button class="btn red" id="add">Add ${k.one}</button></div>
-    <div class="list">${r.data.map((x, i) => `<article class="item"><div class="thumb">${pic(x)}</div><div class="grow"><h3>${esc(x.name || x.caption)}</h3><p class="small">${esc(k.sub(x))}</p></div>${x.published ? '' : '<span class="state cancelled">Hidden</span>'}<button class="btn white" data-i="${i}">Edit</button></article>`).join('')}</div>`;
-  $('add').onclick = () => dialog(tab, {});
+    <div class="list">${r.data.map((x, i) => `<article class="item"><div class="thumb">${pic(x)}</div><div class="grow"><h3>${esc(x.name || x.caption)}</h3><p class="small">${esc(k.sub(x))}</p></div>${x.published ? '' : '<span class="state cancelled">Hidden</span>'}${k.view ? `<a class="btn line" href="${k.view(x)}" target="_blank">Read</a>` : ''}<button class="btn white" data-i="${i}">Edit</button></article>`).join('')}</div>`;
+  $('add').onclick = () => dialog(tab, k.fresh?.() || {});
   $('body').querySelector('.list').onclick = e => { if (e.target.dataset.i) dialog(tab, r.data[e.target.dataset.i]); };
 }
 
@@ -101,6 +108,8 @@ function control([key, label, type, extra, accept], row) {
   if (type === 'text') return `<label>${label}<input id="${id}" value="${esc(v)}" ${extra ? 'required' : ''}></label>`;
   if (type === 'int') return `<label>${label}<input id="${id}" type="number" min="0" step="1" value="${esc(v ?? (key === 'sort' ? 100 : ''))}" ${extra || key === 'sort' ? 'required' : ''}></label>`;
   if (type === 'date') return `<label>${label}<input id="${id}" type="date" value="${esc(v)}" required></label>`;
+  if (type === 'long') return `<label class="full">${label}<textarea id="${id}" style="min-height:420px">${esc(v)}</textarea></label>`;
+  if (type === 'route') return `<label class="full">${label}<textarea id="${id}" style="min-height:240px">${esc((v || []).map(d => [d.title, d.text, d.drive, d.stay, d.meals].map(x => x || '').join(' | ').replace(/[ |]+$/, '')).join('\n'))}</textarea></label>`;
   if (type === 'area') return `<label class="full">${label}<textarea id="${id}">${esc(v)}</textarea></label>`;
   if (type === 'lines') return `<label class="full">${label}<textarea id="${id}">${esc((v || []).join('\n'))}</textarea></label>`;
   if (type === 'days') return `<label class="full">${label}<textarea id="${id}" style="min-height:190px">${esc((v || []).map(d => d.title + ' | ' + d.text).join('\n'))}</textarea></label>`;
@@ -116,6 +125,7 @@ const read = ([key, , type]) => {
   if (type === 'bool') return e.checked;
   if (type === 'lines') return lines();
   if (type === 'days') return lines().map(l => { const i = l.indexOf('|'); return i < 0 ? { title: l, text: '' } : { title: l.slice(0, i).trim(), text: l.slice(i + 1).trim() }; });
+  if (type === 'route') return lines().map(l => { const [title, text = '', drive, stay, meals] = l.split('|').map(x => x.trim()); return { title, text, ...(drive && { drive }), ...(stay && { stay }), ...(meals && { meals }) }; });
   if (type === 'tiers') return lines().map(l => l.split('|').map(x => x.trim())).map(([n, p, ...t]) => ({ people: Math.round(+n), price: Math.round(+(p || '').replace(/[₹,\s]/g, '')), note: t.join(' | ') })).filter(g => g.people > 0 && g.price > 0);
   if (type === 'checks' || type === 'months') return [...e.querySelectorAll(':checked')].map(c => type === 'months' ? +c.value : c.value);
   return e.value.trim();
@@ -201,21 +211,21 @@ const waNumber = p => { const n = p.replace(/\D/g, ''); return n.length === 10 ?
 
 // Every group trip with the people who signed up. Confirming someone adds them to the places booked on the website.
 async function groups(trips) {
-  const [r, p, t] = await Promise.all([sb.from('registrations').select('*').order('created_at').limit(1000), sb.from('plans').select('slug,name,days').order('sort'), sb.from('trips').select('slug,name').order('sort')]);
+  const r = await sb.from('registrations').select('*').order('created_at').limit(1000);
   if (current !== 'departures') return;
-  const bad = r.error || p.error || t.error;
-  if (bad) { $('body').innerHTML = fail(bad); return; }
-  links = Object.fromEntries([['', 'None'], ...p.data.map(x => ['plan:' + x.slug, `${x.name} (${plural(x.days, 'day')})`]), ...t.data.map(x => ['trip:' + x.slug, x.name])]);
+  if (r.error) { $('body').innerHTML = fail(r.error); return; }
   const waiting = r.data.filter(x => x.status === 'new').length;
   $('body').innerHTML = `<div class="head"><p class="soft">${waiting ? `${plural(waiting, 'sign-up')} waiting for you to confirm. ` : ''}Names and numbers are shown only here, never on the website.</p><button class="btn red" id="add">Add group trip</button></div>
     <div class="list">${trips.map((d, i) => { const who = r.data.filter(x => x.departure_id === d.id); return `<section class="item gt-admin"><div class="thumb">${pic(d)}</div><div class="grow"><h3>${esc(d.name)}</h3><p class="small">${esc(d.starts_on)} to ${esc(d.ends_on)}. Register by ${esc(d.register_by)}. ${d.booked_direct + d.booked_site} of ${d.seats} places booked${d.booked_direct ? ` (${d.booked_direct} by phone or WhatsApp)` : ''}.</p></div>
-      ${d.published ? d.registration_open ? '' : '<span class="state cancelled">Closed</span>' : '<span class="state cancelled">Hidden</span>'}${who.length ? `<button class="btn line" data-csv="${i}">Download list</button>` : ''}<button class="btn white" data-i="${i}">Edit</button>
+      ${d.published ? d.registration_open ? '' : '<span class="state cancelled">Closed</span>' : '<span class="state cancelled">Hidden</span>'}${who.length ? `<button class="btn line" data-csv="${i}">Download list</button>` : ''}<button class="btn line" data-copy="${i}">Add another date</button><button class="btn white" data-i="${i}">Edit</button>
       <ul>${who.map(x => `<li data-id="${x.id}"><div><strong>${esc(x.name)}</strong>, ${plural(x.people, 'person', 'people')}<br><a href="tel:+${waNumber(x.phone)}">${esc(x.phone)}</a> · <a href="https://wa.me/${waNumber(x.phone)}" target="_blank" rel="noopener">WhatsApp</a>${x.notes ? `<br>${esc(x.notes)}` : ''}</div>
         <select aria-label="Status for ${esc(x.name)}">${opt(SIGNED).map(([k, l]) => `<option value="${k}"${k === x.status ? ' selected' : ''}>${l}</option>`).join('')}</select><button type="button" class="linkbtn" data-del>Delete</button><p role="status"></p></li>`).join('') || '<li class="small">No sign-ups yet.</li>'}</ul></section>`; }).join('') || '<p class="empty">No group trips yet. Add one with its dates and number of places, and it appears on the homepage.</p>'}</div>`;
   $('add').onclick = () => dialog('departures', { seats: 12, booked_direct: 0 });
   const list = $('body').querySelector('.list');
   list.onclick = async e => {
-    const { i, csv } = e.target.dataset;
+    const { i, csv, copy } = e.target.dataset;
+    // A new date starts as a copy, without the old dates, bookings or people.
+    if (copy) { const { name, image_url, destination_slug, details, seats, price, meet, summary, popup } = trips[copy]; return dialog('departures', { name, image_url, destination_slug, details, seats, price, meet, summary, popup, booked_direct: 0 }); }
     if (i) return dialog('departures', trips[i]);
     if (csv) return saveCsv(r.data.filter(x => x.departure_id === trips[csv].id), ['name', 'phone', 'people', 'notes', 'status', 'created_at'], trips[csv].slug + '.csv');
     if (!('del' in e.target.dataset)) return;

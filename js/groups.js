@@ -1,5 +1,5 @@
 // Group trips with fixed dates: the list on the homepage, the registration form and the reminder.
-import { sb, $, esc, inr, pic, plural } from './common.js?v=13';
+import { sb, $, esc, inr, pic, plural } from './common.js?v=14';
 
 const day = (d, o) => new Date(d + 'T00:00:00').toLocaleDateString('en-GB', o);
 const today = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata' }).format(new Date());
@@ -22,18 +22,25 @@ export const joinLine = (d, url = '#next') => `<a class="gt-join" href="${url}">
 // One mark for each place, filled when it is booked.
 const marks = d => d.seats > 30 ? '' : `<span class="gt-seats" aria-hidden="true">${Array.from({ length: d.seats }, (_, i) => `<i${i < booked(d) ? ' class="on"' : ''}></i>`).join('')}</span>`;
 
+const button = d => isOpen(d) ? `<button type="button" class="btn gold" data-reg="${esc(d.id)}">Register</button>` : `<b>${left(d) ? 'Registration closed' : 'Full'}</b>`;
+// One line for each date, with its own places and button.
+export const batches = list => `<ul class="gt-dates">${list.map(d => `<li><div><strong>${esc(span(d))}</strong>${marks(d)}<span>${booked(d)} of ${d.seats} places booked${isOpen(d) ? `. ${places(d)}. ${closing(d)}` : ''}</span><span>${d.price == null ? 'Price on request' : `${inr(d.price)} per person`}${d.meet ? `. Starts from ${esc(d.meet)}` : ''}</span></div>${button(d)}</li>`).join('')}</ul>`;
+export const wire = (root, list, s) => root.addEventListener('click', e => { const b = e.target.closest('[data-reg]'); if (b) register(list.find(d => d.id === b.dataset.reg), s); });
+
 export function groupTrips(c, s) {
   const list = upcoming(c), box = $('next');
   box.hidden = !list.length;
   if (!list.length) return list;
-  $('next-list').innerHTML = list.map(d => {
+  // Dates that share an itinerary are one trip, and the soonest one leads.
+  const trips = Object.values(list.reduce((all, d) => { (all[d.details || d.id] ||= []).push(d); return all; }, {}));
+  $('next-list').innerHTML = trips.map(([d, ...later]) => {
     const open = isOpen(d), [kind, slug] = d.details.split(':');
     const page = slug && c[kind + 's']?.some(x => x.slug === slug) ? `trip.html?${kind}=${encodeURIComponent(slug)}` : '';
     return `<article class="gt"><div class="gt-pic">${pic(d)}</div><div class="gt-txt"><p class="gt-date">${esc(span(d))}</p><h3>${esc(d.name)}</h3>${d.summary ? `<p class="soft">${esc(d.summary)}</p>` : ''}
       ${d.meet ? `<p>Starts from ${esc(d.meet)}</p>` : ''}${page ? `<a class="more" href="${page}">View the full itinerary</a>` : ''}</div>
       <div class="gt-box">${marks(d)}<p><strong>${booked(d)} of ${d.seats} places booked</strong>${open ? `<br>${places(d)}` : ''}</p>
       <p class="price">${d.price == null ? 'Price on request' : `<b>${inr(d.price)}</b> per person`}</p>
-      ${open ? `<button type="button" class="btn gold" data-reg="${esc(d.id)}">Register</button><p class="small">${closing(d)}</p>` : `<p><b>${left(d) ? 'Registration is closed' : 'This group is full'}</b></p><a class="btn line" href="#enquire" data-item="Custom trip" data-note="Tell me about the next group for: ${esc(d.name)}">Ask about the next one</a>`}</div></article>`;
+      ${open ? `<button type="button" class="btn gold" data-reg="${esc(d.id)}">Register</button><p class="small">${closing(d)}</p>` : `<p><b>${left(d) ? 'Registration is closed' : 'This group is full'}</b></p><a class="btn line" href="#enquire" data-item="Custom trip" data-note="Tell me about the next group for: ${esc(d.name)}">Ask about the next one</a>`}</div>${later.length ? `<div class="gt-later"><h4>More dates</h4>${batches(later)}</div>` : ''}</article>`;
   }).join('');
   const start = e => { const b = e.target.closest('[data-reg]'); if (b) register(list.find(d => d.id === b.dataset.reg), s); };
   $('next-list').onclick = start;
@@ -55,7 +62,7 @@ export function groupTrips(c, s) {
   return list;
 }
 
-function register(d, s) {
+export function register(d, s) {
   const box = document.createElement('dialog'), most = Math.min(20, left(d));
   box.setAttribute('aria-label', 'Register for ' + d.name);
   box.innerHTML = `<form class="form" id="reg"><div class="full"><h2>Register</h2><p style="margin-top:10px"><b>${esc(d.name)}</b><br>${esc(span(d))}. ${places(d)}.</p></div>

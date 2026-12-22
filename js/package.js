@@ -1,4 +1,4 @@
-import { esc, inr, pic, plural, priceFor, stepper } from './common.js?v=13';
+import { esc, inr, pic, plural, priceFor, stepper } from './common.js?v=14';
 
 const lines = a => a.map(x => `<li>${esc(x)}</li>`).join('');
 
@@ -29,8 +29,15 @@ function route(on, days) {
 }
 export const length = n => n === 1 ? '1 day' : `${n} days, ${plural(n - 1, 'night')}`;
 
-export function packages(root, { plans, photo, own, places, free = 8, send, open }) {
-  const st = { slug: (plans.find(p => p.group_prices?.length) || plans[0])?.slug, people: 2, own: false, guide: false, on: [], say: '' };
+// What a guide adds for the whole group. Null means the price isn't set yet.
+export const guideCost = (rate, days) => rate == null ? null : rate * days;
+
+// `from` is the city we can bring people from: { city, pickup, drop, bus, cab, cabFrom, seats }. Its prices are for the way there and back.
+export function packages(root, { plans, photo, own, places, free = 8, guide = null, from, send, open }) {
+  const st = { slug: (plans.find(p => p.group_prices?.length) || plans[0])?.slug, people: 2, own: false, guide: false, far: false, cab: false, on: [], say: '' };
+  const byCab = () => st.far && st.cab && st.people >= from.cabFrom;
+  const travel = () => !st.far ? 0 : byCab() ? (from.cab == null ? null : from.cab * Math.ceil(st.people / from.seats)) : from.bus == null ? null : from.bus * st.people;
+  const ride = () => `${byCab() ? 'private cab' : 'bus'} from ${from.city} and back`;
   const now = () => plans.find(x => x.slug === st.slug);
   if (places && plans.length) st.on = usual(now().days);
   // The planner knows only the plan as written, so its link hides once the places change.
@@ -38,14 +45,24 @@ export function packages(root, { plans, photo, own, places, free = 8, send, open
   root.innerHTML = `<div class="chips pack-days" role="group" aria-label="How many days">${[...new Set(plans.map(p => p.days))].map(d => `<button type="button" data-day="${d}">${length(d)}</button>`).join('')}${own ? '<button type="button" data-own>Make your own</button>' : ''}</div><div class="pack-pick" role="group" aria-label="Choose a trip"></div><div class="pack${photo ? '' : ' plain'}"></div><div class="pack-own" hidden></div>`;
   const box = root.querySelector('.pack'), choose = root.querySelector('.pack-pick'), mine = root.querySelector('.pack-own');
   own?.(mine);
+  let shown = {};
   function price(p) {
     const g = priceFor(p, st.people), n = plural(st.people, 'person', 'people');
     box.querySelector('output').textContent = st.people;
-    box.querySelector('.pack-price').innerHTML = g ? `<strong>${inr(g.price)}</strong><span>each. <b>${inr(g.price * st.people)}</b> for ${n}, before GST.${!asWritten(p) ? ' Changing the places can change the price.' : ''}</span>` : `<span>We'll send you the full price for <b>${n}</b> on WhatsApp before you decide.</span>`;
-    const gift = st.people >= free;
-    box.querySelector('.pack-guide').innerHTML = gift ? `<p><b>A local guide is free</b> for groups of ${free} or more.</p>`
-      : `<div class="chips" role="group" aria-label="Local guide">${[['', 'Without a guide'], ['1', 'With a guide']].map(([v, l]) => `<button type="button" data-guide="${v}" aria-pressed="${st.guide === !!v}">${l}</button>`).join('')}</div>${st.guide ? '<p class="small">A guide costs extra. We add the price to your quote.</p>' : ''}`;
-    box.querySelector('.pack-in').innerHTML = lines([...(g?.note ? [g.note] : []), ...(places && p.days === 5 && !st.on.includes('camp') ? p.includes.filter(x => !/tent|room/i.test(x)).concat('Four nights in a room, booked by us') : places && st.on.includes('camp') && p.days < 5 ? p.includes.concat('Tent, sleeping bag and mat for the camp night') : p.includes)]);
+    const gift = st.people >= free, extra = !gift && st.guide ? guideCost(guide, p.days) : 0, far = travel();
+    const total = g && g.price * st.people + (extra || 0) + (far || 0);
+    const rows = [...(g && (extra || far) ? [['Trip', `${inr(g.price)} each`]] : []), ...(extra ? [[`Guide, ${plural(p.days, 'day')}`, `${inr(extra)} per group`]] : []), ...(far ? [[byCab() ? 'Cab from ' + esc(from.city) : 'Bus from ' + esc(from.city), byCab() ? `${inr(far)} per group` : `${inr(from.bus)} each`]] : [])];
+    const later = [...(extra === null ? ['the guide'] : []), ...(far === null ? ['the ' + esc(ride())] : [])].join(' and ');
+    shown = { each: total && Math.ceil(total / st.people), total, later: later.replace(/&amp;/g, '&') };
+    box.querySelector('.pack-price').innerHTML = (g ? `<strong>${inr(Math.ceil(total / st.people))}</strong><span>each. <b>${inr(total)}</b> for ${n}, before GST.${!asWritten(p) ? ' Changing the places can change the price.' : ''}</span>` : `<span>We'll send you the full price for <b>${n}</b> on WhatsApp before you decide.</span>`)
+      + (rows.length ? `<dl>${rows.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>` : '') + (g && later ? `<span class="plus">This doesn't include ${later}. We add that price to your quote.</span>` : '');
+    if (from) {
+      const chip = (k, v, l, on) => `<button type="button" data-${k}="${v}" aria-pressed="${on}">${l}</button>`;
+      box.querySelector('.pack-from').innerHTML = `<h4>Where do you start?</h4><div class="chips" role="group" aria-label="Where you start">${chip('far', '', 'Kasol', !st.far)}${chip('far', '1', `${esc(from.city)} to ${esc(from.city)}`, st.far)}</div>${st.far ? (st.people >= from.cabFrom ? `<div class="chips" role="group" aria-label="How you travel">${chip('cab', '', 'Bus', !st.cab)}${chip('cab', '1', 'Private cab', st.cab)}</div>` : '') + `<p class="small">${byCab() ? 'We arrange the cab' : 'We book your bus seats'} both ways. Add a night on the road each way.${from.pickup ? `<br><b>Pickup:</b> ${esc(from.pickup)}` : ''}${from.drop ? `<br><b>Drop:</b> ${esc(from.drop)}` : ''}${st.people < from.cabFrom ? '<br>' : ''}${st.people < from.cabFrom ? ` From ${from.cabFrom} people you can also choose a private cab.` : ''}</p>` : ''}`;
+    }
+    box.querySelector('.pack-local').innerHTML = gift ? `<p><b>A local guide is free</b> for groups of ${free} or more.</p>`
+      : `<div class="chips" role="group" aria-label="Local guide">${[['', 'Without a guide'], ['1', 'With a guide']].map(([v, l]) => `<button type="button" data-guide="${v}" aria-pressed="${st.guide === !!v}">${l}</button>`).join('')}</div><p class="small">${guide == null ? 'A guide costs extra.' : `A guide is ${inr(guide)} a day for your whole group.`} Free from ${free} people.</p>`;
+    box.querySelector('.pack-in').innerHTML = lines([...(st.far ? [byCab() ? `Private cab from ${from.city} and back` : `Bus seats from ${from.city} and back`] : []), ...(g?.note ? [g.note] : []), ...(places && p.days === 5 && !st.on.includes('camp') ? p.includes.filter(x => !/tent|room/i.test(x)).concat('Four nights in a room, booked by us') : places && st.on.includes('camp') && p.days < 5 ? p.includes.concat('Tent, sleeping bag and mat for the camp night') : p.includes)]);
   }
   function draw() {
     const same = st.own ? [] : plans.filter(x => x.days === now().days);
@@ -58,7 +75,7 @@ export function packages(root, { plans, photo, own, places, free = 8, send, open
     box.innerHTML = `${photo ? `<div class="pack-pic">${pic(p)}</div>` : ''}<div><h3>${esc(p.name)}</h3><p class="soft">${esc(p.summary)}</p>
       ${places ? `<fieldset class="pack-places"><legend>Choose your places</legend><div class="chips">${Object.entries(PLACES).map(([k, l]) => `<button type="button" data-place="${k}" aria-pressed="${st.on.includes(k)}">${l}</button>`).join('')}</div><p class="small" role="status">${esc(st.say)}</p></fieldset>` : ''}
       <ol class="days">${plan.map(x => `<li><h4>${esc(x.title)}</h4><p class="soft">${esc(x.text)}</p></li>`).join('')}</ol>${p.itinerary?.length && asWritten(p) ? `<a class="more" href="trip.html?plan=${encodeURIComponent(p.slug)}">View the full itinerary</a>` : ''}</div>
-      <aside class="pack-box">${stepper(st.people)}<div class="pack-guide"></div><div class="pack-price" role="status"></div><h4>What's included</h4><ul class="pack-in"></ul>
+      <aside class="pack-box">${stepper(st.people)}${from ? '<div class="pack-guide pack-from"></div>' : ''}<div class="pack-guide pack-local"></div><div class="pack-price" role="status"></div><h4>What's included</h4><ul class="pack-in"></ul>
       <a class="btn gold" href="#enquire" data-ask>Ask for this package</a>${asWritten(p) ? '<a class="more" href="#plan" data-add>Add a bonfire or other extras</a>' : ''}</aside>`;
     price(p);
   }
@@ -92,10 +109,12 @@ export function packages(root, { plans, photo, own, places, free = 8, send, open
     else if ('own' in d) { st.own = true; draw(); }
     else if (d.n) { st.people = Math.min(60, Math.max(1, st.people + +d.n)); price(p); }
     else if ('guide' in d) { st.guide = !!d.guide; price(p); box.querySelector(`[data-guide="${d.guide}"]`).focus({ preventScroll: true }); }
+    else if ('far' in d) { st.far = !!d.far; price(p); box.querySelector(`[data-far="${d.far}"]`).focus({ preventScroll: true }); }
+    else if ('cab' in d) { st.cab = !!d.cab; price(p); box.querySelector(`[data-cab="${d.cab}"]`).focus({ preventScroll: true }); }
     else if ('add' in d) { e.preventDefault(); open(p.slug, st.people, st.guide); }
     else if ('ask' in d) {
       const g = priceFor(p, st.people);
-      send({ plan: p, people: st.people, party: st.people === 1 ? 'solo' : undefined, note: `My plan: ${length(p.days)}${places ? `. Places: ${Object.keys(PLACES).filter(k => st.on.includes(k)).map(k => PLACES[k]).join(', ')}` : ''}. Guide: ${st.people >= free ? 'yes, free for our group' : st.guide ? 'yes, please add one' : 'no'}${g ? `. Price shown: ${inr(g.price)} each` : ''}` });
+      send({ plan: p, people: st.people, party: st.people === 1 ? 'solo' : undefined, note: `My plan: ${length(p.days)}${places ? `. Places: ${Object.keys(PLACES).filter(k => st.on.includes(k)).map(k => PLACES[k]).join(', ')}` : ''}. Guide: ${st.people >= free ? 'yes, free for our group' : st.guide ? 'yes, please add one' : 'no'}${from ? `. Start: ${st.far ? `${from.city} to ${from.city}, by ${byCab() ? 'private cab' : 'bus'}` : 'Kasol'}` : ''}${g ? `. Price shown: ${inr(shown.each)} each, ${inr(shown.total)} in total${shown.later ? `, without ${shown.later}` : ''}` : ''}` });
     }
   });
   if (plans.length) draw(); else root.hidden = true;
