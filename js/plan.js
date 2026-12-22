@@ -1,4 +1,4 @@
-import { $, esc, inr, pic, plural, clip, playClips, LIKES, LEVELS } from './common.js?v=4';
+import { $, esc, inr, pic, plural, clip, playClips, LIKES, LEVELS } from './common.js?v=5';
 
 // Pick a place, a style and the days, then a plan. `send` hands the choice to the enquiry form.
 export function planner(c, s, send) {

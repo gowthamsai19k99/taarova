@@ -1,14 +1,15 @@
-import { $, esc, inr, pic, priceText, tripUrl, safeUrl, plural, MONTHS, WHO, TAGS, loadContent, getUser, shell, footer, enquiryForm, isClip, clip, playClips } from './common.js?v=4';
-import { weave, ridge } from './weave.js?v=4';
-import { planner, planName } from './plan.js?v=4';
+import { $, esc, inr, pic, priceText, tripUrl, safeUrl, plural, MONTHS, WHO, TAGS, loadContent, getUser, shell, footer, enquiryForm, isClip, clip, playClips } from './common.js?v=5';
+import { horizon, ridges } from './peaks.js?v=5';
+import { planner, planName } from './plan.js?v=5';
 
 // On the homepage itself, menu links scroll instead of loading the page again.
 const nav = user => { shell(user); here($('nav')); };
 const here = root => root.querySelectorAll('a[href^="index.html#"]').forEach(a => a.setAttribute('href', a.getAttribute('href').slice(10)));
 
 nav(null);
-$('dusk').innerHTML = ridge('#0a1128', '#2a2a5c');
-$('dawn').innerHTML = ridge('#ffffff', '#33457a');
+$('horizon').innerHTML = horizon();
+$('dusk').innerHTML = ridges(['#9fb7c9', '#43607c', '#0a1128']);
+$('dawn').innerHTML = ridges(['#1d2c50', '#ffffff']);
 const [c, user] = await Promise.all([loadContent(), getUser()]);
 nav(user);
 const s = c.site_settings[0] || {};
@@ -19,14 +20,14 @@ const lead = c.trips.find(t => safeUrl(t.image_url) && t.months.includes(month))
 if (s.hero_title) $('hero-title').innerHTML = s.hero_title.match(/[^.!?]+[.!?]*/g).map(x => `<span>${esc(x.trim())}</span>`).join(' ');
 if (s.hero_note) $('hero-note').textContent = s.hero_note;
 // Photos given a collage place (1 to 6) in admin fill the spots around it. Empty spots use these.
-const SPOTS = [['cut diamond a', 'kedarnath-temple'], ['b', 'neelkanth-sunrise'], ['c', 'uttarakhand-valley'], ['d', 'himachal-mist-poster'], ['e', 'mountain-homestay'], ['cut temple f', 'dhari-devi-temple']]
+const SPOTS = [['a', 'kedarnath-temple'], ['b', 'neelkanth-sunrise'], ['c', 'uttarakhand-valley'], ['d', 'himachal-mist-poster'], ['e', 'mountain-homestay'], ['f', 'dhari-devi-temple']]
   .map(([cls, file], i) => ({ cls, photo: c.gallery.find(g => g.cover === i + 1 && safeUrl(g.image_url) && !isClip(g.image_url)) || { image_url: `img/${file}.jpg`, caption: '' } }));
 const spot = ({ cls, photo }) => `<div class="${cls}">${pic(photo, true)}</div>`;
 $('collage').innerHTML = SPOTS.slice(0, 2).map(spot).join('')
   + (lead ? `<a class="lead-trip" href="${tripUrl(lead)}">${pic(lead, true)}<span><strong>${esc(lead.name)}</strong><span>${plural(lead.nights, 'night')}${lead.start_city ? ' from ' + esc(lead.start_city) : ''}</span><span class="price">${priceText(lead)}</span><span class="btn gold">See this trip</span></span></a>` : '')
   + SPOTS.slice(2).map(spot).join('');
-const steps = [SPOTS[2].photo, SPOTS[4].photo, lead || SPOTS[0].photo];
-document.querySelectorAll('[data-step]').forEach((el, i) => { el.innerHTML = pic({ ...steps[i], name: '', caption: '' }); });
+const steps = ['kutla-trail-rock', 'tosh-cafe-view', 'clip-forest-trail'];
+document.querySelectorAll('[data-step]').forEach((el, i) => { el.innerHTML = `<img src="img/${steps[i]}.jpg" alt="" loading="lazy">`; });
 
 // trips
 const st = { tag: '', where: '', when: '', who: '' };
@@ -49,8 +50,13 @@ $('chips').onclick = e => { const b = e.target.closest('button'); if (b) { st.ta
 $('search').onchange = () => { Object.assign(st, { where: $('s-where').value, when: $('s-when').value, who: $('s-who').value }); list(); };
 $('search').onsubmit = e => e.preventDefault();
 
-$('ride-grid').innerHTML = [['car', 'Cars', 'For couples and families who want their own pace.'], ['van', 'Vans', 'For groups who want to travel together.'], ['bike', 'Bikes', 'For the open road around Manali and up to Ladakh.'], ['stay', 'Hotels and homestays', 'From village homes to hotels, to suit your budget.']]
-  .map(([k, t, p]) => `<a class="${k}" href="#enquire" data-item="Custom trip" data-note="I need: ${t}">${k === 'bike' ? '<img src="img/himalayan-bike.jpg" alt="" loading="lazy">' : weave(k)}<span><strong>${t}</strong><span>${p}</span></span></a>`).join('');
+// Only the bike is a photo of the real vehicle so far. The others show the country they drive through.
+$('ride-grid').innerHTML = [
+  ['Cars', 'For couples and families who want their own pace.', 'clip-kasol-river', 'Ask for a car'],
+  ['Vans', 'For groups who want to travel together.', 'uttarakhand-valley', 'Ask for a van'],
+  ['Bikes', 'For the open road around Manali and up to Ladakh.', 'himalayan-bike', 'Ask for a bike'],
+  ['Hotels and homestays', 'From village homes to hotels, to suit your budget.', 'mountain-homestay', 'Ask for a room']
+].map(([t, p, img, ask]) => `<a href="#enquire" data-item="Custom trip" data-note="I need: ${t}"><span class="pic"><img src="img/${img}.jpg" alt="" loading="lazy"></span><strong>${t}</strong><span class="soft">${p}</span><span class="go">${ask}</span></a>`).join('');
 
 // things to do, split into day and night
 const cost = x => x.price == null ? esc(x.price_note || 'Price on request') : `From <b>${inr(x.price)}</b>`;

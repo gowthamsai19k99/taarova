@@ -1,5 +1,5 @@
-import { SUPABASE_URL, SUPABASE_KEY } from './config.js?v=4';
-import { weave } from './weave.js?v=4';
+import { SUPABASE_URL, SUPABASE_KEY } from './config.js?v=5';
+import { drawing, skyline } from './peaks.js?v=5';
 
 export const sb = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
 // Trips and photos load through a client with no login, so a slow login check can never hold up the page.
@@ -41,7 +41,7 @@ export function playClips(root) {
 export const pic = (x, eager) => {
   const u = safeUrl(x.image_url);
   if (isClip(u)) return `<video src="${esc(u)}"${still(u)} muted playsinline aria-label="${esc(x.name || x.caption)}"></video>`;
-  return u ? `<img src="${esc(u)}" alt="${esc(x.name || x.caption)}"${eager ? '' : ' loading="lazy"'}>` : weave(x.slug);
+  return u ? `<img src="${esc(u)}" alt="${esc(x.name || x.caption)}"${eager ? '' : ' loading="lazy"'}>` : drawing(x.slug);
 };
 export const priceText = t => t.price == null ? 'Price on request' : `From <b>${inr(t.price)}</b> per ${esc(t.price_unit)}`;
 export const plural = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`;
@@ -99,7 +99,7 @@ export function footer(s = {}) {
     ig && `<a href="https://instagram.com/${ig}">Instagram @${ig}</a>`,
     s.email && `<a href="mailto:${esc(s.email)}">${esc(s.email)}</a>`
   ].filter(Boolean);
-  $('footer').innerHTML = `<div class="kullu" aria-hidden="true"></div><div class="wrap">
+  $('footer').innerHTML = `<div class="skyline">${skyline()}</div><div class="wrap">
     <div><a class="logo" href="index.html">${logo('logo-white')}</a><p class="small">Himalayan trips in Himachal, Uttarakhand and Ladakh.</p></div>
     <div class="small links">${rows.join('') || '<a href="index.html#enquire">Send us an enquiry</a>'}</div>
     <div class="small links"><a href="account.html">My account</a><a href="terms.html">Booking terms</a><a href="privacy.html">Privacy</a><span>© ${new Date().getFullYear()} Taarova</span></div></div>
