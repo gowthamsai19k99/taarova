@@ -1,4 +1,4 @@
-import { esc, inr, pic, plural, priceFor, stepper } from './common.js?v=12';
+import { esc, inr, pic, plural, priceFor, stepper } from './common.js?v=13';
 
 const lines = a => a.map(x => `<li>${esc(x)}</li>`).join('');
 
@@ -29,33 +29,37 @@ function route(on, days) {
 }
 export const length = n => n === 1 ? '1 day' : `${n} days, ${plural(n - 1, 'night')}`;
 
-export function packages(root, { plans, photo, own, places, send, open }) {
-  const st = { slug: (plans.find(p => p.group_prices?.length) || plans[0])?.slug, people: 2, own: false, on: [], say: '' };
+export function packages(root, { plans, photo, own, places, free = 8, send, open }) {
+  const st = { slug: (plans.find(p => p.group_prices?.length) || plans[0])?.slug, people: 2, own: false, guide: false, on: [], say: '' };
   const now = () => plans.find(x => x.slug === st.slug);
   if (places && plans.length) st.on = usual(now().days);
   // The planner knows only the plan as written, so its link hides once the places change.
   const asWritten = p => !places || usual(p.days).join() === Object.keys(PLACES).filter(k => st.on.includes(k)).join();
-  const twice = d => plans.filter(p => p.days === d).length > 1;
-  root.innerHTML = `<div class="chips pack-days" role="group" aria-label="How many days">${plans.map(p => `<button type="button" data-p="${esc(p.slug)}">${length(p.days)}${twice(p.days) ? ', ' + esc(p.name) : ''}</button>`).join('')}${own ? '<button type="button" data-own>Make your own</button>' : ''}</div><div class="pack${photo ? '' : ' plain'}"></div><div class="pack-own" hidden></div>`;
-  const box = root.querySelector('.pack'), mine = root.querySelector('.pack-own');
+  root.innerHTML = `<div class="chips pack-days" role="group" aria-label="How many days">${[...new Set(plans.map(p => p.days))].map(d => `<button type="button" data-day="${d}">${length(d)}</button>`).join('')}${own ? '<button type="button" data-own>Make your own</button>' : ''}</div><div class="pack-pick" role="group" aria-label="Choose a trip"></div><div class="pack${photo ? '' : ' plain'}"></div><div class="pack-own" hidden></div>`;
+  const box = root.querySelector('.pack'), choose = root.querySelector('.pack-pick'), mine = root.querySelector('.pack-own');
   own?.(mine);
   function price(p) {
     const g = priceFor(p, st.people), n = plural(st.people, 'person', 'people');
     box.querySelector('output').textContent = st.people;
     box.querySelector('.pack-price').innerHTML = g ? `<strong>${inr(g.price)}</strong><span>each. <b>${inr(g.price * st.people)}</b> for ${n}, before GST.${!asWritten(p) ? ' Changing the places can change the price.' : ''}</span>` : `<span>We'll send you the full price for <b>${n}</b> on WhatsApp before you decide.</span>`;
+    const gift = st.people >= free;
+    box.querySelector('.pack-guide').innerHTML = gift ? `<p><b>A local guide is free</b> for groups of ${free} or more.</p>`
+      : `<div class="chips" role="group" aria-label="Local guide">${[['', 'Without a guide'], ['1', 'With a guide']].map(([v, l]) => `<button type="button" data-guide="${v}" aria-pressed="${st.guide === !!v}">${l}</button>`).join('')}</div>${st.guide ? '<p class="small">A guide costs extra. We add the price to your quote.</p>' : ''}`;
     box.querySelector('.pack-in').innerHTML = lines([...(g?.note ? [g.note] : []), ...(places && p.days === 5 && !st.on.includes('camp') ? p.includes.filter(x => !/tent|room/i.test(x)).concat('Four nights in a room, booked by us') : places && st.on.includes('camp') && p.days < 5 ? p.includes.concat('Tent, sleeping bag and mat for the camp night') : p.includes)]);
   }
   function draw() {
-    root.querySelectorAll('[data-p]').forEach(b => b.setAttribute('aria-pressed', !st.own && b.dataset.p === st.slug));
+    const same = st.own ? [] : plans.filter(x => x.days === now().days);
+    root.querySelectorAll('[data-day]').forEach(b => b.setAttribute('aria-pressed', !st.own && +b.dataset.day === now().days));
+    choose.innerHTML = same.length > 1 ? same.map(x => `<button type="button" class="planc" data-p="${esc(x.slug)}" aria-pressed="${x.slug === st.slug}"><span class="pic">${pic(x)}</span><span class="body"><strong>${esc(x.name)}</strong><span class="soft">${esc(x.walk)}</span></span></button>`).join('') : '';
     root.querySelector('[data-own]')?.setAttribute('aria-pressed', st.own);
     box.hidden = st.own; mine.hidden = !st.own;
     if (st.own) return;
     const p = now(), plan = places ? route(st.on, p.days).steps : p.steps;
     box.innerHTML = `${photo ? `<div class="pack-pic">${pic(p)}</div>` : ''}<div><h3>${esc(p.name)}</h3><p class="soft">${esc(p.summary)}</p>
       ${places ? `<fieldset class="pack-places"><legend>Choose your places</legend><div class="chips">${Object.entries(PLACES).map(([k, l]) => `<button type="button" data-place="${k}" aria-pressed="${st.on.includes(k)}">${l}</button>`).join('')}</div><p class="small" role="status">${esc(st.say)}</p></fieldset>` : ''}
-      <ol class="days">${plan.map(x => `<li><h4>${esc(x.title)}</h4><p class="soft">${esc(x.text)}</p></li>`).join('')}</ol></div>
-      <aside class="pack-box">${stepper(st.people)}<div class="pack-price" role="status"></div><h4>What's included</h4><ul class="pack-in"></ul>
-      <a class="btn gold" href="#enquire" data-ask>Ask for this package</a>${asWritten(p) ? '<a class="more" href="#plan" data-add>Add a guide, bonfire or film night</a>' : ''}</aside>`;
+      <ol class="days">${plan.map(x => `<li><h4>${esc(x.title)}</h4><p class="soft">${esc(x.text)}</p></li>`).join('')}</ol>${p.itinerary?.length && asWritten(p) ? `<a class="more" href="trip.html?plan=${encodeURIComponent(p.slug)}">View the full itinerary</a>` : ''}</div>
+      <aside class="pack-box">${stepper(st.people)}<div class="pack-guide"></div><div class="pack-price" role="status"></div><h4>What's included</h4><ul class="pack-in"></ul>
+      <a class="btn gold" href="#enquire" data-ask>Ask for this package</a>${asWritten(p) ? '<a class="more" href="#plan" data-add>Add a bonfire or other extras</a>' : ''}</aside>`;
     price(p);
   }
   // Kutla needs Tosh, and the camp needs Kutla. If the places need more days, the longer trip opens.
@@ -79,14 +83,19 @@ export function packages(root, { plans, photo, own, places, send, open }) {
     const b = e.target.closest('button, a'), p = now();
     if (!b || mine.contains(b)) return;
     const d = b.dataset;
-    if (d.p) { st.slug = d.p; st.own = false; st.say = ''; if (places) st.on = usual(now().days); draw(); root.querySelector(`[data-p="${d.p}"]`).focus({ preventScroll: true }); }
+    if (d.p || d.day) {
+      st.slug = d.p || plans.find(x => x.days === +d.day).slug; st.own = false; st.say = '';
+      if (places) st.on = usual(now().days);
+      draw(); root.querySelector(d.p ? `[data-p="${d.p}"]` : `[data-day="${d.day}"]`).focus({ preventScroll: true });
+    }
     else if (d.place) { pick(d.place); draw(); root.querySelector(`[data-place="${d.place}"]`).focus({ preventScroll: true }); }
     else if ('own' in d) { st.own = true; draw(); }
     else if (d.n) { st.people = Math.min(60, Math.max(1, st.people + +d.n)); price(p); }
-    else if ('add' in d) { e.preventDefault(); open(p.slug, st.people); }
+    else if ('guide' in d) { st.guide = !!d.guide; price(p); box.querySelector(`[data-guide="${d.guide}"]`).focus({ preventScroll: true }); }
+    else if ('add' in d) { e.preventDefault(); open(p.slug, st.people, st.guide); }
     else if ('ask' in d) {
       const g = priceFor(p, st.people);
-      send({ plan: p, people: st.people, party: st.people === 1 ? 'solo' : undefined, note: `My plan: ${length(p.days)}${places ? `. Places: ${Object.keys(PLACES).filter(k => st.on.includes(k)).map(k => PLACES[k]).join(', ')}` : ''}${g ? `. Price shown: ${inr(g.price)} each` : ''}` });
+      send({ plan: p, people: st.people, party: st.people === 1 ? 'solo' : undefined, note: `My plan: ${length(p.days)}${places ? `. Places: ${Object.keys(PLACES).filter(k => st.on.includes(k)).map(k => PLACES[k]).join(', ')}` : ''}. Guide: ${st.people >= free ? 'yes, free for our group' : st.guide ? 'yes, please add one' : 'no'}${g ? `. Price shown: ${inr(g.price)} each` : ''}` });
     }
   });
   if (plans.length) draw(); else root.hidden = true;

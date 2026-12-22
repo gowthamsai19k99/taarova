@@ -1,4 +1,4 @@
-import { sb, $, esc, inr, pic, safeUrl, MONTHS, WHO, TAGS, LIKES, LEVELS, STATUS, plural, getUser, isAdmin } from './common.js?v=12';
+import { sb, $, esc, inr, pic, safeUrl, MONTHS, WHO, TAGS, LIKES, LEVELS, STATUS, plural, getUser, isAdmin } from './common.js?v=13';
 
 // The database checks admin rights on every read and write. This page only decides what to show.
 const main = $('main');
@@ -6,13 +6,18 @@ const opt = o => Object.entries(o);
 const SORT = ['sort', 'Position (lower numbers come first)', 'int'];
 const LIVE = ['published', 'Show on the website', 'bool'];
 const PHOTO = ['image_url', 'Photo', 'image'];
-let dests = [], extras = {};
+let dests = [], extras = {}, links = {};
+const SIGNED = { new: 'Waiting', confirmed: 'Confirmed', cancelled: 'Cancelled' };
 
 const KINDS = {
+  departures: { one: 'group trip', title: 'Group trips', fields: () => [
+    ['name', 'Name', 'text', 1], PHOTO, ['starts_on', 'First day', 'date'], ['ends_on', 'Last day', 'date'], ['register_by', 'Last day to register', 'date'], ['seats', 'Places in total', 'int', 1],
+    ['booked_direct', 'Places booked by phone or WhatsApp. Sign-ups you confirm here are added on their own', 'int', 1], ['price', 'Price per person in ₹ (empty means on request)', 'int'], ['destination_slug', 'Place', 'select', dests], ['details', 'Full itinerary to link to', 'select', links], ['meet', 'Starts from', 'text'],
+    ['summary', 'Short description', 'area'], ['registration_open', 'Registration is open', 'bool'], ['popup', 'Show it in the pop-up on the homepage', 'bool'], LIVE] },
   plans: { one: 'plan', title: 'Day plans', sub: p => `${dests[p.destination_slug] || ''}, ${plural(p.days, 'day')}, ${p.group_prices?.length ? 'price by group size' : p.price == null ? 'no price yet' : inr(p.price) + ' per person'}${p.bookable === false ? ', opens in season' : ''}`, fields: () => [
     ['name', 'Name', 'text', 1], PHOTO, ['video_url', 'Short MP4 video, shown when the plan is opened', 'image', 0, 'video/mp4'], ['price', 'Price per person in ₹ (empty means we send it later)', 'int'], ['destination_slug', 'Place', 'select', dests], ['days', 'Number of days', 'int', 1],
     ['group_prices', 'Price by group size. One per line: From how many people | Price each in ₹ | What this price covers', 'tiers'], ['level', 'How hard is it?', 'select', Object.fromEntries(Object.entries(LEVELS).map(([k, v]) => [k, v[0]]))], ['walk', 'How much walking', 'text'], ['season', 'Best time', 'text'], SORT, ['summary', 'Short description', 'area'],
-    ['steps', 'What happens. One part per line: Title | What happens', 'days'], ['includes', 'What we arrange. One per line. If a line has the word guide, the guide is shown as included', 'lines'], ['good_to_know', 'Good to know', 'area'], ['likes', 'Good for', 'checks', LIKES], ['extras', 'Extras people can add. Set their names and prices under Experiences', 'checks', extras], ['pick', 'Main package. Show it in the Kasol or Manali section of the homepage', 'bool'], ['bookable', 'Open for booking. Untick to show the details with "Opens in season"', 'bool'], LIVE] },
+    ['steps', 'What happens. One part per line: Title | What happens', 'days'], ['itinerary', 'Full itinerary. One line per time: Day 1, 9:00 am | What happens. For a one-day trip, leave out the day', 'days'], ['includes', 'What we arrange. One per line. If a line has the word guide, the guide is shown as included', 'lines'], ['good_to_know', 'Good to know', 'area'], ['likes', 'Good for', 'checks', LIKES], ['extras', 'Extras people can add. Set their names and prices under Experiences', 'checks', extras], ['pick', 'Main package. Show it in the Kasol or Manali section of the homepage', 'bool'], ['bookable', 'Open for booking. Untick to show the details with "Opens in season"', 'bool'], LIVE] },
   trips: { one: 'trip', title: 'Trips', sub: t => `${t.price == null ? 'Price on request' : inr(t.price) + ' per ' + t.price_unit}, ${plural(t.nights, 'night')}`, fields: () => [
     ['name', 'Name', 'text', 1], PHOTO, ['price', 'Price in ₹ (empty means on request)', 'int'], ['price_unit', 'Price is per', 'select', { person: 'Person', couple: 'Couple', group: 'Group' }],
     ['group_prices', 'Price by group size. One per line: From how many people | Price each in ₹ | What this price covers', 'tiers'], ['nights', 'Nights', 'int', 1], ['dates', 'Dates shown', 'text'], ['destination_slug', 'Destination', 'select', dests], ['start_city', 'Starts in', 'text'], ['badge', 'Label on the photo', 'text'], SORT,
@@ -30,7 +35,7 @@ const KINDS = {
     ['guide_free_from', 'Guide is free from how many people', 'int', 1], ['guide_price', 'Guide price in ₹ for smaller groups (empty shows "extra cost")', 'int'],
     ['accounts_open', 'Let travellers create accounts (set up email sending first, see README)', 'bool']] }
 };
-const TABS = { enquiries: 'Enquiries', plans: 'Day plans', trips: 'Trips', experiences: 'Experiences', destinations: 'Destinations', gallery: 'Photos', site_settings: 'Website details' };
+const TABS = { enquiries: 'Enquiries', departures: 'Group trips', plans: 'Day plans', trips: 'Trips', experiences: 'Experiences', destinations: 'Destinations', gallery: 'Photos', site_settings: 'Website details' };
 
 function login(message = '') {
   main.innerHTML = `<section class="band"><div class="narrow"><div class="head"><div><h1>Admin log in</h1><p class="soft">For the Taarova team. Travellers can <a href="account.html">log in here</a>.</p></div></div>
@@ -65,12 +70,13 @@ async function open(tab) {
   document.querySelectorAll('#tabs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.t === tab));
   $('body').innerHTML = '<p class="soft">Loading…</p>';
   if (tab === 'enquiries') return enquiries();
-  const order = tab === 'site_settings' ? 'id' : 'sort';
+  const order = tab === 'site_settings' ? 'id' : tab === 'departures' ? 'starts_on' : 'sort';
   const [r, d, x] = await Promise.all([sb.from(tab).select('*').order(order), sb.from('destinations').select('slug,name').order('sort'), sb.from('experiences').select('slug,name').order('sort')]);
   if (current !== tab) return;
   if (r.error || d.error || x.error) { $('body').innerHTML = fail(r.error || d.error || x.error); return; }
   dests = Object.fromEntries(d.data.map(x => [x.slug, x.name]));
   extras = Object.fromEntries(x.data.map(e => [e.slug, esc(e.name)]));
+  if (tab === 'departures') return groups(r.data);
   const k = KINDS[tab];
   if (tab === 'site_settings') { $('body').innerHTML = '<div id="one"></div>'; return editor($('one'), tab, r.data[0], () => open(tab)); }
   $('body').innerHTML = `<div class="head"><p class="soft">${r.data.length} in total. Changes appear on the website straight away.</p><button class="btn red" id="add">Add ${k.one}</button></div>
@@ -94,6 +100,7 @@ function control([key, label, type, extra, accept], row) {
   const id = 'x-' + key, v = row[key];
   if (type === 'text') return `<label>${label}<input id="${id}" value="${esc(v)}" ${extra ? 'required' : ''}></label>`;
   if (type === 'int') return `<label>${label}<input id="${id}" type="number" min="0" step="1" value="${esc(v ?? (key === 'sort' ? 100 : ''))}" ${extra || key === 'sort' ? 'required' : ''}></label>`;
+  if (type === 'date') return `<label>${label}<input id="${id}" type="date" value="${esc(v)}" required></label>`;
   if (type === 'area') return `<label class="full">${label}<textarea id="${id}">${esc(v)}</textarea></label>`;
   if (type === 'lines') return `<label class="full">${label}<textarea id="${id}">${esc((v || []).join('\n'))}</textarea></label>`;
   if (type === 'days') return `<label class="full">${label}<textarea id="${id}" style="min-height:190px">${esc((v || []).map(d => d.title + ' | ' + d.text).join('\n'))}</textarea></label>`;
@@ -155,7 +162,7 @@ function editor(el, tab, row, done, cancel) {
   if ($('x-del')) $('x-del').onclick = async () => {
     if (!confirm(`Delete "${row.name || row.caption}"? This can't be undone.`)) return;
     const { data, error } = await sb.from(tab).delete().eq('id', row.id).select('id');
-    if (error?.code === '23503') return say('Trips or experiences still use this destination. Move or delete them first.');
+    if (error?.code === '23503') return say(tab === 'departures' ? 'People have signed up for this trip. Untick "Show on the website" to hide it instead.' : 'Trips, experiences or group trips still use this destination. Move or delete them first.');
     error || !data.length ? say('Not deleted. ' + (error?.message || '')) : done();
   };
   el.querySelector('form').onsubmit = async e => {
@@ -163,6 +170,11 @@ function editor(el, tab, row, done, cancel) {
     const data = Object.fromEntries(fields.map(f => [f[0], read(f)]));
     if (tab === 'gallery' && !data.image_url) return say('Choose a photo or video first.');
     if (tab === 'gallery' && data.cover != null && (data.cover < 1 || data.cover > 6)) return say('Type 1 for the opening photo, or leave that box empty.');
+    if (tab === 'departures') {
+      if (data.ends_on < data.starts_on) return say('The last day is before the first day.');
+      if (data.register_by > data.starts_on) return say('The last day to register must be on or before the first day.');
+      if (data.booked_direct + (row.booked_site || 0) > data.seats) return say('More places are booked than the total. Raise the total or lower the booked places.');
+    }
     if (tab === 'site_settings') {
       data.whatsapp = data.whatsapp.replace(/\D/g, '');
       if (data.whatsapp && data.whatsapp.length < 11) return say('Add the country code to the WhatsApp number, for example 91 for India.');
@@ -178,12 +190,48 @@ function editor(el, tab, row, done, cancel) {
 }
 
 // A copy to keep. Cells that start like a formula get a quote mark, so a spreadsheet never runs text a visitor typed.
-function saveCsv(data) {
-  const cols = ['created_at', 'name', 'phone', 'item', 'party', 'travellers', 'travel_month', 'start_city', 'notes', 'status', 'quoted_price', 'reply'];
+function saveCsv(data, cols = ['created_at', 'name', 'phone', 'item', 'party', 'travellers', 'travel_month', 'start_city', 'notes', 'status', 'quoted_price', 'reply'], file = 'taarova-enquiries.csv') {
   const cell = v => { const t = String(v ?? ''); return '"' + (/^[=+\-@\t\r]/.test(t) ? "'" + t : t).replace(/"/g, '""') + '"'; };
   const text = '\ufeff' + [cols, ...data.map(x => cols.map(c => x[c]))].map(r => r.map(cell).join(',')).join('\r\n');
-  const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(new Blob([text], { type: 'text/csv' })), download: 'taarova-enquiries.csv' });
+  const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(new Blob([text], { type: 'text/csv' })), download: file });
   a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+
+const waNumber = p => { const n = p.replace(/\D/g, ''); return n.length === 10 ? '91' + n : n.replace(/^0+/, ''); };
+
+// Every group trip with the people who signed up. Confirming someone adds them to the places booked on the website.
+async function groups(trips) {
+  const [r, p, t] = await Promise.all([sb.from('registrations').select('*').order('created_at').limit(1000), sb.from('plans').select('slug,name,days').order('sort'), sb.from('trips').select('slug,name').order('sort')]);
+  if (current !== 'departures') return;
+  const bad = r.error || p.error || t.error;
+  if (bad) { $('body').innerHTML = fail(bad); return; }
+  links = Object.fromEntries([['', 'None'], ...p.data.map(x => ['plan:' + x.slug, `${x.name} (${plural(x.days, 'day')})`]), ...t.data.map(x => ['trip:' + x.slug, x.name])]);
+  const waiting = r.data.filter(x => x.status === 'new').length;
+  $('body').innerHTML = `<div class="head"><p class="soft">${waiting ? `${plural(waiting, 'sign-up')} waiting for you to confirm. ` : ''}Names and numbers are shown only here, never on the website.</p><button class="btn red" id="add">Add group trip</button></div>
+    <div class="list">${trips.map((d, i) => { const who = r.data.filter(x => x.departure_id === d.id); return `<section class="item gt-admin"><div class="thumb">${pic(d)}</div><div class="grow"><h3>${esc(d.name)}</h3><p class="small">${esc(d.starts_on)} to ${esc(d.ends_on)}. Register by ${esc(d.register_by)}. ${d.booked_direct + d.booked_site} of ${d.seats} places booked${d.booked_direct ? ` (${d.booked_direct} by phone or WhatsApp)` : ''}.</p></div>
+      ${d.published ? d.registration_open ? '' : '<span class="state cancelled">Closed</span>' : '<span class="state cancelled">Hidden</span>'}${who.length ? `<button class="btn line" data-csv="${i}">Download list</button>` : ''}<button class="btn white" data-i="${i}">Edit</button>
+      <ul>${who.map(x => `<li data-id="${x.id}"><div><strong>${esc(x.name)}</strong>, ${plural(x.people, 'person', 'people')}<br><a href="tel:+${waNumber(x.phone)}">${esc(x.phone)}</a> · <a href="https://wa.me/${waNumber(x.phone)}" target="_blank" rel="noopener">WhatsApp</a>${x.notes ? `<br>${esc(x.notes)}` : ''}</div>
+        <select aria-label="Status for ${esc(x.name)}">${opt(SIGNED).map(([k, l]) => `<option value="${k}"${k === x.status ? ' selected' : ''}>${l}</option>`).join('')}</select><button type="button" class="linkbtn" data-del>Delete</button><p role="status"></p></li>`).join('') || '<li class="small">No sign-ups yet.</li>'}</ul></section>`; }).join('') || '<p class="empty">No group trips yet. Add one with its dates and number of places, and it appears on the homepage.</p>'}</div>`;
+  $('add').onclick = () => dialog('departures', { seats: 12, booked_direct: 0 });
+  const list = $('body').querySelector('.list');
+  list.onclick = async e => {
+    const { i, csv } = e.target.dataset;
+    if (i) return dialog('departures', trips[i]);
+    if (csv) return saveCsv(r.data.filter(x => x.departure_id === trips[csv].id), ['name', 'phone', 'people', 'notes', 'status', 'created_at'], trips[csv].slug + '.csv');
+    if (!('del' in e.target.dataset)) return;
+    const li = e.target.closest('li'), x = r.data.find(y => y.id === li.dataset.id);
+    if (!confirm(`Delete the sign-up from ${x.name}? This can't be undone.`)) return;
+    const q = await sb.from('registrations').delete().eq('id', x.id);
+    q.error ? li.querySelector('[role=status]').textContent = 'Not deleted. ' + q.error.message : open('departures');
+  };
+  list.onchange = async e => {
+    const li = e.target.closest('li'), x = r.data.find(y => y.id === li.dataset.id);
+    e.target.disabled = true;
+    const q = await sb.from('registrations').update({ status: e.target.value }).eq('id', x.id).select('id');
+    if (!q.error && q.data.length) return open('departures');
+    e.target.disabled = false; e.target.value = x.status;
+    li.querySelector('[role=status]').textContent = q.error?.code === '23514' ? 'Not confirmed. There are not enough places left.' : 'Not saved. ' + (q.error?.message || 'Log in again and retry.');
+  };
 }
 
 async function enquiries() {

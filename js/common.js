@@ -1,6 +1,6 @@
-import { SUPABASE_URL, SUPABASE_KEY } from './config.js?v=12';
-import { drawing, skyline } from './peaks.js?v=12';
-import { chat } from './chat.js?v=12';
+import { SUPABASE_URL, SUPABASE_KEY } from './config.js?v=13';
+import { drawing, skyline } from './peaks.js?v=13';
+import { chat } from './chat.js?v=13';
 
 export const sb = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
 // Trips and photos load through a client with no login, so a slow login check can never hold up the page.
@@ -52,13 +52,13 @@ export const plural = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many
 export const names = list => (list || []).map(x => x.name);
 export const tripUrl = t => `trip.html?trip=${encodeURIComponent(t.slug)}#${encodeURIComponent(t.slug)}`;
 
-const TABLES = ['destinations', 'trips', 'experiences', 'gallery', 'plans', 'site_settings'];
+const TABLES = ['destinations', 'trips', 'experiences', 'gallery', 'plans', 'departures', 'site_settings'];
 export async function loadContent() {
   if (open) {
     try {
       const live = Promise.all(TABLES.map(async t => {
         let q = open.from(t).select('*');
-        if (t !== 'site_settings') q = q.eq('published', true).order('sort');
+        if (t !== 'site_settings') q = q.eq('published', true).order(t === 'departures' ? 'starts_on' : 'sort');
         const { data, error } = await q;
         if (error) throw error;
         return [t, data];

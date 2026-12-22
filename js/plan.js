@@ -1,4 +1,4 @@
-import { $, esc, inr, pic, plural, priceFor, clip, playClips, LIKES, LEVELS } from './common.js?v=12';
+import { $, esc, inr, pic, plural, priceFor, clip, playClips, LIKES, LEVELS } from './common.js?v=13';
 
 // Pick a place, a style and the days, then a plan. `send` hands the choice to the enquiry form.
 export function planner(c, s, send) {
@@ -39,7 +39,7 @@ export function planner(c, s, send) {
     const lv = LEVELS[p.level] || LEVELS.easy;
     $('p-detail').innerHTML = `<div class="chosen"><div>${clip(p.video_url, p.name)}<h3>${esc(p.name)}</h3><p>${esc(p.summary)}</p>
         <dl class="know"><div><dt>Time</dt><dd>${length(p.days)}</dd></div><div><dt>Walking</dt><dd>${esc(p.walk)}</dd></div><div><dt>Level</dt><dd>${esc(lv[0])}. ${esc(lv[1])}</dd></div>${p.season ? `<div><dt>Best time</dt><dd>${esc(p.season)}</dd></div>` : ''}</dl>
-        <ol class="days">${p.steps.map(x => `<li><h4>${esc(x.title)}</h4><p class="soft">${esc(x.text)}</p></li>`).join('')}</ol>
+        <ol class="days">${p.steps.map(x => `<li><h4>${esc(x.title)}</h4><p class="soft">${esc(x.text)}</p></li>`).join('')}</ol>${p.itinerary?.length ? `<p><a class="more" href="trip.html?plan=${encodeURIComponent(p.slug)}">View the full itinerary</a></p>` : ''}
         ${p.good_to_know ? `<p><b>Good to know:</b> ${esc(p.good_to_know)}</p>` : ''}</div>
       <aside class="yours"><h4>What we arrange</h4><ul>${p.includes.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
         ${closed(p) ? `<div class="shut"><h4>Opens in season</h4><p>You can't book this one yet. Have a look at the plan now, and check back closer to the season.</p>${p.season ? `<p><b>Best time:</b> ${esc(p.season)}</p>` : ''}</div></aside></div>` : `<label>How many people?<input id="p-people" type="number" min="1" max="60" value="${st.people}" inputmode="numeric"></label><div id="p-guide"></div>
@@ -88,11 +88,11 @@ export function planner(c, s, send) {
     else (root.querySelector(`[data-k="${k}"][data-v="${CSS.escape(v ?? '')}"]`) || root.querySelector('#p-like button')).focus({ preventScroll: true });
   };
   draw();
-  const open = (slug, people) => {
+  const open = (slug, people, guide = null) => {
     const p = c.plans.find(x => x.slug === slug);
     if (!p) return;
     if (people) st.people = people;
-    Object.assign(st, { place: p.destination_slug, like: '', days: 0, plan: slug, guide: null, extras: [] });
+    Object.assign(st, { place: p.destination_slug, like: '', days: 0, plan: slug, guide, extras: [] });
     draw();
     $('p-detail').focus({ preventScroll: true }); $('p-detail').scrollIntoView({ block: 'start' });
   };

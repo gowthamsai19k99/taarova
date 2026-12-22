@@ -1,8 +1,9 @@
-import { names, $, esc, inr, pic, priceText, tripUrl, safeUrl, plural, WHO, TAGS, loadContent, getUser, shell, footer, enquiryForm, isClip, clip, playClips } from './common.js?v=12';
-import { horizon, ridges } from './peaks.js?v=12';
-import { planner, planName } from './plan.js?v=12';
-import { builder } from './build.js?v=12';
-import { packages, yatra } from './package.js?v=12';
+import { names, $, esc, inr, pic, priceText, tripUrl, safeUrl, plural, WHO, TAGS, loadContent, getUser, shell, footer, enquiryForm, isClip, clip, playClips } from './common.js?v=13';
+import { horizon, ridges } from './peaks.js?v=13';
+import { planner, planName } from './plan.js?v=13';
+import { builder } from './build.js?v=13';
+import { packages, yatra } from './package.js?v=13';
+import { groupTrips, isOpen, joinLine, left, shortDay } from './groups.js?v=13';
 
 // On the homepage itself, menu links scroll instead of loading the page again.
 const nav = user => { shell(user); here($('nav')); paint(); };
@@ -137,6 +138,7 @@ const send = ({ item, plan, people, party, note }) => {
   $('enq').dispatchEvent(new Event('input'));
 };
 const plans = planner(c, s, send);
+const groups = groupTrips(c, s);
 
 // Tosh from Kasol comes first, then the whole valley, then Manali. The packages are the plans ticked as "our pick" in admin.
 for (const [box, slug] of [['kasol', 'kasol-tosh'], ['valley', 'kasol-tosh'], ['manali', 'manali']]) {
@@ -144,16 +146,35 @@ for (const [box, slug] of [['kasol', 'kasol-tosh'], ['valley', 'kasol-tosh'], ['
   if (!d) { el.hidden = true; continue; }
   const about = el.querySelector('[data-about]');
   if (about) about.textContent = d.about || d.tagline;
+  const group = box !== 'valley' && groups.find(g => g.destination_slug === slug && isOpen(g));
+  if (group) el.querySelector('.intro').insertAdjacentHTML('afterend', joinLine(group));
   // In Parvati Valley, plans of up to two days are the main trip and longer ones are the bigger trip.
   const fits = p => box === 'manali' || (box === 'kasol') === p.days < 3;
   packages(el.querySelector('[data-pack]'), {
     plans: (c.plans || []).filter(p => p.destination_slug === slug && p.pick && p.bookable !== false && fits(p)).sort((a, b) => a.days - b.days || a.sort - b.sort),
-    photo: box !== 'manali', places: box === 'valley', own: box === 'manali' && d.activities?.length ? root => builder(root, d, send) : null, send, open: (s, n) => plans?.open(s, n)
+    photo: box !== 'manali', places: box === 'valley', own: box === 'manali' && d.activities?.length ? root => builder(root, d, send) : null, free: s.guide_free_from, send, open: (...a) => plans?.open(...a)
   });
 }
 const yatras = c.trips.filter(t => t.tags.includes('yatra'));
 $('yatras').hidden = !yatras.length;
-yatras.forEach(t => { const el = document.createElement('article'); $('yatra-grid').append(el); yatra(el, t, { url: tripUrl(t), send }); });
+yatras.forEach(t => { const el = document.createElement('article'); el.id = t.slug; $('yatra-grid').append(el); yatra(el, t, { url: tripUrl(t), send }); });
+
+// Place bar: every place by state, always in reach under the menu.
+const leh = c.trips.find(t => t.destination_slug === 'ladakh');
+const soon = groups.find(isOpen);
+const jumps = [['Group trips', groups.length ? [['#next', soon ? `${shortDay(soon.starts_on)}, ${left(soon)} left` : 'See dates']] : []], ['Himachal', [['#kasol', 'Kasol and Tosh'], ['#valley', 'Whole valley'], ['#manali', 'Manali']]], ['Uttarakhand', yatras.map(t => ['#' + t.slug, t.name.split(/ yatra/)[0]])], ['Ladakh', leh ? [[tripUrl(leh), 'Manali to Leh']] : []]];
+$('jump').innerHTML = `<div class="wrap">${jumps.map(([state, list]) => [state, list.filter(([u]) => u[0] !== '#' || !document.getElementById(u.slice(1)).hidden)]).filter(([, l]) => l.length).map(([state, l]) => `<div role="group" aria-label="${state}"><b>${state}</b>${l.map(([u, n]) => `<a href="${esc(u)}">${esc(n)}</a>`).join('')}</div>`).join('')}</div>`;
+const marks = [...$('jump').querySelectorAll('a[href^="#"]')].map(a => [a, document.getElementById(a.hash.slice(1))]);
+let lit = null;
+const mark = () => {
+  let on = null, best = -1e9;
+  for (const [a, el] of marks) { const r = el.getBoundingClientRect(); if (r.top < innerHeight * .45 && r.bottom > 140 && r.top > best) { on = a; best = r.top; } }
+  if (on === lit) return;
+  lit?.removeAttribute('aria-current'); lit = on;
+  if (on) { on.setAttribute('aria-current', 'true'); const w = $('jump').firstChild; w.scrollTo({ left: on.offsetLeft - w.clientWidth / 2 + on.offsetWidth / 2 }); }
+};
+addEventListener('scroll', mark, { passive: true });
+mark();
 $('solo-plans').onclick = () => plans?.solo();
 footer(s, { places: names(c.destinations) });
 here($('footer'));
