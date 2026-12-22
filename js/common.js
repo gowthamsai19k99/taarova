@@ -52,10 +52,10 @@ export const isAdmin = async () => {
   return !!data;
 };
 
-const LOGO = '<svg width="28" height="28" viewBox="0 0 30 30" aria-hidden="true"><path d="M2 26 11 11l5 8 4-6 8 13Z" fill="currentColor"/><path d="M22 3l1.2 2.8L26 7l-2.8 1.2L22 11l-1.2-2.8L18 7l2.8-1.2Z" fill="#ef3b55"/></svg>Taarova';
+const logo = (file) => `<img src="img/${file}.svg" width="156" height="30" alt="Taarova">`;
 
 export function shell(user) {
-  $('nav').innerHTML = `<a class="logo" href="index.html">${LOGO}</a>
+  $('nav').innerHTML = `<a class="logo" href="index.html">${logo('logo')}</a>
     <div class="menu" id="menu">
       <a href="index.html#plan">Day plans</a><a href="index.html#trips">Trips</a><a href="index.html#ride">Cars and stays</a>
       <a href="index.html#experiences">Things to do</a><a href="index.html#cinema">Cinema nights</a><a href="index.html#gallery">Photos</a>
@@ -77,7 +77,7 @@ export function footer(s = {}) {
     s.email && `<a href="mailto:${esc(s.email)}">${esc(s.email)}</a>`
   ].filter(Boolean);
   $('footer').innerHTML = `<div class="kullu" aria-hidden="true"></div><div class="wrap">
-    <div><a class="logo" href="index.html">${LOGO}</a><p class="small">Himalayan trips in Himachal, Uttarakhand and Ladakh.</p></div>
+    <div><a class="logo" href="index.html">${logo('logo-white')}</a><p class="small">Himalayan trips in Himachal, Uttarakhand and Ladakh.</p></div>
     <div class="small links">${rows.join('') || '<a href="index.html#enquire">Send us an enquiry</a>'}</div>
     <div class="small links"><a href="account.html">My account</a><a href="terms.html">Booking terms</a><a href="privacy.html">Privacy</a><span>© ${new Date().getFullYear()} Taarova</span></div></div>
     ${wa ? `<a class="wa" href="https://wa.me/${wa}" aria-label="Chat on WhatsApp"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3Zm5.8 15.7c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8 1 3.9.8a3.3 3.3 0 0 0 2.1-1.5 2.7 2.7 0 0 0 .2-1.5c-.1-.2-.3-.3-.6-.4Z"/></svg></a>` : ''}`;
