@@ -1154,62 +1154,6 @@
  ],
  "plans": [
   {
-   "id": "508da068-a223-4b6c-82f5-140242ff705e",
-   "slug": "kasol-chalal-manikaran",
-   "destination_slug": "kasol-tosh",
-   "days": 1,
-   "name": "Kasol, Chalal and Manikaran",
-   "likes": [
-    "first",
-    "family",
-    "couple",
-    "cafe",
-    "solo"
-   ],
-   "level": "easy",
-   "walk": "A gentle riverside walk, up to 2 hours",
-   "season": "All year",
-   "summary": "The easiest first day in the valley: a river walk, a hot spring temple town and time in Kasol.",
-   "steps": [
-    {
-     "text": "We pick you up and take you to a room to freshen up.",
-     "title": "Morning"
-    },
-    {
-     "text": "Cross the bridge from Kasol and walk through the pines to Chalal village.",
-     "title": "Late morning"
-    },
-    {
-     "text": "Drive to Manikaran, about 5 km away, for the gurudwara, the temple and the hot springs.",
-     "title": "Afternoon"
-    },
-    {
-     "text": "Free time in the Kasol market and cafés, then drop-off.",
-     "title": "Evening"
-    }
-   ],
-   "includes": [
-    "Pick-up by local cab",
-    "A room to freshen up and leave your bags",
-    "Itinerary and instructions on WhatsApp",
-    "Food, as listed in your quote"
-   ],
-   "good_to_know": "Cover your head and take your shoes off at the gurudwara.",
-   "price": null,
-   "image_url": "img/manikaran-dusk.jpg",
-   "sort": 10,
-   "published": true,
-   "video_url": "",
-   "extras": [
-    "cinema-under-the-stars",
-    "bonfire-night",
-    "live-music-night"
-   ],
-   "bookable": true,
-   "pick": false,
-   "group_prices": []
-  },
-  {
    "id": "fc3fc1dd-41ec-443b-8b7c-3dd7a10cf38b",
    "slug": "kasol-cafe-day",
    "destination_slug": "kasol-tosh",
@@ -1257,7 +1201,8 @@
    ],
    "bookable": true,
    "pick": false,
-   "group_prices": []
+   "group_prices": [],
+   "itinerary": []
   },
   {
    "id": "a86a69ea-ae53-4796-b5d0-548efc6de5ea",
@@ -1314,7 +1259,119 @@
    ],
    "bookable": true,
    "pick": true,
-   "group_prices": []
+   "group_prices": [],
+   "itinerary": [
+    {
+     "title": "9:00 am",
+     "text": "We meet you at the Kasol bus stand or your room. Freshen up and leave your bags."
+    },
+    {
+     "title": "10:00 am",
+     "text": "Drive up to Tosh. It takes about an hour and a half, and the last part of the road is rough."
+    },
+    {
+     "title": "11:30 am",
+     "text": "Walk through the lanes and old wooden houses of Tosh village."
+    },
+    {
+     "title": "12:15 pm",
+     "text": "Walk uphill to the waterfall, about 45 minutes. Rest there, then walk back down."
+    },
+    {
+     "title": "2:30 pm",
+     "text": "Lunch at a café facing the snow peaks."
+    },
+    {
+     "title": "4:00 pm",
+     "text": "Drive back down to Kasol."
+    },
+    {
+     "title": "5:30 pm",
+     "text": "We drop you at the Kasol bus stand or your room."
+    }
+   ]
+  },
+  {
+   "id": "508da068-a223-4b6c-82f5-140242ff705e",
+   "slug": "kasol-chalal-manikaran",
+   "destination_slug": "kasol-tosh",
+   "days": 1,
+   "name": "Kasol, Chalal and Manikaran",
+   "likes": [
+    "first",
+    "family",
+    "couple",
+    "cafe",
+    "solo"
+   ],
+   "level": "easy",
+   "walk": "A gentle riverside walk, up to 2 hours",
+   "season": "All year",
+   "summary": "The shopping street, the cafés, a forest walk to Chalal and the hot springs at Manikaran, all from Kasol.",
+   "steps": [
+    {
+     "title": "Morning",
+     "text": "We meet you at the Kasol bus stand or your room. Start with the Kasol shopping street."
+    },
+    {
+     "title": "Midday",
+     "text": "Stop at the cafés by the river."
+    },
+    {
+     "title": "Afternoon",
+     "text": "Cross the bridge and walk through the pines to Chalal village."
+    },
+    {
+     "title": "Evening",
+     "text": "Drive to Manikaran for the gurudwara, the temple and the hot springs. Then we take you back to the bus stand or your room."
+    }
+   ],
+   "includes": [
+    "Pick-up and drop at the Kasol bus stand or your room in Kasol",
+    "A room to freshen up and leave your bags",
+    "Itinerary and instructions on WhatsApp",
+    "Food, as listed in your quote"
+   ],
+   "good_to_know": "Cover your head and take your shoes off at the gurudwara.",
+   "price": null,
+   "image_url": "img/manikaran-dusk.jpg",
+   "sort": 35,
+   "published": true,
+   "video_url": "",
+   "extras": [
+    "cinema-under-the-stars",
+    "bonfire-night",
+    "live-music-night"
+   ],
+   "bookable": true,
+   "pick": true,
+   "group_prices": [],
+   "itinerary": [
+    {
+     "title": "9:00 am",
+     "text": "We meet you at the Kasol bus stand or your room. Freshen up and leave your bags."
+    },
+    {
+     "title": "10:00 am",
+     "text": "Walk along the Kasol shopping street and look through the small shops."
+    },
+    {
+     "title": "11:30 am",
+     "text": "Sit down at one of the cafés by the river."
+    },
+    {
+     "title": "1:00 pm",
+     "text": "Cross the bridge and walk through the pines to Chalal village, then walk back to Kasol."
+    },
+    {
+     "title": "3:30 pm",
+     "text": "Drive to Manikaran, about 5 km away, for the gurudwara, the temple and the hot springs."
+    },
+    {
+     "title": "5:30 pm",
+     "text": "Drive back. We drop you at the Kasol bus stand or your room."
+    }
+   ]
   },
   {
    "id": "e4e67382-83a5-40e5-bf81-bd25e07f3498",
@@ -1333,15 +1390,15 @@
    "level": "easy",
    "walk": "Two short walks, up to 2 hours each",
    "season": "March to November",
-   "summary": "Both sides of the valley without rushing: the river at Kasol, then a night in the mountains at Tosh.",
+   "summary": "Everything in one trip: Kasol, Chalal and Manikaran on the first day, then the village and waterfall at Tosh.",
    "steps": [
     {
-     "text": "Pick-up and a room to freshen up. Walk to Chalal, visit Manikaran, then drive up to Tosh for the night.",
-     "title": "Day 1"
+     "title": "Day 1",
+     "text": "Pick-up in Kasol and a room to freshen up. The shopping street, the cafés and a walk to Chalal, then Manikaran. Drive up to Tosh for the night."
     },
     {
-     "text": "Morning walk to the Tosh waterfall, a café lunch, then the drive back and drop-off.",
-     "title": "Day 2"
+     "title": "Day 2",
+     "text": "Tosh village and a walk to the waterfall, lunch at a café, then the drive back down to Kasol."
     }
    ],
    "includes": [
@@ -1386,6 +1443,52 @@
      "people": 8,
      "price": 2250,
      "note": "Private cabs both ways, a room for every 2 people, and a free local guide for one day"
+    }
+   ],
+   "itinerary": [
+    {
+     "title": "Day 1, 9:00 am",
+     "text": "We meet you at the Kasol bus stand or your room. Freshen up and leave your bags."
+    },
+    {
+     "title": "Day 1, 10:00 am",
+     "text": "The Kasol shopping street, then the cafés by the river."
+    },
+    {
+     "title": "Day 1, 12:30 pm",
+     "text": "Cross the bridge and walk through the pines to Chalal village, then walk back."
+    },
+    {
+     "title": "Day 1, 3:00 pm",
+     "text": "Manikaran for the gurudwara, the temple and the hot springs."
+    },
+    {
+     "title": "Day 1, 5:00 pm",
+     "text": "Drive up to Tosh."
+    },
+    {
+     "title": "Day 1, 6:30 pm",
+     "text": "Settle into your room in Tosh. Dinner is included."
+    },
+    {
+     "title": "Day 2, 8:30 am",
+     "text": "Breakfast in Tosh, included. Then walk through the village lanes and old wooden houses."
+    },
+    {
+     "title": "Day 2, 10:00 am",
+     "text": "Walk uphill to the Tosh waterfall, about 45 minutes, then walk back down."
+    },
+    {
+     "title": "Day 2, 1:00 pm",
+     "text": "Lunch at a café in Tosh."
+    },
+    {
+     "title": "Day 2, 2:30 pm",
+     "text": "Drive back down to Kasol."
+    },
+    {
+     "title": "Day 2, 4:00 pm",
+     "text": "You reach Kasol."
     }
    ]
   },
@@ -1443,7 +1546,53 @@
    ],
    "bookable": true,
    "pick": true,
-   "group_prices": []
+   "group_prices": [],
+   "itinerary": [
+    {
+     "title": "Day 1, 10:00 am",
+     "text": "We meet you at the Kasol bus stand or your room. Freshen up and leave your bags."
+    },
+    {
+     "title": "Day 1, 11:30 am",
+     "text": "The Kasol shopping street, then the cafés by the river."
+    },
+    {
+     "title": "Day 1, 2:30 pm",
+     "text": "Cross the bridge and walk through the pines to Chalal village, then walk back."
+    },
+    {
+     "title": "Day 1, 6:00 pm",
+     "text": "A free evening in Kasol. Night in Kasol."
+    },
+    {
+     "title": "Day 2, 10:00 am",
+     "text": "Drive to Manikaran for the gurudwara, the temple and the hot springs."
+    },
+    {
+     "title": "Day 2, 2:00 pm",
+     "text": "Drive up to Tosh."
+    },
+    {
+     "title": "Day 2, 4:00 pm",
+     "text": "Settle into your room and walk through the village. Night in Tosh."
+    },
+    {
+     "title": "Day 3, 10:00 am",
+     "text": "Walk uphill to the Tosh waterfall, about 45 minutes, then walk back down."
+    },
+    {
+     "title": "Day 3, 1:00 pm",
+     "text": "Lunch at a café in Tosh."
+    },
+    {
+     "title": "Day 3, 2:30 pm",
+     "text": "Drive back down to Kasol."
+    },
+    {
+     "title": "Day 3, 4:00 pm",
+     "text": "You reach Kasol."
+    }
+   ]
   },
   {
    "id": "f5e5ba8f-d71d-57cd-a6af-18c74b529bbf",
@@ -1501,7 +1650,65 @@
    ],
    "bookable": true,
    "pick": true,
-   "group_prices": []
+   "group_prices": [],
+   "itinerary": [
+    {
+     "title": "Day 1, 10:00 am",
+     "text": "We meet you at the Kasol bus stand or your room. Freshen up and leave your bags."
+    },
+    {
+     "title": "Day 1, 11:30 am",
+     "text": "The Kasol shopping street, then the cafés by the river."
+    },
+    {
+     "title": "Day 1, 2:30 pm",
+     "text": "Cross the bridge and walk through the pines to Chalal village, then walk back."
+    },
+    {
+     "title": "Day 1, 6:00 pm",
+     "text": "A free evening in Kasol. Night in Kasol."
+    },
+    {
+     "title": "Day 2, 10:00 am",
+     "text": "Drive to Manikaran for the gurudwara, the temple and the hot springs."
+    },
+    {
+     "title": "Day 2, 2:00 pm",
+     "text": "Drive up to Tosh."
+    },
+    {
+     "title": "Day 2, 4:00 pm",
+     "text": "Settle into your room and walk through the village. Night in Tosh."
+    },
+    {
+     "title": "Day 3, 9:00 am",
+     "text": "Walk up through the forest to Kutla. It is a steep climb, so we take it slowly."
+    },
+    {
+     "title": "Day 3, 1:00 pm",
+     "text": "Lunch and a rest in the Kutla meadow."
+    },
+    {
+     "title": "Day 3, 2:30 pm",
+     "text": "Walk back down to Tosh. Night in Tosh."
+    },
+    {
+     "title": "Day 4, 10:00 am",
+     "text": "Walk uphill to the Tosh waterfall, about 45 minutes, then walk back down."
+    },
+    {
+     "title": "Day 4, 1:00 pm",
+     "text": "Lunch at a café in Tosh."
+    },
+    {
+     "title": "Day 4, 2:30 pm",
+     "text": "Drive back down to Kasol."
+    },
+    {
+     "title": "Day 4, 4:00 pm",
+     "text": "You reach Kasol."
+    }
+   ]
   },
   {
    "id": "0db16c2b-f116-5365-af14-6cde97291e81",
@@ -1563,7 +1770,73 @@
    ],
    "bookable": true,
    "pick": true,
-   "group_prices": []
+   "group_prices": [],
+   "itinerary": [
+    {
+     "title": "Day 1, 10:00 am",
+     "text": "We meet you at the Kasol bus stand or your room. Freshen up and leave your bags."
+    },
+    {
+     "title": "Day 1, 11:30 am",
+     "text": "The Kasol shopping street, then the cafés by the river."
+    },
+    {
+     "title": "Day 1, 2:30 pm",
+     "text": "Cross the bridge and walk through the pines to Chalal village, then walk back."
+    },
+    {
+     "title": "Day 1, 6:00 pm",
+     "text": "A free evening in Kasol. Night in Kasol."
+    },
+    {
+     "title": "Day 2, 10:00 am",
+     "text": "Drive to Manikaran for the gurudwara, the temple and the hot springs."
+    },
+    {
+     "title": "Day 2, 2:00 pm",
+     "text": "Drive up to Tosh."
+    },
+    {
+     "title": "Day 2, 4:00 pm",
+     "text": "Settle into your room and walk through the village. Night in Tosh."
+    },
+    {
+     "title": "Day 3, 9:00 am",
+     "text": "Walk up through the forest to Kutla. It is a steep climb, so we take it slowly."
+    },
+    {
+     "title": "Day 3, 1:00 pm",
+     "text": "Lunch, then we pitch the camp."
+    },
+    {
+     "title": "Day 3, 6:00 pm",
+     "text": "Dinner outdoors. Night in a tent at Kutla."
+    },
+    {
+     "title": "Day 4, 8:30 am",
+     "text": "Breakfast in the meadow."
+    },
+    {
+     "title": "Day 4, 10:30 am",
+     "text": "Walk back down to Tosh. A free afternoon in the village. Night in Tosh."
+    },
+    {
+     "title": "Day 5, 10:00 am",
+     "text": "Walk uphill to the Tosh waterfall, about 45 minutes, then walk back down."
+    },
+    {
+     "title": "Day 5, 1:00 pm",
+     "text": "Lunch at a café in Tosh."
+    },
+    {
+     "title": "Day 5, 2:30 pm",
+     "text": "Drive back down to Kasol."
+    },
+    {
+     "title": "Day 5, 4:00 pm",
+     "text": "You reach Kasol."
+    }
+   ]
   },
   {
    "id": "1116a8b2-ae95-4305-a3a0-ec51c6b2c8b2",
@@ -1610,7 +1883,8 @@
    ],
    "bookable": true,
    "pick": false,
-   "group_prices": []
+   "group_prices": [],
+   "itinerary": []
   },
   {
    "id": "635dd833-f90b-4cb4-80f4-ea6b8a8a7fdc",
@@ -1656,7 +1930,8 @@
    ],
    "bookable": true,
    "pick": false,
-   "group_prices": []
+   "group_prices": [],
+   "itinerary": []
   },
   {
    "id": "ac7f1392-16b1-490e-b539-a8410e02927e",
@@ -1702,7 +1977,8 @@
    ],
    "bookable": false,
    "pick": false,
-   "group_prices": []
+   "group_prices": [],
+   "itinerary": []
   },
   {
    "id": "258874e9-eaeb-43cd-b193-240ae3f735c8",
@@ -1761,7 +2037,8 @@
    ],
    "bookable": false,
    "pick": false,
-   "group_prices": []
+   "group_prices": [],
+   "itinerary": []
   },
   {
    "id": "21c6c4ce-6885-4ce3-b392-2f5e2d70479e",
@@ -1814,7 +2091,8 @@
    ],
    "bookable": true,
    "pick": true,
-   "group_prices": []
+   "group_prices": [],
+   "itinerary": []
   },
   {
    "id": "57d5145e-4fc1-4e35-8d97-57b8126b6a59",
@@ -1867,7 +2145,8 @@
    ],
    "bookable": true,
    "pick": false,
-   "group_prices": []
+   "group_prices": [],
+   "itinerary": []
   },
   {
    "id": "1d88188a-6a3a-40b8-990a-545bc5284473",
@@ -1919,7 +2198,8 @@
    ],
    "bookable": true,
    "pick": false,
-   "group_prices": []
+   "group_prices": [],
+   "itinerary": []
   },
   {
    "id": "4ae4e98b-7b2f-443c-85ed-85ad923ed0de",
@@ -1970,7 +2250,8 @@
    ],
    "bookable": true,
    "pick": false,
-   "group_prices": []
+   "group_prices": [],
+   "itinerary": []
   },
   {
    "id": "51695c20-0a07-5e4d-8c07-fdee7e9b87bb",
@@ -2021,7 +2302,8 @@
    ],
    "bookable": true,
    "pick": true,
-   "group_prices": []
+   "group_prices": [],
+   "itinerary": []
   },
   {
    "id": "2608e02a-74a6-4c0a-88c9-57d8b7ba449b",
@@ -2068,7 +2350,8 @@
    ],
    "bookable": true,
    "pick": false,
-   "group_prices": []
+   "group_prices": [],
+   "itinerary": []
   },
   {
    "id": "2a7e5ccd-3d5a-4719-9541-b0015c4ba789",
@@ -2118,7 +2401,8 @@
    ],
    "bookable": true,
    "pick": false,
-   "group_prices": []
+   "group_prices": [],
+   "itinerary": []
   },
   {
    "id": "7db6ba00-54b4-55ac-b50e-4e47f42b5b2e",
@@ -2173,7 +2457,8 @@
    ],
    "bookable": true,
    "pick": true,
-   "group_prices": []
+   "group_prices": [],
+   "itinerary": []
   },
   {
    "id": "4e54f6f8-19f9-4293-bb63-3bc3f0d1b1c6",
@@ -2217,7 +2502,9 @@
    ],
    "bookable": true,
    "pick": false,
-   "group_prices": []
+   "group_prices": [],
+   "itinerary": []
   }
- ]
+ ],
+ "departures": []
 }
