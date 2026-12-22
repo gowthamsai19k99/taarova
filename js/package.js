@@ -1,4 +1,4 @@
-import { esc, inr, pic, plural, priceFor, stepper } from './common.js?v=14';
+import { esc, inr, pic, plural, priceFor, stepper } from './common.js?v=15';
 
 const lines = a => a.map(x => `<li>${esc(x)}</li>`).join('');
 
@@ -29,6 +29,7 @@ function route(on, days) {
 }
 export const length = n => n === 1 ? '1 day' : `${n} days, ${plural(n - 1, 'night')}`;
 
+// Large groups get a guide free for one day and pay for the other days.
 // What a guide adds for the whole group. Null means the price isn't set yet.
 export const guideCost = (rate, days) => rate == null ? null : rate * days;
 
@@ -49,9 +50,9 @@ export function packages(root, { plans, photo, own, places, free = 8, guide = nu
   function price(p) {
     const g = priceFor(p, st.people), n = plural(st.people, 'person', 'people');
     box.querySelector('output').textContent = st.people;
-    const gift = st.people >= free, extra = !gift && st.guide ? guideCost(guide, p.days) : 0, far = travel();
+    const gift = st.people >= free, paid = p.days - (gift ? 1 : 0), extra = st.guide && paid ? guideCost(guide, paid) : 0, far = travel();
     const total = g && g.price * st.people + (extra || 0) + (far || 0);
-    const rows = [...(g && (extra || far) ? [['Trip', `${inr(g.price)} each`]] : []), ...(extra ? [[`Guide, ${plural(p.days, 'day')}`, `${inr(extra)} per group`]] : []), ...(far ? [[byCab() ? 'Cab from ' + esc(from.city) : 'Bus from ' + esc(from.city), byCab() ? `${inr(far)} per group` : `${inr(from.bus)} each`]] : [])];
+    const rows = [...(g && (extra || far) ? [['Trip', `${inr(g.price)} each`]] : []), ...(extra ? [[`Guide, ${plural(paid, gift ? 'extra day' : 'day')}`, `${inr(extra)} per group`]] : []), ...(far ? [[byCab() ? 'Cab from ' + esc(from.city) : 'Bus from ' + esc(from.city), byCab() ? `${inr(far)} per group` : `${inr(from.bus)} each`]] : [])];
     const later = [...(extra === null ? ['the guide'] : []), ...(far === null ? ['the ' + esc(ride())] : [])].join(' and ');
     shown = { each: total && Math.ceil(total / st.people), total, later: later.replace(/&amp;/g, '&') };
     box.querySelector('.pack-price').innerHTML = (g ? `<strong>${inr(Math.ceil(total / st.people))}</strong><span>each. <b>${inr(total)}</b> for ${n}, before GST.${!asWritten(p) ? ' Changing the places can change the price.' : ''}</span>` : `<span>We'll send you the full price for <b>${n}</b> on WhatsApp before you decide.</span>`)
@@ -60,8 +61,8 @@ export function packages(root, { plans, photo, own, places, free = 8, guide = nu
       const chip = (k, v, l, on) => `<button type="button" data-${k}="${v}" aria-pressed="${on}">${l}</button>`;
       box.querySelector('.pack-from').innerHTML = `<h4>Where do you start?</h4><div class="chips" role="group" aria-label="Where you start">${chip('far', '', 'Kasol', !st.far)}${chip('far', '1', `${esc(from.city)} to ${esc(from.city)}`, st.far)}</div>${st.far ? (st.people >= from.cabFrom ? `<div class="chips" role="group" aria-label="How you travel">${chip('cab', '', 'Bus', !st.cab)}${chip('cab', '1', 'Private cab', st.cab)}</div>` : '') + `<p class="small">${byCab() ? 'We arrange the cab' : 'We book your bus seats'} both ways. Add a night on the road each way.${from.pickup ? `<br><b>Pickup:</b> ${esc(from.pickup)}` : ''}${from.drop ? `<br><b>Drop:</b> ${esc(from.drop)}` : ''}${st.people < from.cabFrom ? '<br>' : ''}${st.people < from.cabFrom ? ` From ${from.cabFrom} people you can also choose a private cab.` : ''}</p>` : ''}`;
     }
-    box.querySelector('.pack-local').innerHTML = gift ? `<p><b>A local guide is free</b> for groups of ${free} or more.</p>`
-      : `<div class="chips" role="group" aria-label="Local guide">${[['', 'Without a guide'], ['1', 'With a guide']].map(([v, l]) => `<button type="button" data-guide="${v}" aria-pressed="${st.guide === !!v}">${l}</button>`).join('')}</div><p class="small">${guide == null ? 'A guide costs extra.' : `A guide is ${inr(guide)} a day for your whole group.`} Free from ${free} people.</p>`;
+    box.querySelector('.pack-local').innerHTML = !paid ? `<p><b>A local guide is free</b> for groups of ${free} or more.</p>`
+      : `<div class="chips" role="group" aria-label="Local guide">${[['', gift ? 'Guide for one day' : 'Without a guide'], ['1', gift ? 'Guide every day' : 'With a guide']].map(([v, l]) => `<button type="button" data-guide="${v}" aria-pressed="${st.guide === !!v}">${l}</button>`).join('')}</div><p class="small">${gift ? `Your group gets a guide free for one day. ${guide == null ? 'Extra days cost more.' : `Each extra day is ${inr(guide)} for the whole group.`}` : `${guide == null ? 'A guide costs extra.' : `A guide is ${inr(guide)} a day for your whole group.`} ${p.days > 1 ? 'One day is free' : 'Free'} from ${free} people.`}</p>`;
     box.querySelector('.pack-in').innerHTML = lines([...(st.far ? [byCab() ? `Private cab from ${from.city} and back` : `Bus seats from ${from.city} and back`] : []), ...(g?.note ? [g.note] : []), ...(places && p.days === 5 && !st.on.includes('camp') ? p.includes.filter(x => !/tent|room/i.test(x)).concat('Four nights in a room, booked by us') : places && st.on.includes('camp') && p.days < 5 ? p.includes.concat('Tent, sleeping bag and mat for the camp night') : p.includes)]);
   }
   function draw() {
@@ -114,7 +115,7 @@ export function packages(root, { plans, photo, own, places, free = 8, guide = nu
     else if ('add' in d) { e.preventDefault(); open(p.slug, st.people, st.guide); }
     else if ('ask' in d) {
       const g = priceFor(p, st.people);
-      send({ plan: p, people: st.people, party: st.people === 1 ? 'solo' : undefined, note: `My plan: ${length(p.days)}${places ? `. Places: ${Object.keys(PLACES).filter(k => st.on.includes(k)).map(k => PLACES[k]).join(', ')}` : ''}. Guide: ${st.people >= free ? 'yes, free for our group' : st.guide ? 'yes, please add one' : 'no'}${from ? `. Start: ${st.far ? `${from.city} to ${from.city}, by ${byCab() ? 'private cab' : 'bus'}` : 'Kasol'}` : ''}${g ? `. Price shown: ${inr(shown.each)} each, ${inr(shown.total)} in total${shown.later ? `, without ${shown.later}` : ''}` : ''}` });
+      send({ plan: p, people: st.people, party: st.people === 1 ? 'solo' : undefined, note: `My plan: ${length(p.days)}${places ? `. Places: ${Object.keys(PLACES).filter(k => st.on.includes(k)).map(k => PLACES[k]).join(', ')}` : ''}. Guide: ${st.people >= free ? (p.days === 1 ? 'yes, free for our group' : st.guide ? 'every day, one day free' : 'free for one day') : st.guide ? 'yes, please add one' : 'no'}${from ? `. Start: ${st.far ? `${from.city} to ${from.city}, by ${byCab() ? 'private cab' : 'bus'}` : 'Kasol'}` : ''}${g ? `. Price shown: ${inr(shown.each)} each, ${inr(shown.total)} in total${shown.later ? `, without ${shown.later}` : ''}` : ''}` });
     }
   });
   if (plans.length) draw(); else root.hidden = true;

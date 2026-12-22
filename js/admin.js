@@ -1,4 +1,4 @@
-import { sb, $, esc, inr, pic, safeUrl, MONTHS, WHO, TAGS, LIKES, LEVELS, STATUS, plural, getUser, isAdmin } from './common.js?v=14';
+import { sb, $, esc, inr, pic, safeUrl, MONTHS, WHO, TAGS, LIKES, LEVELS, STATUS, plural, getUser, isAdmin } from './common.js?v=15';
 
 // The database checks admin rights on every read and write. This page only decides what to show.
 const main = $('main');
@@ -35,7 +35,7 @@ const KINDS = {
     ['whatsapp', 'WhatsApp number with country code, digits only (919876543210)', 'text'], ['instagram', 'Instagram name', 'text'], ['email', 'Public email', 'text'], ['hero_title', 'Homepage headline', 'text', 1], ['hero_note', 'Line under the headline', 'text'],
     ['opening_url', 'Opening video on computers, a wide MP4 (remove it to show the opening photo instead)', 'image', 0, 'video/mp4'], ['opening_tall_url', 'Opening video on phones, an upright MP4 (empty uses the wide one)', 'image', 0, 'video/mp4'],
     ['hero_media_url', 'Photo or MP4 video on the cinema screen', 'image'], ['hero_poster_url', 'Still picture shown while the video loads', 'image'], ['cinema_price', 'Cinema seat price in ₹', 'int'], ['cinema_couple_price', 'Cinema price for two in ₹', 'int'],
-    ['guide_free_from', 'Guide is free from how many people', 'int', 1], ['guide_price', 'Guide price in ₹ per day for the whole group (empty shows "extra cost")', 'int'],
+    ['guide_free_from', 'Guide is free for one day from how many people', 'int', 1], ['guide_price', 'Guide price in ₹ per day for the whole group (empty shows "extra cost")', 'int'],
     ['from_city', 'City we bring people from, for Kasol and Tosh trips (empty hides the choice)', 'text'], ['city_pickup', 'Pickup point in that city', 'text'], ['city_drop', 'Drop point in that city', 'text'], ['city_bus_price', 'Bus there and back in ₹ per person, as the customer pays it (empty: sent in the quote)', 'int'], ['city_cab_price', 'Private cab there and back in ₹ per cab, as the customer pays it (empty: sent in the quote)', 'int'], ['city_cab_from', 'Offer the cab from how many people', 'int', 1], ['city_cab_seats', 'How many people fit in one cab', 'int', 1],
     ['packing', 'What to pack, shown on every trip page. One per line', 'lines'], ['faqs', 'Questions, shown on every trip page. One per line: Question | Answer', 'days'],
     ['accounts_open', 'Let travellers create accounts (set up email sending first, see README)', 'bool']] }

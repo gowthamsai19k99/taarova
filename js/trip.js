@@ -1,6 +1,6 @@
-import { names, $, esc, inr, pic, priceText, tripUrl, plural, loadContent, getUser, shell, footer, enquiryForm, spy } from './common.js?v=14';
-import { upcoming, isOpen, batches, wire, register, span, booked } from './groups.js?v=14';
-import { planName } from './plan.js?v=14';
+import { names, $, esc, inr, pic, priceText, tripUrl, plural, loadContent, getUser, shell, footer, enquiryForm, spy } from './common.js?v=15';
+import { upcoming, isOpen, batches, wire, register, span, booked } from './groups.js?v=15';
+import { planName } from './plan.js?v=15';
 
 shell(null);
 const [c, user] = await Promise.all([loadContent(), getUser()]);
@@ -66,7 +66,7 @@ if (!t) {
     ${faqs.length ? `<section id="questions"><h2>Questions</h2>${faqs.map(f => `<details class="dd ask-q"><summary><span class="dd-t">${esc(f.title)}</span></summary><div><p>${esc(f.text)}</p></div></details>`).join('')}</section>` : ''}
   </div><aside class="buy">${shut ? '<strong>Opens in season</strong><span>Read the plan now. We add dates and prices before the season starts.</span>' : p?.group_prices?.length ? `<h2>Price</h2><ul class="tierlist">${tiers(p.group_prices)}</ul><span class="small">Before GST. Your quote has the final price.</span>` : least == null ? '<strong>Price on request</strong><span>Tell us your dates and group size, and we send you the full price.</span>' : `<span class="soft">From</span><strong>${inr(least)}</strong><span class="soft">per ${esc(t.price == null ? 'person' : t.price_unit)}, plus GST</span>`}
     ${free.length ? `<p><b>Next: ${esc(span(free[0]))}</b><br>${booked(free[0])} of ${free[0].seats} places booked</p>` : ''}
-    <button type="button" class="btn red" data-act>${act}</button>${free.length ? '<a class="more" href="#enquire">Ask about other dates</a>' : ''}${p ? `<p class="small">Go with or without a local guide. A guide ${s.guide_price == null ? 'costs extra' : `is ${inr(s.guide_price)} a day for your whole group`}, and is free for groups of ${s.guide_free_from || 8} or more.</p>` : ''}<p class="small">${free.length ? 'Registering' : 'An enquiry'} is free. You pay a deposit only after you agree to the quote.</p></aside></div></div>
+    <button type="button" class="btn red" data-act>${act}</button>${free.length ? '<a class="more" href="#enquire">Ask about other dates</a>' : ''}${p ? `<p class="small">Go with or without a local guide. A guide ${s.guide_price == null ? 'costs extra' : `is ${inr(s.guide_price)} a day for your whole group`}, and ${p.days > 1 ? 'one day is' : 'it is'} free for groups of ${s.guide_free_from || 8} or more.</p>` : ''}<p class="small">${free.length ? 'Registering' : 'An enquiry'} is free. You pay a deposit only after you agree to the quote.</p></aside></div></div>
   <section class="band sky" id="enquire"><div class="wrap"><div class="head"><h2>Ask about this trip</h2></div><div id="enquiry"></div></div></section>
   <section class="band" id="more"><div class="wrap"><div class="head"><h2>${p ? 'Longer trips' : 'Other trips'}</h2></div><div class="row">${others.map(x => `<a class="trip" href="${tripUrl(x)}"><div class="pic">${pic(x)}</div><div><h3>${esc(x.name)}</h3><p class="soft">${plural(x.nights, 'night')}</p><p class="price">${priceText(x)}</p></div></a>`).join('')}</div></div></section>
   <div class="bar" id="bar"><p>${shut ? '<b>Opens in season</b>' : least == null ? '<b>Price on request</b>' : `From <b>${inr(least)}</b><br>per ${esc(p || t.price == null ? 'person' : t.price_unit)}`}</p><button type="button" class="btn gold" data-act>${act}</button></div>`;

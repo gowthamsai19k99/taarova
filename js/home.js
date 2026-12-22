@@ -1,9 +1,9 @@
-import { names, $, esc, inr, pic, priceText, tripUrl, safeUrl, plural, WHO, TAGS, loadContent, getUser, shell, footer, enquiryForm, isClip, clip, playClips, spy, postCard } from './common.js?v=14';
-import { horizon, ridges } from './peaks.js?v=14';
-import { planner, planName } from './plan.js?v=14';
-import { builder } from './build.js?v=14';
-import { packages, yatra } from './package.js?v=14';
-import { groupTrips, isOpen, joinLine, left, shortDay } from './groups.js?v=14';
+import { names, $, esc, inr, pic, priceText, tripUrl, safeUrl, plural, WHO, TAGS, loadContent, getUser, shell, footer, enquiryForm, isClip, clip, playClips, spy, postCard } from './common.js?v=15';
+import { horizon, ridges } from './peaks.js?v=15';
+import { planner, planName } from './plan.js?v=15';
+import { builder } from './build.js?v=15';
+import { packages, yatra } from './package.js?v=15';
+import { groupTrips, isOpen, joinLine, left, shortDay } from './groups.js?v=15';
 
 // On the homepage itself, menu links scroll instead of loading the page again.
 const nav = user => { shell(user); here($('nav')); paint(); };
@@ -62,7 +62,7 @@ new IntersectionObserver(([e]) => { if (!film || held) return; e.isIntersecting 
 // how it works: real plans to pick from, then what a quote covers
 const picks = c.destinations.map(d => (c.plans || []).filter(p => p.destination_slug === d.slug)).filter(a => a.length).flatMap(a => a.slice(0, 2)).slice(0, 4);
 $('step-pick').innerHTML = `<ul>${picks.map(p => `<li><b>${esc(p.name)}</b><span>${plural(p.days, 'day')}</span></li>`).join('')}</ul>`;
-$('step-quote').innerHTML = `<strong>Your quote</strong><dl>${[['Dates', 'The ones you choose'], ['Cab', 'With a local driver'], ['Room', 'To suit your budget'], ['Guide', `Free from ${s.guide_free_from || 8} people`], ['Price', 'In full, before you pay']].map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>`;
+$('step-quote').innerHTML = `<strong>Your quote</strong><dl>${[['Dates', 'The ones you choose'], ['Cab', 'With a local driver'], ['Room', 'To suit your budget'], ['Guide', `One day free from ${s.guide_free_from || 8} people`], ['Price', 'In full, before you pay']].map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>`;
 
 // solo travellers
 $('solo-clip').innerHTML = clip('img/clip-stream-bridge.mp4', 'Walking across a mountain stream with a dog');
