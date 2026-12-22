@@ -44,6 +44,7 @@ svg.art{color:var(--ink)}
 .menu a:hover,.login:hover{text-decoration:underline;text-underline-offset:6px}
 #nav .btn{min-height:44px;padding:0 20px;font-size:15px}
 .burger{display:none;width:44px;height:44px;border:0;background:none;place-items:center;cursor:pointer}
+@media(min-width:1291px) and (max-width:1390px){#nav{gap:20px}.menu{gap:18px}}
 @media(max-width:1290px){
   .burger{display:grid}.logo{margin-right:auto}
   .menu{display:none;position:absolute;top:75px;left:0;right:0;flex-direction:column;gap:0;background:var(--snow);border-bottom:1px solid var(--line);padding:0 max(4vw,18px) 14px}

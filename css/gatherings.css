@@ -1,0 +1,89 @@
+/* Taarova Gatherings: the coming soon page, and its short section on the homepage. Forest green, bark and warm paper. */
+:root{--forest:#0b2a25;--moss:#123b33;--paper:#f3ead9;--bark:#d8c3a0;--soil:#2b2118}
+.gx{background:var(--forest)}
+.gx-hero,.gx-ideas,.gx-moment,.gx-teaser{color:var(--paper)}
+.gx-hero h1,.gx-ideas h2,.gx-ideas h3,.gx-moment h2,.gx-teaser h2{color:var(--paper)}
+.gx-hero :focus-visible,.gx-ideas :focus-visible,.gx-teaser :focus-visible{outline-color:var(--gold)}
+.gx-hero .line:hover,.gx-teaser .line:hover{background:rgb(243 234 217 / .1)}
+.gx-soon{display:inline-block;padding:3px 12px;border:1px solid var(--gold);color:var(--gold);font:600 15px/1.5 var(--sans);letter-spacing:0;white-space:nowrap}
+
+/* opening: words on the forest, one tall photo running off the right edge */
+.gx-hero{position:relative;display:grid;grid-template-columns:minmax(0,1.42fr) minmax(0,1fr);margin-top:-77px;min-height:max(100vh,660px);min-height:max(100svh,660px);background:var(--forest)}
+.gx-hero-txt{display:grid;align-content:end;justify-items:start;padding:120px clamp(28px,5vw,84px) clamp(36px,7vh,76px) max(4vw,18px,(100vw - 1280px)/2)}
+.gx-name{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-bottom:auto;padding-bottom:36px;font:400 clamp(28px,2.6vw,36px)/1.1 var(--serif)}
+.gx-hero h1{max-width:none;font-size:clamp(40px,4.7vw,74px);line-height:1.02;letter-spacing:-.016em;text-wrap:pretty}
+.gx-hero h1 span+span{color:var(--bark);margin-top:.12em}
+.gx-lead{max-width:56ch;margin:26px 0 30px;font-size:18px}
+.gx-hero-pic{position:relative;overflow:hidden}
+.gx-hero-pic img{position:absolute;inset:0;object-position:50% 60%}
+.gx-hero-pic::after{content:"";position:absolute;inset:0;background:linear-gradient(rgb(11 42 37 / .72),transparent 24%)}
+@media(max-width:820px){
+  .gx-hero{grid-template-columns:minmax(0,1fr)}
+  .gx-hero-pic{position:absolute;inset:0 0 auto;height:min(64svh,560px)}
+  .gx-hero-pic::after{background:linear-gradient(rgb(11 42 37 / .6),rgb(11 42 37 / .05) 26%,rgb(11 42 37 / .3) 55%,var(--forest))}
+  .gx-hero-txt{position:relative;z-index:1;padding:min(29svh,260px) max(4vw,18px) 96px}
+  .gx-name{margin:0;padding-bottom:18px}.gx-lead{font-size:17px;margin:18px 0 24px}
+}
+
+/* the mountain line that turns into a sound wave */
+.gx-song{color:var(--bark)}.gx-song svg{display:block;width:100%;height:auto;overflow:visible}
+.gx-song .ink{stroke-dasharray:1;stroke-dashoffset:1}.gx-song .shade{opacity:0}
+.gx-song.seen .ink{animation:draw 2.6s ease-out forwards}.gx-song.seen .ink.late{animation:draw 2.6s 1.5s ease-out forwards}.gx-song.seen .shade{animation:show 1s 1.9s ease-out forwards}
+@media(prefers-reduced-motion:reduce){.gx-song .ink{stroke-dashoffset:0;animation:none!important}.gx-song .shade{opacity:1;animation:none!important}}
+@media(max-width:620px){.gx-song{margin-right:-18px;overflow:hidden}.gx-song svg{width:150%}}
+
+/* the four ideas, set at different sizes and heights */
+.gx-ideas{background:var(--forest);padding:clamp(48px,6vw,90px) max(4vw,18px) clamp(72px,9vw,140px)}
+.gx-top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px clamp(28px,6vw,96px);align-items:end;margin:clamp(30px,4vw,56px) 0 clamp(40px,5vw,76px)}
+.gx-top p{max-width:52ch;color:var(--bark)}
+.gx-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(56px,7vw,110px) 24px;align-items:start}
+.gx-idea:nth-child(1){grid-column:1/8}.gx-idea:nth-child(2){grid-column:9/13;margin-top:clamp(40px,8vw,130px)}
+.gx-idea:nth-child(3){grid-column:1/6}.gx-idea:nth-child(4){grid-column:7/13;margin-top:clamp(40px,6vw,96px)}
+.gx-idea:nth-child(n+5){grid-column:span 6}
+.gx-pic{overflow:hidden;aspect-ratio:5/4;background:var(--moss)}
+.gx-idea:nth-child(2) .gx-pic,.gx-idea:nth-child(3) .gx-pic{aspect-ratio:4/5}
+.gx-idea:nth-child(3) img{object-position:50% 72%}.gx-idea:nth-child(4) .gx-pic{aspect-ratio:1}.gx-idea:nth-child(4) video{object-position:50% 12%}
+.gx-pic{position:relative}.gx-pic .clip{height:100%;background:var(--moss)}
+.gx-from{position:absolute;inset:auto 0 0;padding:44px 16px 12px;background:linear-gradient(transparent,rgb(8 26 24 / .8));font-size:15px;font-weight:500;text-align:right;pointer-events:none}
+.gx-pic img{transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
+.gx-idea:hover img,.gx-idea:focus-within img{transform:scale(1.045)}
+.gx-idea h3{margin:22px 0 8px;font-size:clamp(34px,3.4vw,48px);line-height:1.04;letter-spacing:-.012em}
+.gx-idea p{max-width:46ch}
+.gx-idea [data-like]{min-height:44px;margin-top:10px;padding:0;border:0;border-bottom:1px solid var(--bark);background:none;color:var(--bark);font-size:16px;font-weight:600;cursor:pointer;transition:color .2s,border-color .2s}
+.gx-idea [data-like]:hover{color:var(--paper);border-color:var(--paper)}
+.gx-idea [aria-pressed=true]{color:var(--gold);border-color:var(--gold)}
+@media(max-width:820px){.gx-top{grid-template-columns:minmax(0,1fr)}.gx-grid{grid-template-columns:minmax(0,1fr);gap:56px}.gx-idea:nth-child(n){grid-column:auto;margin-top:0}.gx-idea:nth-child(even){padding-left:14%}}
+@media(prefers-reduced-motion:reduce){.gx-pic img{transition:none}.gx-idea:hover img,.gx-idea:focus-within img{transform:none}}
+
+/* one evening, full width */
+.gx-moment{position:relative;display:grid;align-items:end;min-height:min(100vh,900px);overflow:hidden;background:var(--soil)}
+.gx-moment>img{position:absolute;inset:0}
+.gx-moment::after{content:"";position:absolute;inset:0;background:linear-gradient(rgb(11 42 37 / 0) 30%,rgb(8 26 24 / .86))}
+.gx-moment-txt{position:relative;z-index:1;width:100%;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px clamp(28px,6vw,96px);align-items:end;padding:120px max(4vw,18px,(100% - 1280px)/2) clamp(44px,7vw,92px)}
+.gx-moment h2{font-size:clamp(46px,6.4vw,96px);line-height:.98}.gx-moment h2 span{display:block}
+.gx-moment p{font-size:18px;max-width:54ch}.gx-moment p+p{margin-top:16px}
+@media(max-width:820px){.gx-moment-txt{grid-template-columns:minmax(0,1fr)}.gx-moment>img{object-position:38% 50%}.gx-moment::after{background:linear-gradient(rgb(11 42 37 / .05),rgb(8 26 24 / .62) 44%,rgb(8 26 24 / .92))}.gx-moment p{font-size:17px}}
+
+/* hear about it first */
+.gx-hear{background:var(--bark);color:var(--soil);padding:clamp(60px,8vw,120px) max(4vw,18px)}
+.gx-hear .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(34px,7vw,110px);align-items:start}
+.gx-hear h2{color:var(--soil);margin-bottom:18px}.gx-hear p{max-width:46ch}.gx-hear p+p{margin-top:16px}
+.gx-hear :focus-visible{outline-color:var(--soil)}
+.gx-hear form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 20px}
+.gx-hear form>label{display:grid;gap:6px;font-size:15px;font-weight:600}.gx-hear form>:not(label){grid-column:1/-1}
+.gx-hear input:not([type=checkbox]){background:none;border:0;border-bottom:1px solid var(--soil);border-radius:0;padding-inline:0;color:var(--soil)}
+#g-ideas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px}
+#g-ideas label{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}#g-ideas input{accent-color:var(--forest)}
+.gx-send{justify-self:start;background:var(--forest);color:var(--paper)}.gx-send:hover{background:var(--moss)}
+.gx-hear .gx-note{font-size:15px;max-width:none;margin:0}.gx-hear .gx-msg{margin:0;max-width:none}.gx-msg:empty{display:none}
+@media(max-width:820px){.gx-hear .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.gx-hear form,#g-ideas{grid-template-columns:minmax(0,1fr)}.gx-send{width:100%}}
+.gx .skyline{background:var(--bark)}.gx #footer{position:relative;margin-top:-1px;background:linear-gradient(var(--bark) 60px,var(--deodar) 60px)}
+
+/* homepage section */
+.gx-teaser{background:var(--forest);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.42fr)}
+.gx-teaser-pic{position:relative;min-height:clamp(440px,46vw,640px);overflow:hidden}.gx-teaser-pic img{position:absolute;inset:0}
+.gx-teaser-txt{display:grid;gap:20px;align-content:center;justify-items:start;padding:clamp(48px,6vw,96px) max(4vw,18px,(100vw - 1280px)/2) clamp(48px,6vw,96px) clamp(28px,5vw,84px)}
+.gx-teaser .serif{font-size:clamp(27px,2.6vw,37px);line-height:1.16;color:var(--bark);max-width:22em}
+.gx-teaser p:not(.serif){max-width:54ch}
+@media(max-width:820px){.gx-teaser{grid-template-columns:minmax(0,1fr)}.gx-teaser-pic{min-height:320px}.gx-teaser-txt{padding:40px max(4vw,18px) 56px}}
