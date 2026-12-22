@@ -1,4 +1,4 @@
-import { $, esc, inr, pic, plural, clip, playClips, LIKES, LEVELS } from './common.js?v=11';
+import { $, esc, inr, pic, plural, priceFor, clip, playClips, LIKES, LEVELS } from './common.js?v=12';
 
 // Pick a place, a style and the days, then a plan. `send` hands the choice to the enquiry form.
 export function planner(c, s, send) {
@@ -12,8 +12,7 @@ export function planner(c, s, send) {
   const guided = p => p.includes.some(x => /\bguide\b/i.test(x));
   const press = (k, v, label, on) => `<button type="button" data-k="${k}" data-v="${esc(v)}" aria-pressed="${on}">${label}</button>`;
   const length = n => plural(n, 'day');
-  root.innerHTML = `<fieldset class="ask1"><legend>Where are you going?</legend><div class="places">${places.map(d =>
-      `<button type="button" data-k="place" data-v="${esc(d.slug)}"><span class="pic">${pic(d)}</span><strong>${esc(d.name)}</strong><span>${esc(d.tagline)}</span></button>`).join('')}</div></fieldset>
+  root.innerHTML = `<fieldset class="ask1"><legend>Where are you going?</legend><div class="chips places">${places.map(d => press('place', d.slug, esc(d.name), false)).join('')}</div></fieldset>
     <div class="asks"><fieldset><legend>What suits you?</legend><div class="chips" id="p-like"></div></fieldset>
     <fieldset><legend>How long?</legend><div class="chips" id="p-days"></div></fieldset></div>
     <p class="soft" id="p-count" role="status"></p><div class="plans" id="p-list"></div><div id="p-detail" tabindex="-1"></div>`;
@@ -66,11 +65,11 @@ export function planner(c, s, send) {
     if (!gift) $('p-g').onchange = e => { st.guide = e.target.checked; money(p); $('p-g').focus(); };
     const guide = !gift && st.guide;
     const picked = extrasOf(p).filter(x => st.extras.includes(x.slug)), more = picked.reduce((n, x) => n + (x.price || 0) * (x.price_unit === 'group' ? 1 : st.people), 0);
-    const ask = picked.filter(x => x.price == null).map(x => esc(x.name)).join(', ');
+    const g = priceFor(p, st.people), ask = picked.filter(x => x.price == null).map(x => esc(x.name)).join(', ');
     const sum = (more ? `<p>Extras for ${plural(st.people, 'person', 'people')}: from <b>${inr(more)}</b></p>` : '') + (ask ? `<p>We'll add the price of: ${ask}</p>` : '');
-    if (p.price == null) { $('p-price').innerHTML = `${sum}<p>We'll send you the full price before you decide.</p>`; return; }
-    const known = !guide || s.guide_price != null, total = p.price * st.people + (guide && known ? s.guide_price * 1 : 0) + more;
-    $('p-price').innerHTML = `<p>${inr(p.price)} × ${plural(st.people, 'person', 'people')}${guide ? (known ? ` + ${inr(s.guide_price)} guide` : ' + guide') : ''}</p>${sum}<strong>${inr(total)}</strong><p class="small">Estimate before GST. Your quote has the final price.</p>`;
+    if (!g) { $('p-price').innerHTML = `${sum}<p>We'll send you the full price before you decide.</p>`; return; }
+    const known = !guide || s.guide_price != null, total = g.price * st.people + (guide && known ? s.guide_price * 1 : 0) + more;
+    $('p-price').innerHTML = `${g.note ? `<p>${esc(g.note)}.</p>` : ''}<p>${inr(g.price)} × ${plural(st.people, 'person', 'people')}${guide ? (known ? ` + ${inr(s.guide_price)} guide` : ' + guide') : ''}</p>${sum}<strong>${inr(total)}</strong><p class="small">Estimate before GST. Your quote has the final price.</p>`;
   }
 
   // A solo traveller starts at one person, everyone else at two.
@@ -89,9 +88,10 @@ export function planner(c, s, send) {
     else (root.querySelector(`[data-k="${k}"][data-v="${CSS.escape(v ?? '')}"]`) || root.querySelector('#p-like button')).focus({ preventScroll: true });
   };
   draw();
-  const open = slug => {
+  const open = (slug, people) => {
     const p = c.plans.find(x => x.slug === slug);
     if (!p) return;
+    if (people) st.people = people;
     Object.assign(st, { place: p.destination_slug, like: '', days: 0, plan: slug, guide: null, extras: [] });
     draw();
     $('p-detail').focus({ preventScroll: true }); $('p-detail').scrollIntoView({ block: 'start' });

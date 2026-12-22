@@ -1,7 +1,8 @@
-import { names, $, esc, inr, pic, priceText, tripUrl, safeUrl, plural, WHO, TAGS, LEVELS, loadContent, getUser, shell, footer, enquiryForm, isClip, clip, playClips } from './common.js?v=11';
-import { horizon, ridges } from './peaks.js?v=11';
-import { planner, planName } from './plan.js?v=11';
-import { builder } from './build.js?v=11';
+import { names, $, esc, inr, pic, priceText, tripUrl, safeUrl, plural, WHO, TAGS, loadContent, getUser, shell, footer, enquiryForm, isClip, clip, playClips } from './common.js?v=12';
+import { horizon, ridges } from './peaks.js?v=12';
+import { planner, planName } from './plan.js?v=12';
+import { builder } from './build.js?v=12';
+import { packages, yatra } from './package.js?v=12';
 
 // On the homepage itself, menu links scroll instead of loading the page again.
 const nav = user => { shell(user); here($('nav')); paint(); };
@@ -65,16 +66,17 @@ $('step-quote').innerHTML = `<strong>Your quote</strong><dl>${[['Dates', 'The on
 // solo travellers
 $('solo-clip').innerHTML = clip('img/clip-stream-bridge.mp4', 'Walking across a mountain stream with a dog');
 playClips($('solo-clip'));
-const joins = c.trips.filter(t => t.audience.includes('solo') && t.tags.includes('group'));
+const joins = c.trips.filter(t => t.bookable !== false && t.audience.includes('solo') && t.tags.includes('group'));
 $('solo-title').hidden = !joins.length;
 $('solo-trips').innerHTML = joins.map(t => `<li><a href="${tripUrl(t)}"><strong>${esc(t.name)}</strong><span>${plural(t.nights, 'night')}</span><span class="price">${priceText(t)}</span></a></li>`).join('');
 
-// trips
+// trips. The yatras have a section of their own.
+const longer = c.trips.filter(t => !t.tags.includes('yatra'));
 const st = { tag: '' };
-const used = new Set(c.trips.flatMap(t => t.tags));
+const used = new Set(longer.flatMap(t => t.tags));
 $('chips').innerHTML = [['', 'All'], ...Object.entries(TAGS).filter(([k]) => used.has(k))].map(([k, v]) => `<button data-k="${k}">${v}</button>`).join('');
 function list() {
-  const trips = c.trips.filter(t => !st.tag || t.tags.includes(st.tag));
+  const trips = longer.filter(t => !st.tag || t.tags.includes(st.tag));
   $('trip-grid').innerHTML = trips.map((t, i) => `<a class="trip${!i && trips.length % 3 === 1 && trips.length > 1 ? ' wide' : ''}" href="${tripUrl(t)}"><div class="pic">${pic(t)}</div>
     <div><h3>${esc(t.name)}</h3><p class="soft">${plural(t.nights, 'night')}${t.start_city ? ' from ' + esc(t.start_city) : ''}</p><p class="soft">${esc(t.dates)}</p><p class="price">${priceText(t)}</p></div></a>`).join('')
     + `<a class="trip own${trips.length % 3 ? '' : ' across'}" href="#enquire" data-item="Custom trip"><h3>${trips.length ? 'Want something else?' : 'No trip matches that yet'}</h3><p>Tell us the place, the dates and your budget. We'll plan a trip around you.</p><span class="btn line">Ask for a custom trip</span></a>`;
@@ -91,17 +93,14 @@ $('ride-grid').innerHTML = [
   ['Hotels and homestays', 'From village homes to hotels, to suit your budget.', 'mountain-homestay', 'Ask for a room']
 ].map(([t, p, img, ask]) => `<a href="#enquire" data-item="Custom trip" data-note="I need: ${t}"><span class="pic"><img src="img/${img}.jpg" alt="" loading="lazy"></span><strong>${t}</strong><span class="soft">${p}</span><span class="go">${ask}</span></a>`).join('');
 
-// Experiences: the film night, then every evening with a photo, then the long journeys. Visitors swipe or use the names.
+// Featured experiences: the film night, then the ones ticked in admin. Visitors swipe or use the names.
 const cost = x => x.price == null ? esc(x.price_note || 'Price on request') : `From <b>${inr(x.price)}</b>${x.price_unit === 'group' ? ' per group' : ' each'}`;
-const isNight = x => x.tags.includes('night') || /night|evening/i.test(x.name + x.duration);
-const evenings = c.experiences.filter(x => isNight(x) && !x.tags.includes('yatra') && x.slug !== 'cinema-under-the-stars');
+const featured = c.experiences.filter(x => x.featured && x.slug !== 'cinema-under-the-stars');
 const view = x => `<div class="view">${isClip(x.image_url) ? clip(x.image_url, x.name) : pic(x)}</div>`;
-$('deck').insertAdjacentHTML('beforeend', evenings.filter(x => safeUrl(x.image_url)).map(x => `<article class="scene" data-name="${esc(x.name)}">${view(x)}<div class="txt"><h3>${esc(x.name)}</h3>${x.summary ? `<p>${esc(x.summary)}</p>` : ''}
-    <dl class="tiers"><div><dt>Where</dt><dd>${esc(x.place)}</dd></div><div><dt>How long</dt><dd>${esc(x.duration)}</dd></div><div><dt>Price</dt><dd>${cost(x)}</dd></div></dl><a class="btn gold" href="#enquire" data-item="${esc(x.name)}">Ask about this</a></div></article>`).join('')
-  + c.trips.filter(t => t.nights >= 5).map(t => `<article class="scene" data-name="${esc(t.name)}">${view(t)}<div class="txt"><h3>${esc(t.name)}</h3><p>${esc(t.summary)}</p>
-    <dl class="tiers"><div><dt>How long</dt><dd>${plural(t.nights, 'night')}</dd></div><div><dt>When</dt><dd>${esc(t.dates.split(',')[0])}</dd></div><div><dt>Price</dt><dd>${priceText(t)}</dd></div></dl><a class="btn gold" href="${tripUrl(t)}">See the full plan</a></div></article>`).join(''));
+$('deck').insertAdjacentHTML('beforeend', featured.filter(x => safeUrl(x.image_url)).map(x => `<article class="scene" data-name="${esc(x.name)}">${view(x)}<div class="txt"><h3>${esc(x.name)}</h3>${x.summary ? `<p>${esc(x.summary)}</p>` : ''}
+    <dl class="tiers"><div><dt>Where</dt><dd>${esc(x.place)}</dd></div><div><dt>How long</dt><dd>${esc(x.duration)}</dd></div><div><dt>Price</dt><dd>${cost(x)}</dd></div></dl><a class="btn gold" href="#enquire" data-item="${esc(x.name)}">Ask about this</a></div></article>`).join(''));
 playClips($('deck'));
-$('night-more').innerHTML = evenings.filter(x => !safeUrl(x.image_url)).map(x => `<li><a href="#enquire" data-item="${esc(x.name)}"><strong>${esc(x.name)}</strong><span>${esc(x.summary || x.place)}</span><span class="price">${cost(x)}</span></a></li>`).join('');
+$('night-more').innerHTML = featured.filter(x => !safeUrl(x.image_url)).map(x => `<li><a href="#enquire" data-item="${esc(x.name)}"><strong>${esc(x.name)}</strong><span>${esc(x.summary || x.place)}</span><span class="price">${cost(x)}</span></a></li>`).join('');
 const deck = $('deck'), scenes = [...deck.children];
 let at = 0;
 $('deck-tabs').innerHTML = scenes.map((x, i) => `<button type="button" data-i="${i}">${esc(x.dataset.name)}</button>`).join('');
@@ -129,8 +128,8 @@ playClips($('clips'));
 $('gal').innerHTML = c.gallery.filter(g => !isClip(g.image_url)).map(g => `<figure class="${esc(g.shape)}">${pic(g)}<figcaption>${esc(g.caption)}</figcaption></figure>`).join('');
 list();
 enquiryForm($('enquiry'), { items: [...(c.plans || []).filter(p => p.bookable !== false).map(planName), ...[...c.trips, ...c.experiences].map(x => x.name)], settings: s, user });
-const send = ({ item, people, party, note }) => {
-  $('e-item').value = item;
+const send = ({ item, plan, people, party, note }) => {
+  $('e-item').value = plan ? planName(plan) : item;
   $('e-count').value = people;
   if (party || (people > 1 && $('e-party').value === WHO.solo)) $('e-party').value = WHO[party || 'friends'];
   // Choosing again replaces the last plan and keeps anything the visitor typed.
@@ -139,21 +138,22 @@ const send = ({ item, people, party, note }) => {
 };
 const plans = planner(c, s, send);
 
-// Kasol and Tosh come first, then Manali. Each has its own picks and its own "make your own trip".
-const lv = p => (LEVELS[p.level] || LEVELS.easy)[0].toLowerCase();
-for (const [box, slug] of [['kasol', 'kasol-tosh'], ['manali', 'manali']]) {
-  const d = c.destinations.find(x => x.slug === slug), el = $(box), at = k => el.querySelector(`[data-${k}]`);
+// Tosh from Kasol comes first, then the whole valley, then Manali. The packages are the plans ticked as "our pick" in admin.
+for (const [box, slug] of [['kasol', 'kasol-tosh'], ['valley', 'kasol-tosh'], ['manali', 'manali']]) {
+  const d = c.destinations.find(x => x.slug === slug), el = $(box);
   if (!d) { el.hidden = true; continue; }
-  at('about').textContent = d.about || d.tagline;
-  const picks = (c.plans || []).filter(p => p.destination_slug === slug && p.pick).sort((a, b) => b.days - a.days || a.sort - b.sort);
-  at('picks').innerHTML = (box === 'kasol' ? picks.slice(0, 5) : [...picks].sort((a, b) => a.sort - b.sort)).map(p => box === 'kasol'
-    ? `<a href="#plan" data-open="${esc(p.slug)}">${pic(p)}<span><strong>${esc(p.name)}</strong><span>${plural(p.days, 'day')}, ${lv(p)}</span></span></a>`
-    : `<li><a href="#plan" data-open="${esc(p.slug)}"><strong>${esc(p.name)}</strong><span class="soft">${esc(p.summary)}</span><b>${plural(p.days, 'day')}</b></a></li>`).join('');
-  const adds = c.experiences.filter(x => x.destination_slug === slug && !isNight(x));
-  at('adds').innerHTML = adds.length ? `<b>Add to your trip:</b> ${adds.map(x => `${esc(x.name)} (${x.price == null ? 'price on request' : 'from ' + inr(x.price)})`).join(', ')}` : '';
-  if (d.activities?.length) builder(at('build'), d, send);
+  const about = el.querySelector('[data-about]');
+  if (about) about.textContent = d.about || d.tagline;
+  // In Parvati Valley, plans of up to two days are the main trip and longer ones are the bigger trip.
+  const fits = p => box === 'manali' || (box === 'kasol') === p.days < 3;
+  packages(el.querySelector('[data-pack]'), {
+    plans: (c.plans || []).filter(p => p.destination_slug === slug && p.pick && p.bookable !== false && fits(p)).sort((a, b) => a.days - b.days || a.sort - b.sort),
+    photo: box !== 'manali', places: box === 'valley', own: box === 'manali' && d.activities?.length ? root => builder(root, d, send) : null, send, open: (s, n) => plans?.open(s, n)
+  });
 }
-document.addEventListener('click', e => { const a = e.target.closest('[data-open]'); if (a && plans) { e.preventDefault(); plans.open(a.dataset.open); } });
+const yatras = c.trips.filter(t => t.tags.includes('yatra'));
+$('yatras').hidden = !yatras.length;
+yatras.forEach(t => { const el = document.createElement('article'); $('yatra-grid').append(el); yatra(el, t, { url: tripUrl(t), send }); });
 $('solo-plans').onclick = () => plans?.solo();
 footer(s, { places: names(c.destinations) });
 here($('footer'));

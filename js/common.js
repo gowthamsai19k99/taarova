@@ -1,6 +1,6 @@
-import { SUPABASE_URL, SUPABASE_KEY } from './config.js?v=11';
-import { drawing, skyline } from './peaks.js?v=11';
-import { chat } from './chat.js?v=11';
+import { SUPABASE_URL, SUPABASE_KEY } from './config.js?v=12';
+import { drawing, skyline } from './peaks.js?v=12';
+import { chat } from './chat.js?v=12';
 
 export const sb = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
 // Trips and photos load through a client with no login, so a slow login check can never hold up the page.
@@ -44,7 +44,10 @@ export const pic = (x, eager) => {
   if (isClip(u)) return `<video src="${esc(u)}"${still(u)} muted playsinline aria-label="${esc(x.name || x.caption)}"></video>`;
   return u ? `<img src="${esc(u)}" alt="${esc(x.name || x.caption)}"${eager ? '' : ' loading="lazy"'}>` : drawing(x.slug);
 };
-export const priceText = t => t.price == null ? 'Price on request' : `From <b>${inr(t.price)}</b> per ${esc(t.price_unit)}`;
+export const priceText = t => t.bookable === false ? '<b class="soon">Opens in season</b>' : t.price == null ? 'Price on request' : `From <b>${inr(t.price)}</b> per ${esc(t.price_unit)}`;
+// The price for a group: the line with the highest number of people that this group reaches.
+export const priceFor = (x, n) => [...(x.group_prices || [])].sort((a, b) => b.people - a.people).find(g => n >= g.people) || (x.price == null || (x.price_unit && x.price_unit !== 'person') ? null : { price: x.price, note: '' });
+export const stepper = n => `<div class="count"><span>How many people?</span><button type="button" data-n="-1" aria-label="One person fewer">−</button><output>${n}</output><button type="button" data-n="1" aria-label="One person more">+</button></div>`;
 export const plural = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`;
 export const names = list => (list || []).map(x => x.name);
 export const tripUrl = t => `trip.html?trip=${encodeURIComponent(t.slug)}#${encodeURIComponent(t.slug)}`;
@@ -82,8 +85,8 @@ const logo = (file) => `<img src="img/${file}.svg" width="156" height="30" alt="
 export function shell(user) {
   $('nav').innerHTML = `<a class="logo" href="index.html">${logo('logo')}</a>
     <div class="menu" id="menu">
-      <a href="index.html#kasol">Kasol and Tosh</a><a href="index.html#manali">Manali</a><a href="index.html#plan">Itineraries</a>
-      <a href="index.html#experiences">Experiences</a><a href="index.html#solo">Solo</a><a href="index.html#gallery">Photos</a><a href="index.html#ride">Cars and stays</a>
+      <a href="index.html#kasol">Kasol and Tosh</a><a href="index.html#manali">Manali</a><a href="index.html#yatras">Yatras</a>
+      <a href="index.html#experiences">Experiences</a><a href="index.html#plan">Day plans</a><a href="index.html#solo">Solo</a><a href="index.html#gallery">Photos</a><a href="index.html#ride">Cars and stays</a>
     </div>
     <a class="login" href="account.html">${user ? 'My trips' : 'Log in'}</a>
     <a class="btn red plan" href="index.html#kasol">Plan my trip</a>
