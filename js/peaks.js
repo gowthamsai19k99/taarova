@@ -40,14 +40,6 @@ function range(points, r, base, paper) {
 }
 const pen = 'fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round"';
 
-// The long line under the headline: flat ground on the left, rising to the main summit on the right.
-export function horizon() {
-  const r = random(23);
-  return `<svg viewBox="0 0 1000 400" ${pen} aria-hidden="true">
-    ${range([[330, 380], [430, 322], [476, 336], [560, 232, .7], [606, 268], [648, 246], [720, 330], [800, 360]], r, 392, '#fff')}
-    ${range([[0, 384], [180, 381], [330, 384], [440, 374], [520, 344], [580, 306], [622, 318], [700, 176], [724, 186], [786, 44, .96], [812, 92], [834, 88], [884, 196], [912, 184, .72], [960, 262], [1000, 292]], r, 396, '#fff')}</svg>`;
-}
-
 // Stands in where a photo is still missing. The name picks the mountain, so each place keeps its own.
 const VIEWS = [
   [[[-10, 270], [70, 214], [120, 236], [190, 168, .6], [260, 250], [410, 282]], [[-10, 296], [60, 280], [130, 226], [166, 234], [246, 122, .95], [272, 154], [300, 150], [350, 234], [410, 262]]],

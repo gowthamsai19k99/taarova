@@ -1,6 +1,6 @@
-import { names, $, esc, inr, pic, priceText, tripUrl, plural, loadContent, getUser, shell, footer, enquiryForm, spy } from './common.js?v=16';
-import { upcoming, isOpen, batches, wire, register, span, booked } from './groups.js?v=16';
-import { planName } from './plan.js?v=16';
+import { names, $, esc, inr, pic, priceText, tripUrl, plural, loadContent, getUser, shell, footer, enquiryForm, spy } from './common.js?v=17';
+import { upcoming, isOpen, batches, wire, register, span, booked } from './groups.js?v=17';
+import { planName } from './plan.js?v=17';
 
 shell(null);
 const [c, user] = await Promise.all([loadContent(), getUser()]);

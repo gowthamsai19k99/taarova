@@ -1,4 +1,4 @@
-import { sb, names, $, esc, pic, loadContent, getUser, shell, footer, longDay, postCard } from './common.js?v=16';
+import { sb, names, $, esc, pic, loadContent, getUser, shell, footer, longDay, postCard } from './common.js?v=17';
 
 shell(null);
 const [c, user] = await Promise.all([loadContent(), getUser()]);
@@ -32,7 +32,7 @@ if (slug) {
     $('main').innerHTML = `<article class="band post"><div class="wrap prose">${post.published ? '' : '<p class="draft">Draft. Only admins can see this. Tick "Show on the website" in Admin to publish it.</p>'}
       <h1>${esc(post.name)}</h1><p class="big">${esc(post.summary)}</p><p class="small">${esc(longDay(post.published_on))}</p></div>
       <div class="wrap post-pic">${pic(post, true)}</div><div class="wrap prose">${render(post.body)}</div></article>
-      <section class="band sky"><div class="wrap"><div class="head"><h2>Plan your trip</h2><p>Tell us where and when, and we send you dates and a quote.</p></div><a class="btn gold" href="index.html#kasol">Choose a trip</a></div></section>
+      <section class="band sky"><div class="wrap"><div class="head"><h2>Plan your trip</h2><p>Tell us where and when, and we send you dates and a quote.</p></div><a class="btn gold" href="index.html#trips">Choose a trip</a></div></section>
       ${more.length ? `<section class="band"><div class="wrap"><div class="head"><h2>Read next</h2></div><div class="row three">${more.map(postCard).join('')}</div></div></section>` : ''}`;
   }
 } else {

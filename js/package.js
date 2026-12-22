@@ -1,4 +1,4 @@
-import { esc, inr, pic, plural, priceFor, stepper } from './common.js?v=16';
+import { esc, inr, pic, plural, priceFor, stepper } from './common.js?v=17';
 
 const lines = a => a.map(x => `<li>${esc(x)}</li>`).join('');
 
@@ -35,49 +35,55 @@ export const guideCost = (rate, days) => rate == null ? null : rate * days;
 
 // `from` is the city we can bring people from: { city, pickup, drop, bus, cab, cabFrom, seats }. Its prices are for the way there and back.
 export function packages(root, { plans, photo, own, places, free = 8, guide = null, from, send, open }) {
-  const st = { slug: (plans.find(p => p.group_prices?.length) || plans[0])?.slug, people: 2, own: false, guide: false, far: false, cab: false, on: [], say: '' };
+  const st = { slug: (plans.find(p => p.days === 2 && p.group_prices?.length) || plans.find(p => p.group_prices?.length) || plans[0])?.slug, people: 2, own: false, guide: false, far: false, cab: false, on: [], say: '' };
   const byCab = () => st.far && st.cab && st.people >= from.cabFrom;
   const travel = () => !st.far ? 0 : byCab() ? (from.cab == null ? null : from.cab * Math.ceil(st.people / from.seats)) : from.bus == null ? null : from.bus * st.people;
   const ride = () => `${byCab() ? 'private cab' : 'bus'} from ${from.city} and back`;
   const now = () => plans.find(x => x.slug === st.slug);
-  if (places && plans.length) st.on = usual(now().days);
+  // Short trips follow the plan as written. From 3 days the visitor can also choose the places.
+  const roam = p => places && p.days > 2;
+  if (roam(now() || {})) st.on = usual(now().days);
   // The planner knows only the plan as written, so its link hides once the places change.
-  const asWritten = p => !places || usual(p.days).join() === Object.keys(PLACES).filter(k => st.on.includes(k)).join();
-  root.innerHTML = `<div class="chips pack-days" role="group" aria-label="How many days">${[...new Set(plans.map(p => p.days))].map(d => `<button type="button" data-day="${d}">${length(d)}</button>`).join('')}${own ? '<button type="button" data-own>Make your own</button>' : ''}</div><div class="pack-pick" role="group" aria-label="Choose a trip"></div><div class="pack${photo ? '' : ' plain'}"></div><div class="pack-own" hidden></div>`;
-  const box = root.querySelector('.pack'), choose = root.querySelector('.pack-pick'), mine = root.querySelector('.pack-own');
+  const asWritten = p => !roam(p) || usual(p.days).join() === Object.keys(PLACES).filter(k => st.on.includes(k)).join();
+  root.innerHTML = `<div class="screen-card"><div class="pack-top"><div class="chips pack-days" role="group" aria-label="How many days">${[...new Set(plans.map(p => p.days))].map(d => `<button type="button" data-day="${d}">${plural(d, 'day')}</button>`).join('')}${own ? '<button type="button" data-own>Make your own</button>' : ''}</div>
+    ${stepper(st.people)}<div class="pack-price" role="status"></div><a class="btn gold" href="#enquire" data-ask>Ask for this trip</a></div>
+    <div class="pack-pick" role="group" aria-label="Choose a trip"></div><div class="pack${photo ? '' : ' plain'}"></div><div class="pack-own" hidden></div></div>`;
+  const box = root.querySelector('.pack'), choose = root.querySelector('.pack-pick'), mine = root.querySelector('.pack-own'), top = root.querySelector('.pack-top');
   own?.(mine);
   let shown = {};
   function price(p) {
     const g = priceFor(p, st.people), n = plural(st.people, 'person', 'people');
-    box.querySelector('output').textContent = st.people;
+    top.querySelector('output').textContent = st.people;
     const gift = st.people >= free, paid = p.days - (gift ? 1 : 0), extra = st.guide && paid ? guideCost(guide, paid) : 0, far = travel();
     const total = g && g.price * st.people + (extra || 0) + (far || 0);
     const rows = [...(g && (extra || far) ? [['Trip', `${inr(g.price)} each`]] : []), ...(extra ? [[`Guide, ${plural(paid, gift ? 'extra day' : 'day')}`, `${inr(extra)} per group`]] : []), ...(far ? [[byCab() ? 'Cab from ' + esc(from.city) : 'Bus from ' + esc(from.city), byCab() ? `${inr(far)} per group` : `${inr(from.bus)} each`]] : [])];
     const later = [...(extra === null ? ['the guide'] : []), ...(far === null ? ['the ' + esc(ride())] : [])].join(' and ');
     shown = { each: total && Math.ceil(total / st.people), total, later: later.replace(/&amp;/g, '&') };
-    box.querySelector('.pack-price').innerHTML = (g ? `<strong>${inr(Math.ceil(total / st.people))}</strong><span>each. <b>${inr(total)}</b> for ${n}, before GST.${!asWritten(p) ? ' Changing the places can change the price.' : ''}</span>` : `<span>We'll send you the full price for <b>${n}</b> on WhatsApp before you decide.</span>`)
-      + (rows.length ? `<dl>${rows.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>` : '') + (g && later ? `<span class="plus">This doesn't include ${later}. We add that price to your quote.</span>` : '');
+    top.querySelector('.pack-price').innerHTML = g ? `<strong>${inr(Math.ceil(total / st.people))}</strong><span>each. <b>${inr(total)}</b> for ${n}, before GST.${!asWritten(p) ? ' Changing the places can change the price.' : ''}</span>` : `<span>We'll send you the full price for <b>${n}</b> on WhatsApp before you decide.</span>`;
+    box.querySelector('.pack-rows').innerHTML = (rows.length ? `<dl>${rows.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>` : '') + (g && later ? `<span class="plus">This doesn't include ${later}. We add that price to your quote.</span>` : '');
     if (from) {
       const chip = (k, v, l, on) => `<button type="button" data-${k}="${v}" aria-pressed="${on}">${l}</button>`;
       box.querySelector('.pack-from').innerHTML = `<h4>Where do you start?</h4><div class="chips" role="group" aria-label="Where you start">${chip('far', '', 'Kasol', !st.far)}${chip('far', '1', `${esc(from.city)} to ${esc(from.city)}`, st.far)}</div>${st.far ? (st.people >= from.cabFrom ? `<div class="chips" role="group" aria-label="How you travel">${chip('cab', '', 'Bus', !st.cab)}${chip('cab', '1', 'Private cab', st.cab)}</div>` : '') + `<p class="small">${byCab() ? 'We arrange the cab' : 'We book your bus seats'} both ways. Add a night on the road each way.${from.pickup ? `<br><b>Pickup:</b> ${esc(from.pickup)}` : ''}${from.drop ? `<br><b>Drop:</b> ${esc(from.drop)}` : ''}${st.people < from.cabFrom ? '<br>' : ''}${st.people < from.cabFrom ? ` From ${from.cabFrom} people you can also choose a private cab.` : ''}</p>` : ''}`;
     }
     box.querySelector('.pack-local').innerHTML = !paid ? `<p><b>A local guide is free</b> for groups of ${free} or more.</p>`
       : `<div class="chips" role="group" aria-label="Local guide">${[['', gift ? 'Guide for one day' : 'Without a guide'], ['1', gift ? 'Guide every day' : 'With a guide']].map(([v, l]) => `<button type="button" data-guide="${v}" aria-pressed="${st.guide === !!v}">${l}</button>`).join('')}</div><p class="small">${gift ? `Your group gets a guide free for one day. ${guide == null ? 'Extra days cost more.' : `Each extra day is ${inr(guide)} for the whole group.`}` : `${guide == null ? 'A guide costs extra.' : `A guide is ${inr(guide)} a day for your whole group.`} ${p.days > 1 ? 'One day is free' : 'Free'} from ${free} people.`}</p>`;
-    box.querySelector('.pack-in').innerHTML = lines([...(st.far ? [byCab() ? `Private cab from ${from.city} and back` : `Bus seats from ${from.city} and back`] : []), ...(g?.note ? [g.note] : []), ...(places && p.days === 5 && !st.on.includes('camp') ? p.includes.filter(x => !/tent|room/i.test(x)).concat('Four nights in a room, booked by us') : places && st.on.includes('camp') && p.days < 5 ? p.includes.concat('Tent, sleeping bag and mat for the camp night') : p.includes)]);
+    box.querySelector('.pack-in').innerHTML = lines([...(st.far ? [byCab() ? `Private cab from ${from.city} and back` : `Bus seats from ${from.city} and back`] : []), ...(g?.note ? [g.note] : []), ...(roam(p) && p.days === 5 && !st.on.includes('camp') ? p.includes.filter(x => !/tent|room/i.test(x)).concat('Four nights in a room, booked by us') : roam(p) && st.on.includes('camp') && p.days < 5 ? p.includes.concat('Tent, sleeping bag and mat for the camp night') : p.includes)]);
   }
   function draw() {
     const same = st.own ? [] : plans.filter(x => x.days === now().days);
     root.querySelectorAll('[data-day]').forEach(b => b.setAttribute('aria-pressed', !st.own && +b.dataset.day === now().days));
     choose.innerHTML = same.length > 1 ? same.map(x => `<button type="button" class="planc" data-p="${esc(x.slug)}" aria-pressed="${x.slug === st.slug}"><span class="pic">${pic(x)}</span><span class="body"><strong>${esc(x.name)}</strong><span class="soft">${esc(x.walk)}</span></span></button>`).join('') : '';
     root.querySelector('[data-own]')?.setAttribute('aria-pressed', st.own);
-    box.hidden = st.own; mine.hidden = !st.own;
+    box.hidden = st.own; mine.hidden = !st.own; top.classList.toggle('just-days', st.own);
     if (st.own) return;
-    const p = now(), plan = places ? route(st.on, p.days).steps : p.steps;
-    box.innerHTML = `${photo ? `<div class="pack-pic">${pic(p)}</div>` : ''}<div><h3>${esc(p.name)}</h3><p class="soft">${esc(p.summary)}</p>
-      ${places ? `<fieldset class="pack-places"><legend>Choose your places</legend><div class="chips">${Object.entries(PLACES).map(([k, l]) => `<button type="button" data-place="${k}" aria-pressed="${st.on.includes(k)}">${l}</button>`).join('')}</div><p class="small" role="status">${esc(st.say)}</p></fieldset>` : ''}
-      <ol class="days">${plan.map(x => `<li><h4>${esc(x.title)}</h4><p class="soft">${esc(x.text)}</p></li>`).join('')}</ol>${p.itinerary?.length && asWritten(p) ? `<a class="more" href="trip.html?plan=${encodeURIComponent(p.slug)}">View the full itinerary</a>` : ''}</div>
-      <aside class="pack-box">${stepper(st.people)}${from ? '<div class="pack-guide pack-from"></div>' : ''}<div class="pack-guide pack-local"></div><div class="pack-price" role="status"></div><h4>What's included</h4><ul class="pack-in"></ul>
-      <a class="btn gold" href="#enquire" data-ask>Ask for this package</a>${asWritten(p) ? '<a class="more" href="#plan" data-add>Add a bonfire or other extras</a>' : ''}</aside>`;
+    const p = now(), plan = roam(p) ? route(st.on, p.days).steps : p.steps;
+    // Each day is one short line that opens to show the hours.
+    const hours = x => asWritten(p) ? (p.itinerary || []).filter(i => i.title.startsWith(x.title + ', ')) : [];
+    const day = x => p.days === 1 ? `<h4>${esc(x.title)}</h4><p class="soft">${esc(x.text)}</p>` : `<details><summary><b>${esc(x.title)}</b><span>${esc(x.text)}</span></summary>${hours(x).length ? `<dl>${hours(x).map(i => `<div><dt>${esc(i.title.slice(x.title.length + 2))}</dt><dd>${esc(i.text)}</dd></div>`).join('')}</dl>` : ''}</details>`;
+    box.innerHTML = `${photo ? `<div class="pack-pic">${pic(p)}</div>` : ''}<div><h3>${esc(p.name)}</h3><p class="soft"><b>${length(p.days)}.</b> ${esc(p.summary)}</p>
+      ${roam(p) ? `<fieldset class="pack-places"><legend>Choose your places</legend><div class="chips">${Object.entries(PLACES).map(([k, l]) => `<button type="button" data-place="${k}" aria-pressed="${st.on.includes(k)}">${l}</button>`).join('')}</div><p class="small" role="status">${esc(st.say)}</p></fieldset>` : ''}
+      <ol class="days">${plan.map(x => `<li>${day(x)}</li>`).join('')}</ol>${p.itinerary?.length && asWritten(p) ? `<a class="more" href="trip.html?plan=${encodeURIComponent(p.slug)}">View the full itinerary</a>` : ''}</div>
+      <aside class="pack-box">${from ? '<div class="pack-guide pack-from"></div>' : ''}<div class="pack-guide pack-local"></div><div class="pack-rows"></div><details class="pack-inc"><summary>What's included</summary><ul class="pack-in"></ul></details>${asWritten(p) ? '<a class="more" href="#plan" data-add>Add a bonfire or other extras</a>' : ''}</aside>`;
     price(p);
   }
   // Kutla needs Tosh, and the camp needs Kutla. If the places need more days, the longer trip opens.
@@ -103,7 +109,7 @@ export function packages(root, { plans, photo, own, places, free = 8, guide = nu
     const d = b.dataset;
     if (d.p || d.day) {
       st.slug = d.p || plans.find(x => x.days === +d.day).slug; st.own = false; st.say = '';
-      if (places) st.on = usual(now().days);
+      if (roam(now())) st.on = usual(now().days);
       draw(); root.querySelector(d.p ? `[data-p="${d.p}"]` : `[data-day="${d.day}"]`).focus({ preventScroll: true });
     }
     else if (d.place) { pick(d.place); draw(); root.querySelector(`[data-place="${d.place}"]`).focus({ preventScroll: true }); }
@@ -115,10 +121,11 @@ export function packages(root, { plans, photo, own, places, free = 8, guide = nu
     else if ('add' in d) { e.preventDefault(); open(p.slug, st.people, st.guide); }
     else if ('ask' in d) {
       const g = priceFor(p, st.people);
-      send({ plan: p, people: st.people, party: st.people === 1 ? 'solo' : undefined, note: `My plan: ${length(p.days)}${places ? `. Places: ${Object.keys(PLACES).filter(k => st.on.includes(k)).map(k => PLACES[k]).join(', ')}` : ''}. Guide: ${st.people >= free ? (p.days === 1 ? 'yes, free for our group' : st.guide ? 'every day, one day free' : 'free for one day') : st.guide ? 'yes, please add one' : 'no'}${from ? `. Start: ${st.far ? `${from.city} to ${from.city}, by ${byCab() ? 'private cab' : 'bus'}` : 'Kasol'}` : ''}${g ? `. Price shown: ${inr(shown.each)} each, ${inr(shown.total)} in total${shown.later ? `, without ${shown.later}` : ''}` : ''}` });
+      send({ plan: p, people: st.people, party: st.people === 1 ? 'solo' : undefined, note: `My plan: ${length(p.days)}${roam(p) ? `. Places: ${Object.keys(PLACES).filter(k => st.on.includes(k)).map(k => PLACES[k]).join(', ')}` : ''}. Guide: ${st.people >= free ? (p.days === 1 ? 'yes, free for our group' : st.guide ? 'every day, one day free' : 'free for one day') : st.guide ? 'yes, please add one' : 'no'}${from ? `. Start: ${st.far ? `${from.city} to ${from.city}, by ${byCab() ? 'private cab' : 'bus'}` : 'Kasol'}` : ''}${g ? `. Price shown: ${inr(shown.each)} each, ${inr(shown.total)} in total${shown.later ? `, without ${shown.later}` : ''}` : ''}` });
     }
   });
   if (plans.length) draw(); else root.hidden = true;
+  return { days(n) { const p = plans.find(x => x.days === n); if (!p) return; st.slug = p.slug; st.own = false; if (roam(p)) st.on = usual(n); draw(); } };
 }
 
 // A yatra shows its days and a count of people. Its price appears once it has one and is open.
@@ -126,7 +133,7 @@ export function yatra(root, t, { url, send }) {
   let n = 2;
   const shut = t.bookable === false;
   root.innerHTML = `<div class="yatra-pic">${pic(t)}</div><h3>${esc(t.name)}</h3><p class="yatra-facts">${plural(t.nights + 1, 'day')}${t.start_city ? ' from ' + esc(t.start_city) : ''}${shut ? ' <b class="soon">Opens in season</b>' : ''}</p><p class="soft">${esc(t.summary)}</p>
-    <ol class="yatra-days">${t.itinerary.map(d => `<li>${esc(d.title)}</li>`).join('')}</ol>
+    <details class="pack-inc"><summary>See all ${t.itinerary.length} days</summary><ol class="yatra-days">${t.itinerary.map(d => `<li>${esc(d.title)}</li>`).join('')}</ol></details>
     ${stepper(n)}<p class="yatra-price" role="status"></p><div class="actions"><a class="btn gold" href="#enquire">${shut ? 'Tell me when it opens' : 'Ask for this yatra'}</a><a class="more" href="${url}">Read the full plan</a></div>`;
   const draw = () => {
     const g = shut ? null : priceFor(t, n), who = plural(n, 'person', 'people');
