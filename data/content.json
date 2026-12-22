@@ -1360,7 +1360,7 @@
     "Pick-up by local cab",
     "A room to freshen up and leave your bags",
     "Itinerary and instructions on WhatsApp",
-    "Food, as listed in your quote"
+    "Breakfast and dinner, one of each"
    ],
    "good_to_know": "The last part of the road is rough, and snow or rain can close it.",
    "price": null,
@@ -1375,7 +1375,28 @@
    ],
    "bookable": true,
    "pick": true,
-   "group_prices": [],
+   "group_prices": [
+    {
+     "people": 1,
+     "price": 2050,
+     "note": "Shared cab up to Tosh. You pay for the cab back"
+    },
+    {
+     "people": 2,
+     "price": 2350,
+     "note": "Private cab both ways, and a room to freshen up for every 2 people"
+    },
+    {
+     "people": 4,
+     "price": 1750,
+     "note": "Private cab both ways, and a room to freshen up for every 2 people"
+    },
+    {
+     "people": 8,
+     "price": 1950,
+     "note": "Private cabs both ways, a room to freshen up for every 2 people, and a free local guide"
+    }
+   ],
    "itinerary": [
     {
      "title": "9:00 am",
@@ -1446,7 +1467,7 @@
     "Pick-up and drop at the Kasol bus stand or your room in Kasol",
     "A room to freshen up and leave your bags",
     "Itinerary and instructions on WhatsApp",
-    "Food, as listed in your quote"
+    "Breakfast and dinner, one of each"
    ],
    "good_to_know": "Cover your head and take your shoes off at the gurudwara.",
    "price": null,
@@ -1461,7 +1482,28 @@
    ],
    "bookable": true,
    "pick": true,
-   "group_prices": [],
+   "group_prices": [
+    {
+     "people": 1,
+     "price": 2050,
+     "note": "Shared cab one way. You pay for the cab back"
+    },
+    {
+     "people": 2,
+     "price": 2350,
+     "note": "Private cab both ways, and a room to freshen up for every 2 people"
+    },
+    {
+     "people": 4,
+     "price": 1750,
+     "note": "Private cab both ways, and a room to freshen up for every 2 people"
+    },
+    {
+     "people": 8,
+     "price": 1950,
+     "note": "Private cabs both ways, a room to freshen up for every 2 people, and a free local guide"
+    }
+   ],
    "itinerary": [
     {
      "title": "9:00 am",
@@ -1652,7 +1694,7 @@
     "Pick-up by local cab",
     "Two nights in a room, booked by us",
     "Itinerary and instructions on WhatsApp",
-    "Food, as listed in your quote"
+    "Breakfast and dinner, two of each"
    ],
    "good_to_know": "If snow closes the Tosh road, we stay in Kasol or a nearby village.",
    "price": null,
@@ -1670,7 +1712,28 @@
    ],
    "bookable": true,
    "pick": true,
-   "group_prices": [],
+   "group_prices": [
+    {
+     "people": 1,
+     "price": 3750,
+     "note": "Shared cab up to Tosh. You pay for the cab back"
+    },
+    {
+     "people": 2,
+     "price": 3750,
+     "note": "Private cab both ways, and a room for every 2 people"
+    },
+    {
+     "people": 4,
+     "price": 3150,
+     "note": "Private cab both ways, and a room for every 2 people"
+    },
+    {
+     "people": 8,
+     "price": 3300,
+     "note": "Private cabs both ways, a room for every 2 people, and a free local guide for one day"
+    }
+   ],
    "itinerary": [
     {
      "title": "Day 1",
@@ -1768,7 +1831,7 @@
     "Pick-up by local cab",
     "Three nights in a room, booked by us",
     "Itinerary and instructions on WhatsApp",
-    "Food, as listed in your quote"
+    "Breakfast and dinner, three of each"
    ],
    "good_to_know": "Kutla is a steep walk, best from April to November. Tell us if anyone in your group finds climbing hard.",
    "price": null,
@@ -1786,7 +1849,28 @@
    ],
    "bookable": true,
    "pick": true,
-   "group_prices": [],
+   "group_prices": [
+    {
+     "people": 1,
+     "price": 5100,
+     "note": "Shared cab up to Tosh. You pay for the cab back"
+    },
+    {
+     "people": 2,
+     "price": 4800,
+     "note": "Private cab both ways, and a room for every 2 people"
+    },
+    {
+     "people": 4,
+     "price": 4200,
+     "note": "Private cab both ways, and a room for every 2 people"
+    },
+    {
+     "people": 8,
+     "price": 4350,
+     "note": "Private cabs both ways, a room for every 2 people, and a free local guide for one day"
+    }
+   ],
    "itinerary": [
     {
      "title": "Day 1",
@@ -1904,7 +1988,7 @@
     "Three nights in a room, booked by us",
     "One night in a tent, with sleeping bag and mat",
     "Itinerary and instructions on WhatsApp",
-    "Food, as listed in your quote"
+    "Breakfast and dinner, four of each"
    ],
    "good_to_know": "Kutla is a steep walk, best from April to November. Tell us if anyone in your group finds climbing hard. We check the camping rules before you pay. If camping isn't allowed or the weather turns, you sleep in a room in Tosh instead.",
    "price": null,
@@ -1922,7 +2006,28 @@
    ],
    "bookable": true,
    "pick": true,
-   "group_prices": [],
+   "group_prices": [
+    {
+     "people": 1,
+     "price": 6450,
+     "note": "Shared cab up to Tosh. You pay for the cab back"
+    },
+    {
+     "people": 2,
+     "price": 5800,
+     "note": "Private cab both ways, and a room for every 2 people"
+    },
+    {
+     "people": 4,
+     "price": 5250,
+     "note": "Private cab both ways, and a room for every 2 people"
+    },
+    {
+     "people": 8,
+     "price": 5400,
+     "note": "Private cabs both ways, a room for every 2 people, and a free local guide for one day"
+    }
+   ],
    "itinerary": [
     {
      "title": "Day 1",
