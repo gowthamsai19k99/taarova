@@ -7,7 +7,9 @@
    "tagline": "Snow peaks, ancient temples and the evening aarti, with stays, transport and trek support arranged.",
    "image_url": "img/uttarakhand-valley.jpg",
    "sort": 10,
-   "published": true
+   "published": true,
+   "about": "",
+   "activities": []
   },
   {
    "id": "313943ea-04a1-400a-af76-29396b5095a6",
@@ -16,7 +18,20 @@
    "tagline": "Riverside cafés in Parvati Valley and a hilltop village facing the snow.",
    "image_url": "img/himachal-snow-peaks.jpg",
    "sort": 20,
-   "published": true
+   "published": true,
+   "about": "Riverside cafés, forest walks and a village that faces the snow. It suits a small budget, and two days are enough to see both sides of the valley. If this is your first trip with us, go here.",
+   "activities": [
+    "Café hopping in Kasol",
+    "Manikaran hot springs",
+    "Chalal village walk",
+    "Tosh village and waterfall",
+    "Kutla trek",
+    "Camping at Kutla",
+    "Pahadi cooking",
+    "Bonfire night",
+    "Film night",
+    "Live music"
+   ]
   },
   {
    "id": "4cb9c612-f192-4f8f-a1a1-c8e033a75b3a",
@@ -25,16 +40,20 @@
    "tagline": "Snow days, Old Manali cafés and warm nights by the fire.",
    "image_url": "",
    "sort": 30,
-   "published": true
-  },
-  {
-   "id": "26449367-0870-4691-be23-d7e7b109ee34",
-   "slug": "jibhi",
-   "name": "Jibhi",
-   "tagline": "Wooden homestays, waterfalls and quiet pine forests.",
-   "image_url": "img/mountain-homestay.jpg",
-   "sort": 40,
-   "published": true
+   "published": true,
+   "about": "Bigger mountains, longer drives and more for the whole family: old temples, snow, paragliding, and the road through the Atal Tunnel to Sissu.",
+   "activities": [
+    "Hadimba Temple",
+    "Old Manali cafés",
+    "Solang Valley",
+    "Atal Tunnel and Sissu",
+    "Jogini waterfall",
+    "Snow walk",
+    "Paragliding",
+    "Stargazing",
+    "Bonfire night",
+    "Film night"
+   ]
   },
   {
    "id": "ce3d3a01-df68-446b-862e-b03f17368b34",
@@ -43,7 +62,9 @@
    "tagline": "High passes, blue lakes and monasteries. Runs June to September.",
    "image_url": "",
    "sort": 50,
-   "published": true
+   "published": true,
+   "about": "",
+   "activities": []
   }
  ],
  "trips": [
@@ -76,7 +97,7 @@
     "private"
    ],
    "badge": "Yatra",
-   "image_url": "img/kedarnath-trek.jpg",
+   "image_url": "img/kedarnath-temple.jpg",
    "itinerary": [
     {
      "text": "Drive along the Alaknanda and Mandakini rivers, with a stop at Dhari Devi temple.",
@@ -399,81 +420,11 @@
    "updated_at": "2026-12-22T00:06:22.959726+00:00"
   },
   {
-   "id": "3c84ad63-74d4-43bd-b2a7-6661c067ff5d",
-   "slug": "jibhi-weekend",
-   "destination_slug": "jibhi",
-   "name": "Jibhi forest weekend",
-   "summary": "Two nights in a wooden homestay, with waterfalls and Jalori Pass, away from the crowds.",
-   "nights": 2,
-   "start_city": "Delhi",
-   "price": 6299,
-   "price_unit": "person",
-   "dates": "Weekends, dates on request",
-   "months": [
-    1,
-    2,
-    3,
-    4,
-    5,
-    6,
-    9,
-    10,
-    11,
-    12
-   ],
-   "audience": [
-    "solo",
-    "friends",
-    "couple"
-   ],
-   "tags": [
-    "weekend",
-    "group"
-   ],
-   "badge": "Weekend",
-   "image_url": "img/mountain-homestay.jpg",
-   "itinerary": [
-    {
-     "text": "Overnight travel to Aut and Jibhi.",
-     "title": "Friday night: leave Delhi"
-    },
-    {
-     "text": "Check in, then walk to the waterfall and through the village.",
-     "title": "Saturday: Jibhi"
-    },
-    {
-     "text": "Drive to the pass and walk towards Serolsar Lake if conditions allow.",
-     "title": "Sunday: Jalori Pass"
-    },
-    {
-     "text": "River time in Tirthan Valley, then overnight travel. Reach Delhi on Tuesday morning.",
-     "title": "Monday: Tirthan and return"
-    }
-   ],
-   "includes": [
-    "Transport from Delhi and back",
-    "2 nights on quad sharing",
-    "2 breakfasts and 2 dinners",
-    "Local sightseeing",
-    "Trip coordinator"
-   ],
-   "excludes": [
-    "Lunch",
-    "Personal expenses",
-    "Double or triple room upgrade",
-    "5% GST"
-   ],
-   "good_to_know": "Jalori Pass is usually closed by snow for part of the winter. We replace it with a forest walk when it is.",
-   "sort": 60,
-   "published": true,
-   "updated_at": "2026-12-22T00:06:22.959726+00:00"
-  },
-  {
    "id": "703b7c65-de36-4f83-9fec-828f0fbaf9fe",
    "slug": "ladakh-road-trip",
    "destination_slug": "ladakh",
    "name": "Manali to Leh road trip",
-   "summary": "Eight days over the high passes to Leh, Nubra and Pangong in a shared SUV.",
+   "summary": "Eight days over the high passes to Leh, Nubra and Pangong in a shared SUV. Would you rather ride? Ask us for a bike.",
    "nights": 7,
    "start_city": "Manali",
    "price": 27999,
@@ -495,7 +446,7 @@
     "group"
    ],
    "badge": "Summer",
-   "image_url": "",
+   "image_url": "img/himalayan-bike.jpg",
    "itinerary": [
     {
      "text": "Through the Atal Tunnel into Lahaul.",
@@ -566,7 +517,8 @@
    "image_url": "",
    "sort": 10,
    "published": true,
-   "price_unit": "person"
+   "price_unit": "person",
+   "summary": "Blankets, hot chocolate, popcorn and a big screen in the mountains."
   },
   {
    "id": "7c7ace63-acf8-4d24-af27-37a0b8e835e7",
@@ -584,7 +536,8 @@
    "image_url": "img/bonfire-sparks.jpg",
    "sort": 20,
    "published": true,
-   "price_unit": "group"
+   "price_unit": "group",
+   "summary": "Sit close, warm your hands and stay up talking. We bring the wood and look after the fire."
   },
   {
    "id": "50feb3b9-0ff8-4dc0-a499-a712708641ee",
@@ -602,7 +555,8 @@
    "image_url": "",
    "sort": 25,
    "published": true,
-   "price_unit": "person"
+   "price_unit": "person",
+   "summary": "Local musicians play for your group, by the fire or indoors."
   },
   {
    "id": "925275f4-af48-4984-a06c-0c82b9144d40",
@@ -620,7 +574,8 @@
    "image_url": "img/badrinath-night.jpg",
    "sort": 30,
    "published": true,
-   "price_unit": "person"
+   "price_unit": "person",
+   "summary": ""
   },
   {
    "id": "694c8f3b-f95c-4840-bb50-86c7a511ac64",
@@ -637,14 +592,15 @@
    "image_url": "img/dhari-devi-temple.jpg",
    "sort": 40,
    "published": true,
-   "price_unit": "person"
+   "price_unit": "person",
+   "summary": ""
   },
   {
    "id": "39d9819d-3fb9-40cd-9842-022d164d9779",
    "slug": "stargazing",
-   "destination_slug": "jibhi",
+   "destination_slug": "manali",
    "name": "Stargazing night",
-   "place": "Jibhi and Manali",
+   "place": "Manali and Kasol",
    "duration": "2 hours, night",
    "price": 699,
    "price_note": "",
@@ -654,7 +610,8 @@
    "image_url": "img/night-sky-ridge.jpg",
    "sort": 50,
    "published": true,
-   "price_unit": "person"
+   "price_unit": "person",
+   "summary": "Walk a little way from the lights and look up. It needs a clear night, so we pick the evening with you."
   },
   {
    "id": "8c0ec3ad-deeb-4bef-8c06-acc4435518ff",
@@ -672,7 +629,8 @@
    "image_url": "",
    "sort": 60,
    "published": true,
-   "price_unit": "person"
+   "price_unit": "person",
+   "summary": ""
   },
   {
    "id": "ac29f0a9-1dcf-484e-9999-01a5e4b8d1c2",
@@ -689,24 +647,26 @@
    "image_url": "",
    "sort": 70,
    "published": true,
-   "price_unit": "person"
+   "price_unit": "person",
+   "summary": ""
   },
   {
    "id": "b0de6e9e-9d3f-41d3-a93d-a873084af9bd",
    "slug": "pahadi-cooking",
    "destination_slug": "kasol-tosh",
    "name": "Pahadi cooking evening",
-   "place": "A home in Tosh",
+   "place": "Tosh",
    "duration": "2 hours",
    "price": 799,
    "price_note": "",
    "tags": [
     "night"
    ],
-   "image_url": "img/clip-camp-cooking.jpg",
+   "image_url": "img/clip-camp-cooking.mp4",
    "sort": 80,
    "published": true,
-   "price_unit": "person"
+   "price_unit": "person",
+   "summary": "Help cook a mountain dinner over the fire in Tosh, then sit down and eat it together."
   },
   {
    "id": "118602c8-b788-4d5a-a705-c6eb334b5c21",
@@ -723,7 +683,8 @@
    "image_url": "",
    "sort": 90,
    "published": true,
-   "price_unit": "person"
+   "price_unit": "person",
+   "summary": ""
   },
   {
    "id": "342ac3e2-dd53-4bfa-b71b-ee0527a0354c",
@@ -740,7 +701,8 @@
    "image_url": "img/kutla-trail-rock.jpg",
    "sort": 95,
    "published": true,
-   "price_unit": "person"
+   "price_unit": "person",
+   "summary": ""
   },
   {
    "id": "247a7e0b-4104-4345-8d10-573483c16557",
@@ -757,7 +719,8 @@
    "image_url": "img/clip-stream-bridge.jpg",
    "sort": 100,
    "published": true,
-   "price_unit": "person"
+   "price_unit": "person",
+   "summary": ""
   }
  ],
  "gallery": [
@@ -1050,7 +1013,8 @@
     "bonfire-night",
     "live-music-night"
    ],
-   "bookable": true
+   "bookable": true,
+   "pick": true
   },
   {
    "id": "fc3fc1dd-41ec-443b-8b7c-3dd7a10cf38b",
@@ -1098,7 +1062,8 @@
     "bonfire-night",
     "live-music-night"
    ],
-   "bookable": true
+   "bookable": true,
+   "pick": true
   },
   {
    "id": "a86a69ea-ae53-4796-b5d0-548efc6de5ea",
@@ -1153,7 +1118,8 @@
     "live-music-night",
     "pahadi-cooking"
    ],
-   "bookable": true
+   "bookable": true,
+   "pick": true
   },
   {
    "id": "e4e67382-83a5-40e5-bf81-bd25e07f3498",
@@ -1191,7 +1157,7 @@
    ],
    "good_to_know": "If snow closes the Tosh road, we stay in Kasol or a nearby village.",
    "price": null,
-   "image_url": "img/tosh-cafe-view.jpg",
+   "image_url": "img/himachal-snow-peaks.jpg",
    "sort": 40,
    "published": true,
    "video_url": "",
@@ -1203,7 +1169,8 @@
     "kutla-day-walk",
     "village-walk"
    ],
-   "bookable": true
+   "bookable": true,
+   "pick": true
   },
   {
    "id": "1116a8b2-ae95-4305-a3a0-ec51c6b2c8b2",
@@ -1248,7 +1215,8 @@
     "pahadi-cooking",
     "village-walk"
    ],
-   "bookable": true
+   "bookable": true,
+   "pick": false
   },
   {
    "id": "635dd833-f90b-4cb4-80f4-ea6b8a8a7fdc",
@@ -1292,7 +1260,8 @@
     "pahadi-cooking",
     "village-walk"
    ],
-   "bookable": true
+   "bookable": true,
+   "pick": true
   },
   {
    "id": "ac7f1392-16b1-490e-b539-a8410e02927e",
@@ -1336,7 +1305,8 @@
     "live-music-night",
     "village-walk"
    ],
-   "bookable": false
+   "bookable": false,
+   "pick": false
   },
   {
    "id": "258874e9-eaeb-43cd-b193-240ae3f735c8",
@@ -1393,7 +1363,8 @@
     "bonfire-night",
     "live-music-night"
    ],
-   "bookable": false
+   "bookable": false,
+   "pick": false
   },
   {
    "id": "21c6c4ce-6885-4ce3-b392-2f5e2d70479e",
@@ -1444,7 +1415,8 @@
     "stargazing",
     "paragliding"
    ],
-   "bookable": true
+   "bookable": true,
+   "pick": true
   },
   {
    "id": "57d5145e-4fc1-4e35-8d97-57b8126b6a59",
@@ -1495,7 +1467,8 @@
     "live-music-night",
     "stargazing"
    ],
-   "bookable": true
+   "bookable": true,
+   "pick": true
   },
   {
    "id": "1d88188a-6a3a-40b8-990a-545bc5284473",
@@ -1545,7 +1518,8 @@
     "cafe-trail",
     "paragliding"
    ],
-   "bookable": true
+   "bookable": true,
+   "pick": true
   },
   {
    "id": "4ae4e98b-7b2f-443c-85ed-85ad923ed0de",
@@ -1594,7 +1568,8 @@
     "live-music-night",
     "paragliding"
    ],
-   "bookable": true
+   "bookable": true,
+   "pick": true
   },
   {
    "id": "2608e02a-74a6-4c0a-88c9-57d8b7ba449b",
@@ -1639,7 +1614,8 @@
     "snow-walk",
     "paragliding"
    ],
-   "bookable": true
+   "bookable": true,
+   "pick": true
   },
   {
    "id": "2a7e5ccd-3d5a-4719-9541-b0015c4ba789",
@@ -1687,7 +1663,8 @@
     "snow-walk",
     "paragliding"
    ],
-   "bookable": true
+   "bookable": true,
+   "pick": false
   },
   {
    "id": "4e54f6f8-19f9-4293-bb63-3bc3f0d1b1c6",
@@ -1729,7 +1706,8 @@
     "cafe-trail",
     "paragliding"
    ],
-   "bookable": true
+   "bookable": true,
+   "pick": false
   }
  ]
 }
