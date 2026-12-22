@@ -1,6 +1,6 @@
-import { $, esc, inr, pic, priceText, tripUrl, safeUrl, plural, MONTHS, WHO, TAGS, loadContent, getUser, shell, footer, enquiryForm } from './common.js?v=3';
-import { weave, ridge } from './weave.js?v=3';
-import { planner, planName } from './plan.js?v=3';
+import { $, esc, inr, pic, priceText, tripUrl, safeUrl, plural, MONTHS, WHO, TAGS, loadContent, getUser, shell, footer, enquiryForm, isClip, clip, playClips } from './common.js?v=4';
+import { weave, ridge } from './weave.js?v=4';
+import { planner, planName } from './plan.js?v=4';
 
 // On the homepage itself, menu links scroll instead of loading the page again.
 const nav = user => { shell(user); here($('nav')); };
@@ -20,7 +20,7 @@ if (s.hero_title) $('hero-title').innerHTML = s.hero_title.match(/[^.!?]+[.!?]*/
 if (s.hero_note) $('hero-note').textContent = s.hero_note;
 // Photos given a collage place (1 to 6) in admin fill the spots around it. Empty spots use these.
 const SPOTS = [['cut diamond a', 'kedarnath-temple'], ['b', 'neelkanth-sunrise'], ['c', 'uttarakhand-valley'], ['d', 'himachal-mist-poster'], ['e', 'mountain-homestay'], ['cut temple f', 'dhari-devi-temple']]
-  .map(([cls, file], i) => ({ cls, photo: c.gallery.find(g => g.cover === i + 1 && safeUrl(g.image_url)) || { image_url: `img/${file}.jpg`, caption: '' } }));
+  .map(([cls, file], i) => ({ cls, photo: c.gallery.find(g => g.cover === i + 1 && safeUrl(g.image_url) && !isClip(g.image_url)) || { image_url: `img/${file}.jpg`, caption: '' } }));
 const spot = ({ cls, photo }) => `<div class="${cls}">${pic(photo, true)}</div>`;
 $('collage').innerHTML = SPOTS.slice(0, 2).map(spot).join('')
   + (lead ? `<a class="lead-trip" href="${tripUrl(lead)}">${pic(lead, true)}<span><strong>${esc(lead.name)}</strong><span>${plural(lead.nights, 'night')}${lead.start_city ? ' from ' + esc(lead.start_city) : ''}</span><span class="price">${priceText(lead)}</span><span class="btn gold">See this trip</span></span></a>` : '')
@@ -50,7 +50,7 @@ $('search').onchange = () => { Object.assign(st, { where: $('s-where').value, wh
 $('search').onsubmit = e => e.preventDefault();
 
 $('ride-grid').innerHTML = [['car', 'Cars', 'For couples and families who want their own pace.'], ['van', 'Vans', 'For groups who want to travel together.'], ['bike', 'Bikes', 'For the open road around Manali and up to Ladakh.'], ['stay', 'Hotels and homestays', 'From village homes to hotels, to suit your budget.']]
-  .map(([k, t, p]) => `<a class="${k}" href="#enquire" data-item="Custom trip" data-note="I need: ${t}">${weave(k)}<span><strong>${t}</strong><span>${p}</span></span></a>`).join('');
+  .map(([k, t, p]) => `<a class="${k}" href="#enquire" data-item="Custom trip" data-note="I need: ${t}">${k === 'bike' ? '<img src="img/himalayan-bike.jpg" alt="" loading="lazy">' : weave(k)}<span><strong>${t}</strong><span>${p}</span></span></a>`).join('');
 
 // things to do, split into day and night
 const cost = x => x.price == null ? esc(x.price_note || 'Price on request') : `From <b>${inr(x.price)}</b>`;
@@ -67,7 +67,11 @@ $('screen').innerHTML = (/\.(mp4|webm)$/i.test(media)
   : `<img src="${esc(media || 'img/himachal-mist-poster.jpg')}" alt="">`);
 $('tiers').innerHTML = [['Seat', s.cinema_price], ['Private setup for two', s.cinema_couple_price], ['Birthdays and proposals', null]].map(([l, p]) => `<div><dt>${l}</dt><dd>${p == null ? 'On request' : inr(p)}</dd></div>`).join('');
 
-$('gal').innerHTML = c.gallery.map(g => `<figure class="${esc(g.shape)}">${pic(g)}<figcaption>${esc(g.caption)}</figcaption></figure>`).join('');
+const clips = c.gallery.filter(g => isClip(g.image_url));
+$('clips').innerHTML = clips.map(g => `<figure>${clip(g.image_url, g.caption)}<figcaption>${esc(g.caption)}</figcaption></figure>`).join('');
+$('clips').hidden = !clips.length;
+playClips($('clips'));
+$('gal').innerHTML = c.gallery.filter(g => !isClip(g.image_url)).map(g => `<figure class="${esc(g.shape)}">${pic(g)}<figcaption>${esc(g.caption)}</figcaption></figure>`).join('');
 list();
 enquiryForm($('enquiry'), { items: [...(c.plans || []).map(planName), ...[...c.trips, ...c.experiences].map(x => x.name)], settings: s, user });
 planner(c, s, ({ item, people, party, note }) => {

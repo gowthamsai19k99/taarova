@@ -1,4 +1,4 @@
-import { $, esc, inr, pic, plural, LIKES, LEVELS } from './common.js?v=3';
+import { $, esc, inr, pic, plural, clip, playClips, LIKES, LEVELS } from './common.js?v=4';
 
 // Pick a place, a style and the days, then a plan. `send` hands the choice to the enquiry form.
 export function planner(c, s, send) {
@@ -34,13 +34,14 @@ export function planner(c, s, send) {
     const p = c.plans.find(x => x.slug === st.plan);
     if (!p) { $('p-detail').innerHTML = ''; return; }
     const lv = LEVELS[p.level] || LEVELS.easy;
-    $('p-detail').innerHTML = `<div class="chosen"><div><h3>${esc(p.name)}</h3><p>${esc(p.summary)}</p>
+    $('p-detail').innerHTML = `<div class="chosen"><div>${clip(p.video_url, p.name)}<h3>${esc(p.name)}</h3><p>${esc(p.summary)}</p>
         <dl class="know"><div><dt>Time</dt><dd>${length(p.days)}</dd></div><div><dt>Walking</dt><dd>${esc(p.walk)}</dd></div><div><dt>Level</dt><dd>${esc(lv[0])}. ${esc(lv[1])}</dd></div>${p.season ? `<div><dt>Best time</dt><dd>${esc(p.season)}</dd></div>` : ''}</dl>
         <ol class="days">${p.steps.map(x => `<li><h4>${esc(x.title)}</h4><p class="soft">${esc(x.text)}</p></li>`).join('')}</ol>
         ${p.good_to_know ? `<p><b>Good to know:</b> ${esc(p.good_to_know)}</p>` : ''}</div>
       <aside class="yours"><h4>What we arrange</h4><ul>${p.includes.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
         <label>How many people?<input id="p-people" type="number" min="1" max="60" value="${st.people}" inputmode="numeric"></label><div id="p-guide"></div>
         <div id="p-price" role="status"></div><a class="btn gold" href="#enquire" id="p-send">Ask for this plan</a><p class="small">Asking is free. You pay only after you agree to the quote.</p></aside></div>`;
+    playClips($('p-detail'));
     if (st.guide === null) st.guide = p.level !== 'easy';
     $('p-people').oninput = e => { const n = Math.round(+e.target.value); if (n >= 1 && n <= 60) { st.people = n; money(p); } };
     $('p-people').onchange = e => { e.target.value = st.people; };

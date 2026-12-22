@@ -1,5 +1,5 @@
-import { SUPABASE_URL, SUPABASE_KEY } from './config.js?v=3';
-import { weave } from './weave.js?v=3';
+import { SUPABASE_URL, SUPABASE_KEY } from './config.js?v=4';
+import { weave } from './weave.js?v=4';
 
 export const sb = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
 // Trips and photos load through a client with no login, so a slow login check can never hold up the page.
@@ -16,8 +16,31 @@ export const STATUS = { new: 'Received', quoted: 'Quote sent', confirmed: 'Confi
 
 // Only pictures from this site or an https address are ever put on the page.
 export const safeUrl = u => /^img\/[\w.-]+$/.test(u || '') || /^(https:\/\/|http:\/\/localhost:)[^\s"'<>]+$/.test(u || '') ? u : '';
+export const isClip = u => /\.mp4$/i.test(u || '');
+// Clips kept in img/ have a still picture with the same name. Uploaded ones show their first frame.
+const still = u => u.startsWith('img/') ? ` poster="${esc(u.replace(/mp4$/i, 'jpg'))}" preload="none"` : ' preload="metadata"';
+export const clip = (url, label) => {
+  const u = safeUrl(url);
+  return isClip(u) ? `<button type="button" class="clip" aria-label="${esc(label)}. Play or pause the video"><video src="${esc(u)}"${still(u)} muted loop playsinline></video></button>` : '';
+};
+// Clips play only while they are on screen. A tap pauses one, and it stays paused.
+export function playClips(root) {
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const seen = new IntersectionObserver(es => es.forEach(({ target: v, isIntersecting }) => {
+    if (!isIntersecting) v.pause(); else if (!calm && !v.dataset.held) v.play().catch(() => {});
+  }), { threshold: .4 });
+  root.querySelectorAll('.clip').forEach(b => {
+    const v = b.firstChild;
+    v.muted = true;
+    v.onplay = v.onpause = () => b.classList.toggle('paused', v.paused);
+    b.classList.add('paused');
+    b.onclick = () => { if (v.paused) { delete v.dataset.held; v.play().catch(() => {}); } else { v.dataset.held = 1; v.pause(); } };
+    seen.observe(v);
+  });
+}
 export const pic = (x, eager) => {
   const u = safeUrl(x.image_url);
+  if (isClip(u)) return `<video src="${esc(u)}"${still(u)} muted playsinline aria-label="${esc(x.name || x.caption)}"></video>`;
   return u ? `<img src="${esc(u)}" alt="${esc(x.name || x.caption)}"${eager ? '' : ' loading="lazy"'}>` : weave(x.slug);
 };
 export const priceText = t => t.price == null ? 'Price on request' : `From <b>${inr(t.price)}</b> per ${esc(t.price_unit)}`;

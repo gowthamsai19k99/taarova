@@ -1,4 +1,4 @@
-import { loadContent, getUser, shell, footer } from './common.js?v=3';
+import { loadContent, getUser, shell, footer } from './common.js?v=4';
 shell(null);
 const [c, user] = await Promise.all([loadContent(), getUser()]);
 shell(user);

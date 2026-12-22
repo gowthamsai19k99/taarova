@@ -1,4 +1,4 @@
-import { sb, $, esc, inr, pic, safeUrl, MONTHS, WHO, TAGS, LIKES, LEVELS, STATUS, plural, getUser, isAdmin } from './common.js?v=3';
+import { sb, $, esc, inr, pic, safeUrl, MONTHS, WHO, TAGS, LIKES, LEVELS, STATUS, plural, getUser, isAdmin } from './common.js?v=4';
 
 // The database checks admin rights on every read and write. This page only decides what to show.
 const main = $('main');
@@ -10,7 +10,7 @@ let dests = [];
 
 const KINDS = {
   plans: { one: 'plan', title: 'Day plans', sub: p => `${dests[p.destination_slug] || ''}, ${plural(p.days, 'day')}, ${p.price == null ? 'no price yet' : inr(p.price) + ' per person'}`, fields: () => [
-    ['name', 'Name', 'text', 1], PHOTO, ['price', 'Price per person in ₹ (empty means we send it later)', 'int'], ['destination_slug', 'Place', 'select', dests], ['days', 'Number of days', 'int', 1],
+    ['name', 'Name', 'text', 1], PHOTO, ['video_url', 'Short MP4 video, shown when the plan is opened', 'image', 0, 'video/mp4'], ['price', 'Price per person in ₹ (empty means we send it later)', 'int'], ['destination_slug', 'Place', 'select', dests], ['days', 'Number of days', 'int', 1],
     ['level', 'How hard is it?', 'select', Object.fromEntries(Object.entries(LEVELS).map(([k, v]) => [k, v[0]]))], ['walk', 'How much walking', 'text'], ['season', 'Best time', 'text'], SORT, ['summary', 'Short description', 'area'],
     ['steps', 'What happens. One part per line: Title | What happens', 'days'], ['includes', 'What we arrange. One per line', 'lines'], ['good_to_know', 'Good to know', 'area'], ['likes', 'Good for', 'checks', LIKES], LIVE] },
   trips: { one: 'trip', title: 'Trips', sub: t => `${t.price == null ? 'Price on request' : inr(t.price) + ' per ' + t.price_unit}, ${plural(t.nights, 'night')}`, fields: () => [
@@ -22,7 +22,7 @@ const KINDS = {
     ['name', 'Name', 'text', 1], PHOTO, ['price', 'Price in ₹ (empty shows the note)', 'int'], ['price_note', 'Note when there is no price', 'text'], ['destination_slug', 'Destination', 'select', dests],
     ['place', 'Place', 'text'], ['duration', 'Duration', 'text'], SORT, ['tags', 'Filters', 'checks', TAGS], LIVE] },
   destinations: { one: 'destination', title: 'Destinations', sub: d => d.tagline, fields: () => [['name', 'Name', 'text', 1], PHOTO, ['tagline', 'Short description', 'area'], SORT, LIVE] },
-  gallery: { one: 'photo', title: 'Photos', sub: g => ({ square: 'Square', tall: 'Tall', wide: 'Wide' })[g.shape], fields: () => [['image_url', 'Photo', 'image', 1], ['caption', 'Caption', 'text', 1], ['shape', 'Shape', 'select', { square: 'Square', tall: 'Tall', wide: 'Wide' }], ['cover', 'Place in the homepage collage, 1 to 6 (empty means none)', 'int'], SORT, LIVE] },
+  gallery: { one: 'photo', title: 'Photos', sub: g => /\.mp4$/i.test(g.image_url) ? 'Video' : ({ square: 'Square', tall: 'Tall', wide: 'Wide' })[g.shape], fields: () => [['image_url', 'Photo or short MP4 video', 'image', 1, 'image/jpeg,image/png,image/webp,video/mp4'], ['caption', 'Caption', 'text', 1], ['shape', 'Shape', 'select', { square: 'Square', tall: 'Tall', wide: 'Wide' }], ['cover', 'Place in the homepage collage, 1 to 6 (empty means none)', 'int'], SORT, LIVE] },
   site_settings: { title: 'Website details', fields: () => [
     ['whatsapp', 'WhatsApp number with country code, digits only (919876543210)', 'text'], ['instagram', 'Instagram name', 'text'], ['email', 'Public email', 'text'], ['hero_title', 'Homepage headline', 'text', 1], ['hero_note', 'Line under the headline', 'text'],
     ['hero_media_url', 'Photo or MP4 video on the cinema screen', 'image'], ['hero_poster_url', 'Still picture shown while the video loads', 'image'], ['cinema_price', 'Cinema seat price in ₹', 'int'], ['cinema_couple_price', 'Cinema price for two in ₹', 'int'],
@@ -88,7 +88,7 @@ function dialog(tab, row) {
   d.showModal();
 }
 
-function control([key, label, type, extra], row) {
+function control([key, label, type, extra, accept], row) {
   const id = 'x-' + key, v = row[key];
   if (type === 'text') return `<label>${label}<input id="${id}" value="${esc(v)}" ${extra ? 'required' : ''}></label>`;
   if (type === 'int') return `<label>${label}<input id="${id}" type="number" min="0" step="1" value="${esc(v ?? (key === 'sort' ? 100 : ''))}" ${extra || key === 'sort' ? 'required' : ''}></label>`;
@@ -98,7 +98,7 @@ function control([key, label, type, extra], row) {
   if (type === 'select') return `<label>${label}<select id="${id}">${opt(extra).map(([k, l]) => `<option value="${esc(k)}"${k === v ? ' selected' : ''}>${esc(l)}</option>`).join('')}</select></label>`;
   if (type === 'bool') return `<div class="full checks"><label><input type="checkbox" id="${id}" ${v === false ? '' : 'checked'}>${label}</label></div>`;
   if (type === 'checks' || type === 'months') return `<fieldset class="full" id="${id}"><legend>${label}</legend><div class="checks">${opt(extra).map(([k, l]) => `<label><input type="checkbox" value="${k}" ${(v || []).map(String).includes(k) ? 'checked' : ''}>${l}</label>`).join('')}</div></fieldset>`;
-  return `<fieldset class="full"><legend>${label}</legend><div class="up"><div class="thumb" id="${id}-show"></div><input type="file" id="${id}-file" aria-label="Choose a file for ${esc(label)}" accept="image/jpeg,image/png,image/webp${key === 'hero_media_url' ? ',video/mp4' : ''}"><button type="button" class="linkbtn" id="${id}-none">Remove</button></div><input type="hidden" id="${id}" value="${esc(v)}"></fieldset>`;
+  return `<fieldset class="full"><legend>${label}</legend><div class="up"><div class="thumb" id="${id}-show"></div><input type="file" id="${id}-file" aria-label="Choose a file for ${esc(label)}" accept="${accept || 'image/jpeg,image/png,image/webp' + (key === 'hero_media_url' ? ',video/mp4' : '')}"><button type="button" class="linkbtn" id="${id}-none">Remove</button></div><input type="hidden" id="${id}" value="${esc(v)}"></fieldset>`;
 }
 const read = ([key, , type]) => {
   const e = $('x-' + key), lines = () => e.value.split('\n').map(x => x.trim()).filter(Boolean);
@@ -156,7 +156,7 @@ function editor(el, tab, row, done, cancel) {
   el.querySelector('form').onsubmit = async e => {
     e.preventDefault();
     const data = Object.fromEntries(fields.map(f => [f[0], read(f)]));
-    if (tab === 'gallery' && !data.image_url) return say('Choose a photo first.');
+    if (tab === 'gallery' && !data.image_url) return say('Choose a photo or video first.');
     if (tab === 'gallery' && data.cover != null && (data.cover < 1 || data.cover > 6)) return say('The collage place must be from 1 to 6.');
     if (tab === 'site_settings') {
       data.whatsapp = data.whatsapp.replace(/\D/g, '');
