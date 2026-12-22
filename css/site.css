@@ -52,7 +52,7 @@ svg.art{color:var(--ink)}
 @media(max-width:520px){.plan{display:none!important}}
 
 /* opening: one photo fills the screen, and the menu sits on top of it */
-.hero{position:relative;display:grid;align-items:end;min-height:max(100vh,600px);min-height:max(100svh,600px);margin-top:-77px;padding:140px max(4vw,18px) clamp(28px,5.5vh,60px);background:var(--night);color:#fff;overflow:hidden}
+.hero{position:relative;display:grid;align-items:end;min-height:max(100vh - 57px,600px);min-height:max(100svh - 57px,600px);margin-top:-77px;padding:140px max(4vw,18px) clamp(28px,5.5vh,60px);background:var(--night);color:#fff;overflow:hidden}
 .hero img,.hero video{position:absolute;inset:0}
 .hero.own img{object-position:50% 40%}
 .hero video{opacity:0;transition:opacity .8s}.hero video.on{opacity:1}
@@ -87,6 +87,35 @@ svg.art{color:var(--ink)}
 .intro h2{max-width:12em}.intro .big{max-width:62ch}
 .manali{background:var(--pale)}.manali .horizon svg [fill]:not([fill=none]){fill:var(--pale)}
 .band.place+.band.manali,.manali+.band:not(.sky){padding-top:clamp(60px,8.5vw,124px)}
+/* place bar under the menu */
+html:has(#jump){scroll-padding-top:132px}
+.jump{position:sticky;top:76px;z-index:20;min-height:57px;padding:0 max(4vw,18px);background:var(--snow);border-bottom:1px solid var(--line)}
+.jump .wrap{position:relative;display:flex;gap:38px;height:56px;overflow-x:auto;scrollbar-width:none}
+.jump .wrap>div{display:flex;align-items:center;gap:22px;flex:none}
+.jump b{font:400 21px/1 var(--serif);color:var(--deodar)}
+.jump a{display:flex;align-items:center;height:56px;border-block:3px solid transparent;font-size:15px;font-weight:600;text-decoration:none;white-space:nowrap}
+.jump a:hover,.jump a[aria-current]{border-bottom-color:var(--gold)}.jump a:focus-visible{outline-offset:-3px}
+@media(max-width:620px){.jump .wrap{gap:28px}.jump .wrap>div{gap:18px}}
+/* a length with more than one trip */
+.pack-pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px 20px;margin:0 0 30px;max-width:860px}.pack-pick:empty{display:none}
+.pack-pick .planc{grid-template-columns:112px minmax(0,1fr);background:var(--snow)}.pack-pick .planc .pic{min-height:108px}.pack-pick .planc[aria-pressed=true]{background:var(--pale)}
+.detail .day{margin:30px 0 16px;font:400 32px/1.1 var(--serif);color:var(--deodar)}
+.tierlist{list-style:none;margin:0 0 6px;padding:0}.tierlist li{padding:12px 0;border-top:1px solid #b9cfde}.tierlist b{font-size:20px}.tierlist span{display:block;font-size:15px}
+/* group trips with fixed dates */
+#next[hidden]+.band{padding-top:clamp(60px,8.5vw,124px)}
+.gt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) minmax(280px,.95fr);gap:clamp(24px,3.2vw,48px);align-items:start}.gt+.gt{margin-top:clamp(36px,4vw,56px)}
+.gt-pic{height:100%;min-height:300px;position:relative;overflow:hidden}.gt-pic>*{position:absolute;inset:0}
+.gt-txt{display:grid;gap:12px;justify-items:start}.gt-txt h3{font-size:clamp(32px,3.2vw,44px);line-height:1.04;color:var(--deodar)}.gt-date{font-size:19px;font-weight:700}
+.gt-box{display:grid;gap:14px;padding:26px;background:#e4f0f8}.gt-box strong{font-size:19px}.gt-box .small{color:var(--ink)}
+.gt-seats{display:flex;flex-wrap:wrap;gap:6px}.gt-seats i{width:14px;height:22px;border:1.5px solid var(--deodar)}.gt-seats .on{background:var(--deodar)}
+.gt-join{display:inline-grid;margin-top:24px;padding:12px 18px;border-left:3px solid var(--gold);background:#e4f0f8;text-decoration:none;font-size:16px}.gt-join:hover strong{text-decoration:underline;text-underline-offset:4px}.manali .gt-join{background:var(--snow)}.buy .gt-join{margin-top:14px;background:var(--snow)}
+.gt-pop{position:fixed;left:16px;bottom:16px;z-index:24;display:grid;grid-template-columns:104px minmax(0,1fr) 44px;width:min(420px,calc(100vw - 32px));background:var(--snow);border:1px solid var(--line);box-shadow:0 18px 50px rgb(10 17 40 / .28);animation:rise .35s ease-out}
+.gt-pop-pic{position:relative;overflow:hidden}.gt-pop-pic>*{position:absolute;inset:0}.gt-pop>div:nth-child(2){padding:16px 0 16px 16px;font-size:15px;line-height:1.45}.gt-pop strong{display:block;font:400 24px/1.1 var(--serif);color:var(--deodar);margin-bottom:4px}.gt-pop .btn{min-height:44px;margin-top:10px}
+@keyframes rise{from{transform:translateY(24px);opacity:0}}
+@media(prefers-reduced-motion:reduce){.gt-pop{animation:none}}
+.gt-admin ul{flex:1 1 100%;list-style:none;margin:0;padding:0}.gt-admin li{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:12px 0;border-top:1px solid var(--line)}.gt-admin li>div{flex:1 1 240px}.gt-admin li select{width:auto}.gt-admin li p{flex-basis:100%}.gt-admin li p:empty{display:none}
+@media(max-width:1000px){.gt{grid-template-columns:repeat(2,minmax(0,1fr))}.gt-box{grid-column:1/-1}}
+@media(max-width:620px){.gt{grid-template-columns:minmax(0,1fr)}.gt-pic{min-height:240px}.gt-pop{bottom:84px}}
 /* packages: photo, days, then people and price */
 .intro.two{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:end}.intro.two .horizon{margin:0}
 .chips.pack-days{margin:26px 0 30px;padding:0;flex-wrap:wrap;overflow:visible}
@@ -103,6 +132,7 @@ svg.art{color:var(--ink)}
 .count button{height:46px;border:1px solid #8794a9;border-radius:2px;background:var(--snow);font-size:22px;line-height:1;cursor:pointer}.count button:hover{border-color:var(--deodar)}
 .count output{text-align:center;font-size:19px}
 .more{font-size:16px;font-weight:600;text-underline-offset:4px;padding:8px 0}
+.pack-guide .chips{flex-wrap:nowrap;margin:0;padding:0}.pack-guide .chips button{flex:1 1 0;padding:0 8px}.pack-guide .chips button:not([aria-pressed=true]){background:var(--snow);border-color:#8794a9}.pack-guide .small{margin-top:8px}
 .pack-own .build{margin-top:0}
 .pack-places{margin:22px 0 0}.pack-places legend{font-weight:700;font-size:17px;margin-bottom:10px}.pack-places .chips{flex-wrap:wrap;margin:0;padding:0;overflow:visible}.pack-places .small{min-height:24px;margin-top:6px}.pack-places+.days{margin-top:8px}
 /* the two yatras */
