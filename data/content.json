@@ -151,7 +151,25 @@
    "end_city": "Haridwar",
    "other_start": "",
    "group_size": "",
-   "packing": []
+   "packing": [],
+   "stops": "",
+   "photos": [
+    "img/kedarnath-trek.jpg",
+    "img/kedarnath-trishul.jpg",
+    "img/badrinath-night.jpg",
+    "img/kedarnath-tent.jpg",
+    "img/dhari-devi-temple.jpg",
+    "img/neelkanth-sunrise.jpg",
+    "img/uttarakhand-valley.jpg"
+   ],
+   "highlights": [
+    "One night at Kedarnath, so you can attend the early darshan",
+    "Badrinath and Mana village on the way",
+    "Stays, breakfast, dinner and transport from Haridwar",
+    "Help with yatra registration"
+   ],
+   "regular_price": null,
+   "choices": []
   },
   {
    "id": "024dc97e-b0b0-5078-890f-7e88ed417f3d",
@@ -256,7 +274,25 @@
    "end_city": "Haridwar",
    "other_start": "",
    "group_size": "",
-   "packing": []
+   "packing": [],
+   "stops": "",
+   "photos": [
+    "img/kedarnath-temple.jpg",
+    "img/kedarnath-trek.jpg",
+    "img/kedarnath-trishul.jpg",
+    "img/badrinath-night.jpg",
+    "img/kedarnath-tent.jpg",
+    "img/dhari-devi-temple.jpg",
+    "img/neelkanth-sunrise.jpg"
+   ],
+   "highlights": [
+    "Yamunotri, Gangotri, Kedarnath and Badrinath, in the traditional order",
+    "Ten days from Haridwar and back",
+    "Stays, breakfast, dinner and shared transport",
+    "Help with yatra registration"
+   ],
+   "regular_price": null,
+   "choices": []
   },
   {
    "id": "663db7b9-a3bd-47f9-87ba-1fdf5fb52b46",
@@ -347,7 +383,23 @@
    "end_city": "Delhi",
    "other_start": "plan:kasol-tosh-three-days",
    "group_size": "",
-   "packing": []
+   "packing": [],
+   "stops": "",
+   "photos": [
+    "img/manikaran-dusk.jpg",
+    "img/stream-cafe.jpg",
+    "img/tosh-cafe-view.jpg",
+    "img/clip-kasol-river.mp4",
+    "img/clip-stream-bridge.mp4"
+   ],
+   "highlights": [
+    "Overnight travel from Delhi and back",
+    "One night in Kasol and one in Tosh",
+    "A bonfire night in Tosh",
+    "Good for solo travellers, with a trip coordinator"
+   ],
+   "regular_price": null,
+   "choices": []
   },
   {
    "id": "931ab161-53d3-4410-80ab-930b75e0f423",
@@ -425,7 +477,16 @@
    "end_city": "Delhi",
    "other_start": "",
    "group_size": "",
-   "packing": []
+   "packing": [],
+   "stops": "",
+   "photos": [],
+   "highlights": [
+    "Three nights in Old Manali",
+    "A snow day, a trip to Naggar and a bonfire",
+    "Bus from Delhi and back in the price"
+   ],
+   "regular_price": null,
+   "choices": []
   },
   {
    "id": "41230f1c-b3be-41eb-9d2a-3efd8913dc77",
@@ -504,7 +565,16 @@
    "end_city": "Delhi",
    "other_start": "",
    "group_size": "",
-   "packing": []
+   "packing": [],
+   "stops": "",
+   "photos": [],
+   "highlights": [
+    "Your own cab and a private room",
+    "One private film night or candlelight dinner",
+    "Volvo seats from Delhi and back"
+   ],
+   "regular_price": null,
+   "choices": []
   },
   {
    "id": "d3e14917-694f-42f7-ab32-e3f50c988557",
@@ -581,11 +651,26 @@
    "published": true,
    "updated_at": "2026-12-22T00:06:22.959726+00:00",
    "bookable": true,
-   "group_prices": [],
+   "group_prices": [
+    {
+     "people": 4,
+     "price": 12999,
+     "note": "A price per adult, with at least four adults"
+    }
+   ],
    "end_city": "Manali",
    "other_start": "",
    "group_size": "",
-   "packing": []
+   "packing": [],
+   "stops": "",
+   "photos": [],
+   "highlights": [
+    "Private cab for all sightseeing",
+    "Short drives and plenty of stops",
+    "Family rooms, breakfast and dinner"
+   ],
+   "regular_price": null,
+   "choices": []
   },
   {
    "id": "703b7c65-de36-4f83-9fec-828f0fbaf9fe",
@@ -679,7 +764,17 @@
    "end_city": "Leh",
    "other_start": "",
    "group_size": "",
-   "packing": []
+   "packing": [],
+   "stops": "",
+   "photos": [],
+   "highlights": [
+    "Eight days from Manali to Leh, Nubra and Pangong",
+    "A seat in a shared SUV, or ask us for a bike",
+    "Inner line permits for Indian citizens",
+    "A rest day in Leh to get used to the height"
+   ],
+   "regular_price": null,
+   "choices": []
   }
  ],
  "experiences": [
@@ -812,7 +907,7 @@
    "tags": [
     "night"
    ],
-   "image_url": "img/night-sky-ridge.jpg",
+   "image_url": "img/stock-stars-tent.mp4",
    "sort": 50,
    "published": true,
    "price_unit": "person",
@@ -1215,8 +1310,8 @@
    "id": 1,
    "hero_title": "You pick the mountain. We plan the rest.",
    "hero_note": "Group and private trips in Himachal, Uttarakhand and Ladakh, with drivers and stays we know ourselves.",
-   "hero_media_url": "img/himachal-mist.mp4",
-   "hero_poster_url": "img/himachal-mist-poster.jpg",
+   "hero_media_url": "img/stock-film-night.mp4",
+   "hero_poster_url": "img/stock-film-night.jpg",
    "whatsapp": "917675983861",
    "instagram": "",
    "email": "",
@@ -1224,7 +1319,7 @@
    "cinema_couple_price": 1999,
    "accounts_open": false,
    "guide_free_from": 8,
-   "guide_price": 1500,
+   "guide_price": 1300,
    "opening_url": "img/opening-wide.mp4",
    "opening_tall_url": "img/opening-tall.mp4",
    "packing": [
@@ -1265,7 +1360,30 @@
    "city_cab_from": 4,
    "city_cab_seats": 6,
    "city_pickup": "Kashmiri Gate, Delhi",
-   "city_drop": "Kashmiri Gate or Majnu Ka Tilla, Delhi"
+   "city_drop": "Kashmiri Gate or Majnu Ka Tilla, Delhi",
+   "reviews": [],
+   "start_points": [
+    {
+     "group": "kasol-tosh",
+     "name": "Bhuntar",
+     "add": null
+    },
+    {
+     "group": "kasol-tosh",
+     "name": "Chandigarh",
+     "add": null
+    },
+    {
+     "group": "manali",
+     "name": "Chandigarh",
+     "add": null
+    },
+    {
+     "group": "manali",
+     "name": "Delhi",
+     "add": null
+    }
+   ]
   }
  ],
  "plans": [
@@ -1318,7 +1436,20 @@
    "bookable": true,
    "pick": false,
    "group_prices": [],
-   "itinerary": []
+   "itinerary": [],
+   "stops": "",
+   "photos": [
+    "img/stream-cafe.jpg",
+    "img/cafe-fries.jpg",
+    "img/forest-river-rocks.jpg"
+   ],
+   "highlights": [
+    "A slow day by the river, with no trekking",
+    "A room to freshen up and leave your bags",
+    "You choose the cafés and pay them directly"
+   ],
+   "regular_price": null,
+   "choices": []
   },
   {
    "id": "a86a69ea-ae53-4796-b5d0-548efc6de5ea",
@@ -1426,7 +1557,22 @@
      "title": "5:30 pm",
      "text": "We drop you at the Kasol bus stand or your room."
     }
-   ]
+   ],
+   "stops": "",
+   "photos": [
+    "img/tosh-cafe-view.jpg",
+    "img/clip-stream-bridge.mp4",
+    "img/himachal-snow-peaks.jpg",
+    "img/forest-river-rocks.jpg"
+   ],
+   "highlights": [
+    "A mountain village that faces the snow",
+    "A walk of about 45 minutes to the waterfall",
+    "A café lunch with the peaks in view",
+    "Breakfast and dinner in the price"
+   ],
+   "regular_price": null,
+   "choices": []
   },
   {
    "id": "508da068-a223-4b6c-82f5-140242ff705e",
@@ -1529,7 +1675,22 @@
      "title": "5:30 pm",
      "text": "Drive back. We drop you at the Kasol bus stand or your room."
     }
-   ]
+   ],
+   "stops": "",
+   "photos": [
+    "img/stream-cafe.jpg",
+    "img/clip-kasol-river.mp4",
+    "img/clip-forest-river.mp4",
+    "img/cafe-fries.jpg"
+   ],
+   "highlights": [
+    "The Kasol shopping street and cafés",
+    "A riverside forest walk to Chalal village",
+    "Hot springs and the gurudwara at Manikaran",
+    "Breakfast and dinner in the price"
+   ],
+   "regular_price": null,
+   "choices": []
   },
   {
    "id": "e4e67382-83a5-40e5-bf81-bd25e07f3498",
@@ -1655,6 +1816,60 @@
     {
      "title": "Day 2, 4:00 pm",
      "text": "You reach Kasol."
+    }
+   ],
+   "stops": "Tosh 1",
+   "photos": [
+    "img/manikaran-dusk.jpg",
+    "img/stream-cafe.jpg",
+    "img/tosh-cafe-view.jpg",
+    "img/clip-kasol-river.mp4",
+    "img/himachal-snow-peaks.jpg",
+    "img/clip-stream-bridge.mp4",
+    "img/cafe-fries.jpg"
+   ],
+   "highlights": [
+    "Kasol, Chalal, Manikaran and Tosh in two days",
+    "One night up in Tosh village",
+    "A morning walk to the Tosh waterfall",
+    "Room, cab, breakfast and dinner in the price"
+   ],
+   "regular_price": null,
+   "choices": [
+    {
+     "group": "Stay",
+     "name": "Budget",
+     "add": 0
+    },
+    {
+     "group": "Stay",
+     "name": "Standard",
+     "add": null
+    },
+    {
+     "group": "Stay",
+     "name": "Premium",
+     "add": null
+    },
+    {
+     "group": "Room sharing",
+     "name": "Double",
+     "add": 0
+    },
+    {
+     "group": "Room sharing",
+     "name": "Single",
+     "add": null
+    },
+    {
+     "group": "Room sharing",
+     "name": "Triple",
+     "add": null
+    },
+    {
+     "group": "Cab",
+     "name": "Innova Crysta",
+     "add": null
     }
    ]
   },
@@ -1790,6 +2005,60 @@
     {
      "title": "Day 3, 4:00 pm",
      "text": "You reach Kasol."
+    }
+   ],
+   "stops": "Kasol 1, Tosh 1",
+   "photos": [
+    "img/manikaran-dusk.jpg",
+    "img/stream-cafe.jpg",
+    "img/tosh-cafe-view.jpg",
+    "img/clip-kasol-river.mp4",
+    "img/himachal-snow-peaks.jpg",
+    "img/clip-stream-bridge.mp4",
+    "img/cafe-fries.jpg"
+   ],
+   "highlights": [
+    "One night by the river and one in the mountains",
+    "Chalal village, Manikaran and the Tosh waterfall",
+    "Short walks each day, up to 2 hours",
+    "Rooms, cab, breakfasts and dinners in the price"
+   ],
+   "regular_price": null,
+   "choices": [
+    {
+     "group": "Stay",
+     "name": "Budget",
+     "add": 0
+    },
+    {
+     "group": "Stay",
+     "name": "Standard",
+     "add": null
+    },
+    {
+     "group": "Stay",
+     "name": "Premium",
+     "add": null
+    },
+    {
+     "group": "Room sharing",
+     "name": "Double",
+     "add": 0
+    },
+    {
+     "group": "Room sharing",
+     "name": "Single",
+     "add": null
+    },
+    {
+     "group": "Room sharing",
+     "name": "Triple",
+     "add": null
+    },
+    {
+     "group": "Cab",
+     "name": "Innova Crysta",
+     "add": null
     }
    ]
   },
@@ -1944,6 +2213,63 @@
      "title": "Day 4, 4:00 pm",
      "text": "You reach Kasol."
     }
+   ],
+   "stops": "Kasol 1, Tosh 2",
+   "photos": [
+    "img/manikaran-dusk.jpg",
+    "img/stream-cafe.jpg",
+    "img/tosh-cafe-view.jpg",
+    "img/clip-kasol-river.mp4",
+    "img/himachal-snow-peaks.jpg",
+    "img/clip-stream-bridge.mp4",
+    "img/cafe-fries.jpg",
+    "img/clip-forest-trail.mp4",
+    "img/clip-kutla-camp.mp4",
+    "img/clip-forest-river.mp4"
+   ],
+   "highlights": [
+    "A full day walking up to the Kutla meadow",
+    "Two nights in Tosh village",
+    "Kasol cafés, Chalal and the Manikaran hot springs",
+    "Rooms, cab, breakfasts and dinners in the price"
+   ],
+   "regular_price": null,
+   "choices": [
+    {
+     "group": "Stay",
+     "name": "Budget",
+     "add": 0
+    },
+    {
+     "group": "Stay",
+     "name": "Standard",
+     "add": null
+    },
+    {
+     "group": "Stay",
+     "name": "Premium",
+     "add": null
+    },
+    {
+     "group": "Room sharing",
+     "name": "Double",
+     "add": 0
+    },
+    {
+     "group": "Room sharing",
+     "name": "Single",
+     "add": null
+    },
+    {
+     "group": "Room sharing",
+     "name": "Triple",
+     "add": null
+    },
+    {
+     "group": "Cab",
+     "name": "Innova Crysta",
+     "add": null
+    }
    ]
   },
   {
@@ -1995,7 +2321,7 @@
    "image_url": "img/clip-kutla-camp.jpg",
    "sort": 44,
    "published": true,
-   "video_url": "",
+   "video_url": "img/stock-camp-pot.mp4",
    "extras": [
     "cinema-under-the-stars",
     "bonfire-night",
@@ -2113,6 +2439,63 @@
      "title": "Day 5, 4:00 pm",
      "text": "You reach Kasol."
     }
+   ],
+   "stops": "Kasol 1, Tosh 2, Kutla 1",
+   "photos": [
+    "img/kutla-trail-rock.jpg",
+    "img/clip-kutla-camp.mp4",
+    "img/clip-camp-cooking.mp4",
+    "img/manikaran-dusk.jpg",
+    "img/stream-cafe.jpg",
+    "img/tosh-cafe-view.jpg",
+    "img/clip-kasol-river.mp4",
+    "img/himachal-snow-peaks.jpg",
+    "img/clip-stream-bridge.mp4",
+    "img/cafe-fries.jpg"
+   ],
+   "highlights": [
+    "A night in a tent on the Kutla meadow",
+    "Dinner outdoors at camp",
+    "Every stop in the valley, from Kasol to Tosh",
+    "Rooms, tent, cab, breakfasts and dinners in the price"
+   ],
+   "regular_price": null,
+   "choices": [
+    {
+     "group": "Stay",
+     "name": "Budget",
+     "add": 0
+    },
+    {
+     "group": "Stay",
+     "name": "Standard",
+     "add": null
+    },
+    {
+     "group": "Stay",
+     "name": "Premium",
+     "add": null
+    },
+    {
+     "group": "Room sharing",
+     "name": "Double",
+     "add": 0
+    },
+    {
+     "group": "Room sharing",
+     "name": "Single",
+     "add": null
+    },
+    {
+     "group": "Room sharing",
+     "name": "Triple",
+     "add": null
+    },
+    {
+     "group": "Cab",
+     "name": "Innova Crysta",
+     "add": null
+    }
    ]
   },
   {
@@ -2161,7 +2544,56 @@
    "bookable": true,
    "pick": false,
    "group_prices": [],
-   "itinerary": []
+   "itinerary": [],
+   "stops": "Tosh 1",
+   "photos": [
+    "img/clip-forest-trail.mp4",
+    "img/himachal-snow-peaks.jpg",
+    "img/clip-forest-river.mp4"
+   ],
+   "highlights": [
+    "A forest climb from Tosh to an open meadow",
+    "3 to 5 km uphill, about 2 to 3 hours",
+    "Lunch in the meadow before the walk down"
+   ],
+   "regular_price": null,
+   "choices": [
+    {
+     "group": "Stay",
+     "name": "Budget",
+     "add": 0
+    },
+    {
+     "group": "Stay",
+     "name": "Standard",
+     "add": null
+    },
+    {
+     "group": "Stay",
+     "name": "Premium",
+     "add": null
+    },
+    {
+     "group": "Room sharing",
+     "name": "Double",
+     "add": 0
+    },
+    {
+     "group": "Room sharing",
+     "name": "Single",
+     "add": null
+    },
+    {
+     "group": "Room sharing",
+     "name": "Triple",
+     "add": null
+    },
+    {
+     "group": "Cab",
+     "name": "Innova Crysta",
+     "add": null
+    }
+   ]
   },
   {
    "id": "635dd833-f90b-4cb4-80f4-ea6b8a8a7fdc",
@@ -2208,7 +2640,21 @@
    "bookable": true,
    "pick": false,
    "group_prices": [],
-   "itinerary": []
+   "itinerary": [],
+   "stops": "Kutla 1",
+   "photos": [
+    "img/clip-kutla-camp.mp4",
+    "img/clip-camp-cooking.mp4",
+    "img/kutla-trail-rock.jpg",
+    "img/clip-forest-trail.mp4"
+   ],
+   "highlights": [
+    "Sleep in a tent on the Kutla meadow",
+    "A hot dinner outdoors",
+    "Tent, sleeping bag and mat arranged by us"
+   ],
+   "regular_price": null,
+   "choices": []
   },
   {
    "id": "ac7f1392-16b1-490e-b539-a8410e02927e",
@@ -2255,7 +2701,16 @@
    "bookable": false,
    "pick": false,
    "group_prices": [],
-   "itinerary": []
+   "itinerary": [],
+   "stops": "Village near the trail 1",
+   "photos": [],
+   "highlights": [
+    "Natural hot springs at the end of the climb",
+    "About 12 km each way, for people who like a long walk",
+    "The night in a village before an early start"
+   ],
+   "regular_price": null,
+   "choices": []
   },
   {
    "id": "258874e9-eaeb-43cd-b193-240ae3f735c8",
@@ -2305,7 +2760,7 @@
    "price": null,
    "image_url": "",
    "sort": 65,
-   "video_url": "",
+   "video_url": "img/stock-camp-stove.mp4",
    "published": true,
    "extras": [
     "cinema-under-the-stars",
@@ -2315,7 +2770,16 @@
    "bookable": false,
    "pick": false,
    "group_prices": [],
-   "itinerary": []
+   "itinerary": [],
+   "stops": "Grahan 1, Min Thach 1, Nagaru 1, Biskeri 1",
+   "photos": [],
+   "highlights": [
+    "Forest, high meadows and a snowy pass at about 4,200 m",
+    "A local trek guide for all five days",
+    "Tents, sleeping bags and mats arranged by us"
+   ],
+   "regular_price": null,
+   "choices": []
   },
   {
    "id": "21c6c4ce-6885-4ce3-b392-2f5e2d70479e",
@@ -2369,7 +2833,16 @@
    "bookable": true,
    "pick": true,
    "group_prices": [],
-   "itinerary": []
+   "itinerary": [],
+   "stops": "",
+   "photos": [],
+   "highlights": [
+    "Hadimba Temple and the lanes of Old Manali",
+    "Short walks, good for children and grandparents",
+    "A room to freshen up on arrival"
+   ],
+   "regular_price": null,
+   "choices": []
   },
   {
    "id": "57d5145e-4fc1-4e35-8d97-57b8126b6a59",
@@ -2423,7 +2896,16 @@
    "bookable": true,
    "pick": false,
    "group_prices": [],
-   "itinerary": []
+   "itinerary": [],
+   "stops": "",
+   "photos": [],
+   "highlights": [
+    "Drive through the Atal Tunnel into Lahaul",
+    "A different valley on the other side",
+    "Very little walking"
+   ],
+   "regular_price": null,
+   "choices": []
   },
   {
    "id": "1d88188a-6a3a-40b8-990a-545bc5284473",
@@ -2476,7 +2958,16 @@
    "bookable": true,
    "pick": false,
    "group_prices": [],
-   "itinerary": []
+   "itinerary": [],
+   "stops": "",
+   "photos": [],
+   "highlights": [
+    "Village paths and orchards from Vashisht",
+    "A tall waterfall at the end",
+    "A good first hike, 4 to 6 hours in all"
+   ],
+   "regular_price": null,
+   "choices": []
   },
   {
    "id": "4ae4e98b-7b2f-443c-85ed-85ad923ed0de",
@@ -2528,7 +3019,16 @@
    "bookable": true,
    "pick": false,
    "group_prices": [],
-   "itinerary": []
+   "itinerary": [],
+   "stops": "",
+   "photos": [],
+   "highlights": [
+    "Cafés and bakeries across the river from town",
+    "Small shops and live music",
+    "No fixed plan, so you go at your own pace"
+   ],
+   "regular_price": null,
+   "choices": []
   },
   {
    "id": "51695c20-0a07-5e4d-8c07-fdee7e9b87bb",
@@ -2653,6 +3153,52 @@
      "title": "Day 2, 4:30 pm",
      "text": "We drop you in Manali."
     }
+   ],
+   "stops": "Manali 1",
+   "photos": [],
+   "highlights": [
+    "Hadimba Temple, Vashisht, Old Manali and Mall Road",
+    "Through the Atal Tunnel to Sissu",
+    "A small bonfire in the evening",
+    "Private cab, room, breakfast and dinner in the price"
+   ],
+   "regular_price": null,
+   "choices": [
+    {
+     "group": "Stay",
+     "name": "Budget",
+     "add": 0
+    },
+    {
+     "group": "Stay",
+     "name": "Standard",
+     "add": null
+    },
+    {
+     "group": "Stay",
+     "name": "Premium",
+     "add": null
+    },
+    {
+     "group": "Room sharing",
+     "name": "Double",
+     "add": 0
+    },
+    {
+     "group": "Room sharing",
+     "name": "Single",
+     "add": null
+    },
+    {
+     "group": "Room sharing",
+     "name": "Triple",
+     "add": null
+    },
+    {
+     "group": "Cab",
+     "name": "Innova Crysta",
+     "add": null
+    }
    ]
   },
   {
@@ -2701,7 +3247,52 @@
    "bookable": true,
    "pick": false,
    "group_prices": [],
-   "itinerary": []
+   "itinerary": [],
+   "stops": "Manali 1",
+   "photos": [],
+   "highlights": [
+    "One day for temples and town",
+    "One day at Solang Valley",
+    "You pay only for the rides you want"
+   ],
+   "regular_price": null,
+   "choices": [
+    {
+     "group": "Stay",
+     "name": "Budget",
+     "add": 0
+    },
+    {
+     "group": "Stay",
+     "name": "Standard",
+     "add": null
+    },
+    {
+     "group": "Stay",
+     "name": "Premium",
+     "add": null
+    },
+    {
+     "group": "Room sharing",
+     "name": "Double",
+     "add": 0
+    },
+    {
+     "group": "Room sharing",
+     "name": "Single",
+     "add": null
+    },
+    {
+     "group": "Room sharing",
+     "name": "Triple",
+     "add": null
+    },
+    {
+     "group": "Cab",
+     "name": "Innova Crysta",
+     "add": null
+    }
+   ]
   },
   {
    "id": "2a7e5ccd-3d5a-4719-9541-b0015c4ba789",
@@ -2752,7 +3343,52 @@
    "bookable": true,
    "pick": false,
    "group_prices": [],
-   "itinerary": []
+   "itinerary": [],
+   "stops": "Manali 1",
+   "photos": [],
+   "highlights": [
+    "Solang Valley and Sissu in two days",
+    "An evening in Old Manali",
+    "Very little walking"
+   ],
+   "regular_price": null,
+   "choices": [
+    {
+     "group": "Stay",
+     "name": "Budget",
+     "add": 0
+    },
+    {
+     "group": "Stay",
+     "name": "Standard",
+     "add": null
+    },
+    {
+     "group": "Stay",
+     "name": "Premium",
+     "add": null
+    },
+    {
+     "group": "Room sharing",
+     "name": "Double",
+     "add": 0
+    },
+    {
+     "group": "Room sharing",
+     "name": "Single",
+     "add": null
+    },
+    {
+     "group": "Room sharing",
+     "name": "Triple",
+     "add": null
+    },
+    {
+     "group": "Cab",
+     "name": "Innova Crysta",
+     "add": null
+    }
+   ]
   },
   {
    "id": "7db6ba00-54b4-55ac-b50e-4e47f42b5b2e",
@@ -2808,7 +3444,52 @@
    "bookable": true,
    "pick": true,
    "group_prices": [],
-   "itinerary": []
+   "itinerary": [],
+   "stops": "Manali 2",
+   "photos": [],
+   "highlights": [
+    "Town, Solang Valley and Sissu, with a day for each",
+    "An evening by the river in Old Manali",
+    "Short walks, so it suits all ages"
+   ],
+   "regular_price": null,
+   "choices": [
+    {
+     "group": "Stay",
+     "name": "Budget",
+     "add": 0
+    },
+    {
+     "group": "Stay",
+     "name": "Standard",
+     "add": null
+    },
+    {
+     "group": "Stay",
+     "name": "Premium",
+     "add": null
+    },
+    {
+     "group": "Room sharing",
+     "name": "Double",
+     "add": 0
+    },
+    {
+     "group": "Room sharing",
+     "name": "Single",
+     "add": null
+    },
+    {
+     "group": "Room sharing",
+     "name": "Triple",
+     "add": null
+    },
+    {
+     "group": "Cab",
+     "name": "Innova Crysta",
+     "add": null
+    }
+   ]
   },
   {
    "id": "4e54f6f8-19f9-4293-bb63-3bc3f0d1b1c6",
@@ -2853,7 +3534,52 @@
    "bookable": true,
    "pick": false,
    "group_prices": [],
-   "itinerary": []
+   "itinerary": [],
+   "stops": "Manali 1",
+   "photos": [],
+   "highlights": [
+    "A long forest climb to a high open meadow",
+    "About 17 km in all",
+    "For people who already hike"
+   ],
+   "regular_price": null,
+   "choices": [
+    {
+     "group": "Stay",
+     "name": "Budget",
+     "add": 0
+    },
+    {
+     "group": "Stay",
+     "name": "Standard",
+     "add": null
+    },
+    {
+     "group": "Stay",
+     "name": "Premium",
+     "add": null
+    },
+    {
+     "group": "Room sharing",
+     "name": "Double",
+     "add": 0
+    },
+    {
+     "group": "Room sharing",
+     "name": "Single",
+     "add": null
+    },
+    {
+     "group": "Room sharing",
+     "name": "Triple",
+     "add": null
+    },
+    {
+     "group": "Cab",
+     "name": "Innova Crysta",
+     "add": null
+    }
+   ]
   }
  ],
  "departures": [],
