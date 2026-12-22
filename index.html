@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#d3e8f6">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Taarova Himalayan trips</title>
-<meta name="claude:search" content="Homepage of Taarova, a Himalayan travel brand with trips to Kedarnath, Badrinath, Kasol, Tosh, Manali, Jibhi and Ladakh. Visitors search by place, month and company, filter trips, browse experiences and photos, open a trip page and send an enquiry. Bright sky blue and green design with travel photos and a night section for outdoor cinema. A travel agency or tour operator website.">
+<meta name="claude:search" content="Homepage of Taarova, a Himalayan travel brand with trips to Kedarnath, Badrinath, Kasol, Tosh, Manali, Jibhi and Ladakh. Visitors build a one or two day plan for Kasol, Tosh or Manali with an optional guide, search by place, month and company, filter trips, browse experiences and photos, open a trip page and send an enquiry. Bright sky blue and green design with travel photos and a night section for outdoor cinema. A travel agency or tour operator website.">
 <meta name="description" content="Group and private Himalayan trips: Kedarnath and Badrinath yatra, Kasol and Tosh, Manali, Jibhi and Ladakh, with local drivers and stays.">
 <meta property="og:title" content="Taarova Himalayan trips">
 <meta property="og:description" content="Group and private trips in Himachal, Uttarakhand and Ladakh.">
@@ -18,7 +18,7 @@
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,400..800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=2">
+<link rel="stylesheet" href="css/site.css?v=3">
 </head>
 <body>
 <nav id="nav" aria-label="Main"></nav>
@@ -27,15 +27,20 @@
   <h1 id="hero-title"><span>You pick the mountain.</span> <span>We plan the rest.</span></h1>
   <div class="lead">
     <p id="hero-note">Group and private trips in Himachal, Uttarakhand and Ladakh, with drivers and stays we know ourselves.</p>
-    <a class="btn gold" href="#trips">See all trips</a>
-    <a class="btn line" href="#enquire">Ask for a custom trip</a>
+    <a class="btn gold" href="#plan">Plan my trip</a>
+    <a class="btn line" href="#trips">See longer trips</a>
   </div>
   <div class="collage" id="collage"></div>
 </div></header>
 
 <main>
+<section class="band" id="plan"><div class="wrap">
+  <div class="head"><h2>Plan your days in the hills</h2><p class="soft">Choose a place and what suits you. We pick you up, book your room and send you the plan.</p></div>
+  <div id="planner"></div>
+</div></section>
+
 <section class="band" id="trips"><div class="wrap">
-  <h2>Trips</h2>
+  <h2>Longer trips</h2>
   <form class="search" id="search" role="search">
     <label>Where to?<select id="s-where"><option value="">Anywhere</option></select></label>
     <label>When<select id="s-when"><option value="">Any month</option></select></label>
@@ -91,7 +96,7 @@
 
 <section class="band sky" id="enquire"><div class="wrap ask">
   <div>
-    <h2>Plan your trip</h2>
+    <h2>Send us your plan</h2>
     <p>Tell us where and when. We'll contact you with dates and a quote.</p>
     <h3>See everything before you pay</h3><p>Every trip page shows what's included and what isn't.</p>
     <h3>Mountain roads close</h3><p>Each trip page says what we do when that happens.</p>
@@ -101,6 +106,6 @@
 </main>
 <footer id="footer"></footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4/dist/umd/supabase.js" integrity="sha384-sLWJsCmP+Z4Qn+HgF7Hi64Djta4fZMu0fcgi3uUL3GFV/ubx2G86LPOuMf7+ZIyX" crossorigin="anonymous"></script>
-<script type="module" src="js/home.js?v=2"></script>
+<script type="module" src="js/home.js?v=3"></script>
 </body>
 </html>
