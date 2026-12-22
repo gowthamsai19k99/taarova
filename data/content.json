@@ -101,23 +101,28 @@
    "itinerary": [
     {
      "text": "Drive along the Alaknanda and Mandakini rivers, with a stop at Dhari Devi temple.",
-     "title": "Haridwar to Guptkashi"
+     "title": "Haridwar to Guptkashi",
+     "stay": "Guptkashi"
     },
     {
      "text": "Early transfer to Sonprayag and Gaurikund, then the trek up. Night at Kedarnath.",
-     "title": "Trek to Kedarnath"
+     "title": "Trek to Kedarnath",
+     "stay": "Kedarnath"
     },
     {
      "text": "Morning darshan, then walk down and drive to Guptkashi.",
-     "title": "Kedarnath darshan and return"
+     "title": "Kedarnath darshan and return",
+     "stay": "Guptkashi"
     },
     {
      "text": "A long, scenic mountain drive. Evening aarti at Badrinath if the road is on time.",
-     "title": "Drive to Badrinath"
+     "title": "Drive to Badrinath",
+     "stay": "Badrinath"
     },
     {
      "text": "Morning darshan, a visit to Mana, then drive down to Rudraprayag.",
-     "title": "Badrinath and Mana village"
+     "title": "Badrinath and Mana village",
+     "stay": "Rudraprayag"
     },
     {
      "text": "Reach Haridwar by evening.",
@@ -142,7 +147,11 @@
    "published": true,
    "updated_at": "2026-12-22T00:06:22.959726+00:00",
    "bookable": false,
-   "group_prices": []
+   "group_prices": [],
+   "end_city": "Haridwar",
+   "other_start": "",
+   "group_size": "",
+   "packing": []
   },
   {
    "id": "024dc97e-b0b0-5078-890f-7e88ed417f3d",
@@ -177,39 +186,48 @@
    "itinerary": [
     {
      "title": "Haridwar to Barkot",
-     "text": "Drive up through Dehradun and Mussoorie into the Yamuna valley."
+     "text": "Drive up through Dehradun and Mussoorie into the Yamuna valley.",
+     "stay": "Barkot"
     },
     {
      "title": "Yamunotri",
-     "text": "Drive to Janki Chatti, walk or ride up to the temple, then return to Barkot."
+     "text": "Drive to Janki Chatti, walk or ride up to the temple, then return to Barkot.",
+     "stay": "Barkot"
     },
     {
      "title": "Barkot to Uttarkashi",
-     "text": "A shorter drive, with time for the Vishwanath temple in the evening."
+     "text": "A shorter drive, with time for the Vishwanath temple in the evening.",
+     "stay": "Uttarkashi"
     },
     {
      "title": "Gangotri",
-     "text": "Drive along the Bhagirathi to Gangotri for darshan, then return to Uttarkashi."
+     "text": "Drive along the Bhagirathi to Gangotri for darshan, then return to Uttarkashi.",
+     "stay": "Uttarkashi"
     },
     {
      "title": "Uttarkashi to Guptkashi",
-     "text": "A long mountain drive to the Mandakini valley."
+     "text": "A long mountain drive to the Mandakini valley.",
+     "stay": "Guptkashi"
     },
     {
      "title": "Trek to Kedarnath",
-     "text": "Early transfer to Sonprayag and Gaurikund, then the trek up. Night at Kedarnath."
+     "text": "Early transfer to Sonprayag and Gaurikund, then the trek up. Night at Kedarnath.",
+     "stay": "Kedarnath"
     },
     {
      "title": "Kedarnath darshan and return",
-     "text": "Morning darshan, then walk down and drive to Guptkashi."
+     "text": "Morning darshan, then walk down and drive to Guptkashi.",
+     "stay": "Guptkashi"
     },
     {
      "title": "Drive to Badrinath",
-     "text": "A scenic drive, with evening aarti if the road is on time."
+     "text": "A scenic drive, with evening aarti if the road is on time.",
+     "stay": "Badrinath"
     },
     {
      "title": "Badrinath and Mana village",
-     "text": "Morning darshan, a visit to Mana, then drive down to Rudraprayag."
+     "text": "Morning darshan, a visit to Mana, then drive down to Rudraprayag.",
+     "stay": "Rudraprayag"
     },
     {
      "title": "Back to Haridwar",
@@ -234,17 +252,21 @@
    "published": true,
    "updated_at": "2026-12-22T00:06:22.959726+00:00",
    "bookable": false,
-   "group_prices": []
+   "group_prices": [],
+   "end_city": "Haridwar",
+   "other_start": "",
+   "group_size": "",
+   "packing": []
   },
   {
    "id": "663db7b9-a3bd-47f9-87ba-1fdf5fb52b46",
    "slug": "kasol-tosh-group-trip",
    "destination_slug": "kasol-tosh",
-   "name": "Kasol + Tosh group trip",
+   "name": "Kasol and Tosh, Delhi to Delhi",
    "summary": "A long weekend from Delhi: one night by the river in Kasol, one night up in Tosh with a bonfire.",
    "nights": 2,
    "start_city": "Delhi",
-   "price": 6799,
+   "price": null,
    "price_unit": "person",
    "dates": "Weekends, dates on request",
    "months": [
@@ -272,20 +294,35 @@
    "image_url": "img/himachal-snow-peaks.jpg",
    "itinerary": [
     {
-     "text": "Overnight travel with the group.",
-     "title": "Friday night: leave Delhi"
+     "title": "Leave Delhi in the evening",
+     "text": "Meet the group at Kashmiri Gate, Delhi, and travel through the night. The road is flat to Chandigarh, then climbs through the hills to Bhuntar.",
+     "drive": "About 500 km, 11 to 13 hours",
+     "stay": "On the road"
     },
     {
-     "text": "Check in, walk to Chalal village and spend the evening at the riverside cafés.",
-     "title": "Saturday: Kasol"
+     "title": "Kasol and Chalal",
+     "text": "Check in and rest. Then walk through the pines to Chalal village and spend the evening at the riverside cafés.",
+     "drive": "Short walks",
+     "stay": "Kasol",
+     "meals": "Dinner"
     },
     {
-     "text": "Visit Manikaran, drive to Barshaini and go up to Tosh. Bonfire at night, weather permitting.",
-     "title": "Sunday: Manikaran and Tosh"
+     "title": "Manikaran and Tosh",
+     "text": "Visit the gurudwara, the temple and the hot springs at Manikaran, then drive through Barshaini up to Tosh. Bonfire at night, weather permitting.",
+     "drive": "About 21 km, 1 to 1.5 hours",
+     "stay": "Tosh",
+     "meals": "Breakfast and dinner"
     },
     {
-     "text": "Morning walk around the village, then overnight travel. Reach Delhi on Tuesday morning.",
-     "title": "Monday: Tosh and return"
+     "title": "Tosh, then back towards Delhi",
+     "text": "A morning walk around the village, then drive down and travel through the night.",
+     "drive": "About 520 km, overnight",
+     "stay": "On the road",
+     "meals": "Breakfast"
+    },
+    {
+     "title": "Reach Delhi",
+     "text": "We drop you at Kashmiri Gate or Majnu Ka Tilla in the morning. Leave some spare time before an onward train or flight, because mountain roads can be slow."
     }
    ],
    "includes": [
@@ -306,7 +343,11 @@
    "published": true,
    "updated_at": "2026-12-22T00:06:22.959726+00:00",
    "bookable": true,
-   "group_prices": []
+   "group_prices": [],
+   "end_city": "Delhi",
+   "other_start": "plan:kasol-tosh-three-days",
+   "group_size": "",
+   "packing": []
   },
   {
    "id": "931ab161-53d3-4410-80ab-930b75e0f423",
@@ -339,23 +380,28 @@
    "itinerary": [
     {
      "text": "Overnight bus to Manali.",
-     "title": "Night before: leave Delhi"
+     "title": "Leave Delhi at night",
+     "stay": "Overnight bus"
     },
     {
      "text": "Check in, rest, then Manu temple and the café street.",
-     "title": "Old Manali"
+     "title": "Old Manali",
+     "stay": "Manali"
     },
     {
      "text": "Solang Valley, or Sissu if the Atal Tunnel road is open.",
-     "title": "Snow day"
+     "title": "Snow day",
+     "stay": "Manali"
     },
     {
      "text": "Naggar Castle and a slow evening around the fire.",
-     "title": "Naggar and bonfire"
+     "title": "Naggar and bonfire",
+     "stay": "Manali"
     },
     {
      "text": "Free morning, then overnight travel. Reach Delhi the next morning.",
-     "title": "Return"
+     "title": "Return",
+     "stay": "Overnight bus"
     }
    ],
    "includes": [
@@ -375,7 +421,11 @@
    "published": true,
    "updated_at": "2026-12-22T00:06:22.959726+00:00",
    "bookable": true,
-   "group_prices": []
+   "group_prices": [],
+   "end_city": "Delhi",
+   "other_start": "",
+   "group_size": "",
+   "packing": []
   },
   {
    "id": "41230f1c-b3be-41eb-9d2a-3efd8913dc77",
@@ -413,19 +463,23 @@
    "itinerary": [
     {
      "text": "Check in, rest and take an easy walk through Old Manali.",
-     "title": "Arrive in Manali"
+     "title": "Arrive in Manali",
+     "stay": "Manali"
     },
     {
      "text": "A private cab day in the snow or meadows, depending on the season.",
-     "title": "Solang Valley"
+     "title": "Solang Valley",
+     "stay": "Manali"
     },
     {
      "text": "Naggar Castle, then a private film night or candlelight dinner.",
-     "title": "Naggar and your evening"
+     "title": "Naggar and your evening",
+     "stay": "Manali"
     },
     {
      "text": "Hadimba temple and Mall Road before your bus.",
-     "title": "Leave Manali"
+     "title": "Leave Manali",
+     "stay": "Overnight bus"
     }
    ],
    "includes": [
@@ -446,7 +500,11 @@
    "published": true,
    "updated_at": "2026-12-22T00:06:22.959726+00:00",
    "bookable": true,
-   "group_prices": []
+   "group_prices": [],
+   "end_city": "Delhi",
+   "other_start": "",
+   "group_size": "",
+   "packing": []
   },
   {
    "id": "d3e14917-694f-42f7-ab32-e3f50c988557",
@@ -483,19 +541,23 @@
    "itinerary": [
     {
      "text": "Check in and a relaxed evening near the hotel.",
-     "title": "Arrive in Manali"
+     "title": "Arrive in Manali",
+     "stay": "Manali"
     },
     {
      "text": "Hadimba temple, Vashisht hot springs and Mall Road.",
-     "title": "Around Manali"
+     "title": "Around Manali",
+     "stay": "Manali"
     },
     {
      "text": "A full day for snow play or the ropeway.",
-     "title": "Solang Valley"
+     "title": "Solang Valley",
+     "stay": "Manali"
     },
     {
      "text": "Naggar Castle, the art gallery and shawl shops.",
-     "title": "Naggar and Kullu"
+     "title": "Naggar and Kullu",
+     "stay": "Manali"
     },
     {
      "text": "Breakfast and drop at the bus stand.",
@@ -519,7 +581,11 @@
    "published": true,
    "updated_at": "2026-12-22T00:06:22.959726+00:00",
    "bookable": true,
-   "group_prices": []
+   "group_prices": [],
+   "end_city": "Manali",
+   "other_start": "",
+   "group_size": "",
+   "packing": []
   },
   {
    "id": "703b7c65-de36-4f83-9fec-828f0fbaf9fe",
@@ -552,31 +618,38 @@
    "itinerary": [
     {
      "text": "Through the Atal Tunnel into Lahaul.",
-     "title": "Manali to Jispa"
+     "title": "Manali to Jispa",
+     "stay": "Jispa"
     },
     {
      "text": "A long day over Baralacha La and Tanglang La.",
-     "title": "Jispa to Leh"
+     "title": "Jispa to Leh",
+     "stay": "Leh"
     },
     {
      "text": "A slow day to get used to the altitude.",
-     "title": "Rest in Leh"
+     "title": "Rest in Leh",
+     "stay": "Leh"
     },
     {
      "text": "Over Khardung La to Diskit and Hunder.",
-     "title": "Leh to Nubra Valley"
+     "title": "Leh to Nubra Valley",
+     "stay": "Nubra Valley"
     },
     {
      "text": "Along the Shyok river to the lake.",
-     "title": "Nubra to Pangong"
+     "title": "Nubra to Pangong",
+     "stay": "Pangong"
     },
     {
      "text": "Sunrise at the lake, then back over Chang La.",
-     "title": "Pangong to Leh"
+     "title": "Pangong to Leh",
+     "stay": "Leh"
     },
     {
      "text": "Thiksey, Hemis and Shanti Stupa.",
-     "title": "Monasteries around Leh"
+     "title": "Monasteries around Leh",
+     "stay": "Leh"
     },
     {
      "text": "Breakfast and airport drop.",
@@ -602,7 +675,11 @@
    "published": true,
    "updated_at": "2026-12-22T00:06:22.959726+00:00",
    "bookable": true,
-   "group_prices": []
+   "group_prices": [],
+   "end_city": "Leh",
+   "other_start": "",
+   "group_size": "",
+   "packing": []
   }
  ],
  "experiences": [
@@ -1147,9 +1224,48 @@
    "cinema_couple_price": 1999,
    "accounts_open": false,
    "guide_free_from": 8,
-   "guide_price": null,
+   "guide_price": 1500,
    "opening_url": "img/opening-wide.mp4",
-   "opening_tall_url": "img/opening-tall.mp4"
+   "opening_tall_url": "img/opening-tall.mp4",
+   "packing": [
+    "Warm layers and a jacket, because evenings are cold even in summer",
+    "A rain jacket",
+    "Walking shoes with good grip",
+    "Your own medicines",
+    "A water bottle you can refill",
+    "A power bank and a small torch",
+    "A valid photo ID",
+    "Some cash, because small villages may not have an ATM"
+   ],
+   "faqs": [
+    {
+     "title": "Can I come alone?",
+     "text": "Yes. Join a group trip on a fixed date, or ask us to plan a trip just for you."
+    },
+    {
+     "title": "When do I pay?",
+     "text": "You pay a deposit only after you agree to the quote. The quote says how much it is and when the rest is due."
+    },
+    {
+     "title": "What happens if snow or rain closes the road?",
+     "text": "We offer a safe alternative route, stay or date where we can. If we cancel before the trip starts, you choose new dates or a refund of what you paid us."
+    },
+    {
+     "title": "Can I choose where I start?",
+     "text": "Yes. Tell us your city in the enquiry, and we include the travel in your quote or meet you in the mountains."
+    },
+    {
+     "title": "Do I need any documents?",
+     "text": "Carry a valid photo ID. Some places also need a permit or registration, and we tell you which ones with your quote."
+    }
+   ],
+   "from_city": "Delhi",
+   "city_bus_price": null,
+   "city_cab_price": null,
+   "city_cab_from": 4,
+   "city_cab_seats": 6,
+   "city_pickup": "Kashmiri Gate, Delhi",
+   "city_drop": "Kashmiri Gate or Majnu Ka Tilla, Delhi"
   }
  ],
  "plans": [
@@ -1447,6 +1563,14 @@
    ],
    "itinerary": [
     {
+     "title": "Day 1",
+     "text": "Kasol, Chalal and Manikaran"
+    },
+    {
+     "title": "Day 2",
+     "text": "Tosh village and waterfall"
+    },
+    {
      "title": "Day 1, 9:00 am",
      "text": "We meet you at the Kasol bus stand or your room. Freshen up and leave your bags."
     },
@@ -1548,6 +1672,18 @@
    "pick": true,
    "group_prices": [],
    "itinerary": [
+    {
+     "title": "Day 1",
+     "text": "Kasol and Chalal"
+    },
+    {
+     "title": "Day 2",
+     "text": "Manikaran and Tosh"
+    },
+    {
+     "title": "Day 3",
+     "text": "Tosh waterfall and back"
+    },
     {
      "title": "Day 1, 10:00 am",
      "text": "We meet you at the Kasol bus stand or your room. Freshen up and leave your bags."
@@ -1652,6 +1788,22 @@
    "pick": true,
    "group_prices": [],
    "itinerary": [
+    {
+     "title": "Day 1",
+     "text": "Kasol and Chalal"
+    },
+    {
+     "title": "Day 2",
+     "text": "Manikaran and Tosh"
+    },
+    {
+     "title": "Day 3",
+     "text": "Walk to Kutla"
+    },
+    {
+     "title": "Day 4",
+     "text": "Tosh waterfall and back"
+    },
     {
      "title": "Day 1, 10:00 am",
      "text": "We meet you at the Kasol bus stand or your room. Freshen up and leave your bags."
@@ -1772,6 +1924,26 @@
    "pick": true,
    "group_prices": [],
    "itinerary": [
+    {
+     "title": "Day 1",
+     "text": "Kasol and Chalal"
+    },
+    {
+     "title": "Day 2",
+     "text": "Manikaran and Tosh"
+    },
+    {
+     "title": "Day 3",
+     "text": "Up to Kutla for the night"
+    },
+    {
+     "title": "Day 4",
+     "text": "Down to Tosh"
+    },
+    {
+     "title": "Day 5",
+     "text": "Tosh waterfall and back"
+    },
     {
      "title": "Day 1, 10:00 am",
      "text": "We meet you at the Kasol bus stand or your room. Freshen up and leave your bags."
@@ -2506,5 +2678,6 @@
    "itinerary": []
   }
  ],
- "departures": []
+ "departures": [],
+ "posts": []
 }
