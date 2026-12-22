@@ -5,6 +5,7 @@ Website for Himalayan trips: public pages, traveller accounts and an admin area.
 | Page | Who it is for |
 |---|---|
 | `index.html`, `trip.html` | Everyone: search, trips, experiences, photos, enquiry form |
+| `blog.html` | Everyone: posts written in Admin |
 | `account.html` | Travellers: sign up, log in, see enquiries and quotes |
 | `admin.html` | The team: enquiries, trips, prices, photos, contact details |
 | `terms.html`, `privacy.html`, `404.html` | Everyone |
@@ -56,6 +57,14 @@ The key in `js/config.js` is the publishable key and is safe in a public reposit
 Use `admin.html`. Photos are made smaller automatically before upload. Without a photo, a card shows a drawing. **Day plans** holds the 1 and 2 day plans for Kasol and Manali. Add a price there and the planner shows a total. Tick the **extras** each plan offers, such as a bonfire or live music; their names and prices are under **Experiences**. Tick **Main package** to show a plan in the Kasol or Manali section of the homepage, and use **Price by group size** to give it a price for 1, 2, 4 or 8 people; the text and the choices for **Make your own trip** are under **Destinations**. An experience with a photo gets its own scene to swipe to. Untick **Open for booking** to show a seasonal trek without letting people book it. The guide price and the group size that gets a free guide are in **Website details**. The homepage opens with a video. Change or remove it in **Website details**; without a video, the opening photo shows. The two opening videos, `opening-wide` and `opening-tall`, are stock clips from Pexels (numbers 11800509 and 19956283), so never present them as your own trips. To change the full-screen photo at the top of the homepage, open Photos, edit the photo that has 1 in the opening photo box and choose a new picture. Use a wide one, 2,500 pixels or more.
 
 **Group trips** holds trips with fixed dates. Add the dates, the last day to register and the number of places, and the trip appears at the top of the homepage, in the place bar and in a pop-up. People who register are listed under the trip in Admin only. Set someone to **Confirmed** to count them as booked, and type places booked by phone or WhatsApp in the trip itself. A trip leaves the website on the day after it starts. **Full itinerary** in a day plan takes one line per time, such as `Day 1, 9:00 am | What happens`.
+
+To give one trip several dates, use **Add another date** on a group trip. Dates with the same **Full itinerary to link to** are shown together, on the homepage and on that trip's page.
+
+In **Trips**, each line of **Day by day** can also hold the distance, where people sleep and the meals. **Same trip from another city** adds the Start from switch. The packing list and questions on every trip page are in **Website details**.
+
+In **Website details**, the guide price is per day for the whole group, and the Delhi bus and cab prices are what the customer pays for the way there and back. Never put your own costs there, because the website can read them.
+
+**Blog** holds the posts. A new post is a draft that only admins can read until **Show on the website** is ticked. The Blog link and the homepage section appear once a post is live.
 
 `data/content.json` is a saved copy that the site shows if the database can't be reached. It does not update by itself, so refresh it after big price changes.
 
