@@ -1,8 +1,9 @@
-import { names, $, esc, inr, pic, isClip, clip, playClips, priceFor, tripUrl, plural, MONTHS, LIKES, WHO, loadContent, getUser, shell, footer, enquiryForm, spy, longDay } from './common.js?v=18';
-import { upcoming, isOpen, register, span, booked, left, shortDay } from './groups.js?v=18';
-import { catalog, placeBar, card, wireCards, stops, baseOf, reviewsOf, starText, saving, length, stopLine, WA, askOn } from './catalog.js?v=18';
-import { hire, guideCost } from './package.js?v=18';
-import { planName } from './plan.js?v=18';
+import { names, $, esc, inr, pic, isClip, clip, playClips, priceFor, tripUrl, plural, MONTHS, LIKES, WHO, loadContent, getUser, shell, footer, enquiryForm, spy, longDay } from './common.js?v=19';
+import { upcoming, isOpen, register, span, booked, left, shortDay } from './groups.js?v=19';
+import { catalog, placeBar, card, wireCards, stops, baseOf, reviewsOf, starText, saving, length, stopLine, WA, askOn } from './catalog.js?v=19';
+import { hire, guideCost } from './package.js?v=19';
+import { planName } from './plan.js?v=19';
+import { heart } from './saved.js?v=19';
 
 shell(null);
 const [c, user] = await Promise.all([loadContent(), getUser()]);
@@ -176,7 +177,7 @@ if (!t) {
   <div class="shotgrid" data-n="${show}">${!shots[0].image_url ? pic(shots[0]) : shots.slice(0, show).map((x, i) => `<button type="button" data-shot="${i}" aria-label="Open photo ${i + 1} of ${shots.length}">${pic(x, i === 0)}</button>`).join('')}${seeAll}</div>
   <div class="tour-cols"><div class="tour-main">
     <header class="tour-head"><h1>${esc(t.name)}</h1><p class="tour-days"><b>${length(me)}</b>${me.stops.length ? `<span>${stopLine(me)}</span>` : ''}${said.length ? starText(said) : ''}</p>
-      <p class="crumbs"><a href="index.html">Home</a><a href="packages.html">All trips</a><span>${esc(t.name)}</span></p><p>${esc(t.summary)}</p></header>
+      <p class="crumbs"><a href="index.html">Home</a><a href="packages.html">All trips</a><span>${esc(t.name)}</span></p><p>${esc(t.summary)}</p><div class="keep">${heart(key, t.name, true)}<button type="button" class="sv sv-w" data-share><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4M5 12v8h14v-8"/></svg><span>Send to a friend</span></button><span class="small" id="shared" role="status"></span></div></header>
     <div class="tabs2" role="tablist" aria-label="Trip or reviews"><button type="button" role="tab" id="tab-plan" aria-controls="pane-plan" aria-selected="true">Trip plan</button><button type="button" role="tab" id="tab-says" aria-controls="pane-says" aria-selected="false" tabindex="-1">Reviews${said.length ? ` (${said.length})` : ''}</button></div>
     <div id="pane-plan" role="tabpanel" aria-labelledby="tab-plan">
     <div class="jump" id="jump" role="navigation" aria-label="On this page"><div class="wrap">${parts.map(([id, name]) => `<a href="#${id}">${name}</a>`).join('')}</div></div>
@@ -237,9 +238,17 @@ if (!t) {
     if (a) { e.preventDefault(); $(a.hash.slice(1)).scrollIntoView(); }
     if (shot || e.target.closest('#gal-all')) album(shot ? +shot.dataset.shot : 0);
     const talk = e.target.closest('[data-chat]'); if (talk) { document.querySelector('.help')?.remove(); askOn(talk, t.name, wa, () => st.text); }
+    if (e.target.closest('[data-share]')) share();
     if (e.target.closest('[data-join]')) register(dates.find(d => d.id === st.date), s);
     if (e.target.closest('[data-act]')) st.date ? register(dates.find(d => d.id === st.date), s) : $('book').scrollIntoView();
   });
+  async function share() {
+    const url = new URL(me.url, location.href).href;
+    try {
+      if (navigator.share) return await navigator.share({ title: t.name, text: `Shall we do this one? ${t.name}`, url });
+      await navigator.clipboard.writeText(url); $('shared').textContent = 'Link copied.';
+    } catch (x) { if (x.name !== 'AbortError') $('shared').textContent = 'Copy the address of this page to share it.'; }
+  }
   // Trip plan and reviews. The arrow keys move between them too.
   const tabs = [$('tab-plan'), $('tab-says')];
   const show2 = b => { tabs.forEach(x => { const on = x === b; x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1; $(x.getAttribute('aria-controls')).hidden = !on; }); };

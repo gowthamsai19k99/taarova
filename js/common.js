@@ -1,6 +1,6 @@
-import { SUPABASE_URL, SUPABASE_KEY } from './config.js?v=18';
-import { drawing, skyline } from './peaks.js?v=18';
-import { chat } from './chat.js?v=18';
+import { SUPABASE_URL, SUPABASE_KEY } from './config.js?v=19';
+import { drawing, skyline } from './peaks.js?v=19';
+import { chat } from './chat.js?v=19';
 
 export const sb = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
 // Trips and photos load through a client with no login, so a slow login check can never hold up the page.
@@ -80,6 +80,13 @@ export const getUser = async (wait = 2500) => {
   const late = new Promise(r => setTimeout(r, wait));
   try { return (await Promise.race([sb.auth.getSession(), late]))?.data.session?.user || null; } catch { return null; }
 };
+// Fills in the name and number of someone who is logged in. What they already typed stays.
+export async function fillIn(name, phone) {
+  const u = await getUser(); if (!u) return;
+  const { data } = await sb.from('profiles').select('full_name,phone').eq('id', u.id).maybeSingle();
+  if (data && !name.value) name.value = data.full_name;
+  if (data && !phone.value) phone.value = data.phone;
+}
 export const isAdmin = async () => {
   const { data } = await sb.from('admins').select('user_id').maybeSingle();
   return !!data;
@@ -163,6 +170,7 @@ export function enquiryForm(el, { items, selected, settings, user, brief, extra,
     if (!$('e-item').value) $('e-item').value = 'Custom trip';
   } catch { /* storage is optional */ }
   const form = $('enq');
+  fillIn($('e-name'), $('e-phone')).catch(() => {});
   form.oninput = () => { try { sessionStorage.setItem(KEY, JSON.stringify(Object.fromEntries(ids.map(i => [i, $('e-' + i).value])))); } catch { /* optional */ } };
   // One person is solo and a couple is two, until the visitor says otherwise.
   $('e-party').onchange = e => {

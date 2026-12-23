@@ -1,4 +1,5 @@
-import { sb, $, esc, inr, pic, safeUrl, MONTHS, WHO, TAGS, LIKES, LEVELS, STATUS, plural, getUser, isAdmin } from './common.js?v=18';
+import { sb, $, esc, inr, pic, safeUrl, MONTHS, WHO, TAGS, LIKES, LEVELS, STATUS, plural, getUser, isAdmin } from './common.js?v=19';
+import { reminders } from './reminders.js?v=19';
 
 // The database checks admin rights on every read and write. This page only decides what to show.
 const main = $('main');
@@ -42,9 +43,10 @@ const KINDS = {
     ['packing', 'What to pack, shown on every trip page. One per line', 'lines'], ['faqs', 'Questions, shown on every trip page. One per line: Question | Answer', 'days'],
     ['start_points', 'Other places people can start from. One per line: Destination | Town | Extra per person in ₹, there and back. For example: kasol-tosh | Bhuntar | 500. Leave the number empty for "Price in your quote"', 'choices'],
     ['reviews', 'Reviews from real travellers. One per line: Name | Stars | Exact trip name | What they said. They show on that trip only', 'reviews'],
+    ['community_url', 'WhatsApp community or channel link for everyone with an account (https://chat.whatsapp.com/… or https://whatsapp.com/channel/…)', 'text'],
     ['accounts_open', 'Let travellers create accounts (set up email sending first, see README)', 'bool']] }
 };
-const TABS = { enquiries: 'Enquiries', departures: 'Group trips', plans: 'Day plans', trips: 'Trips', experiences: 'Experiences', destinations: 'Destinations', gallery: 'Photos', posts: 'Blog', site_settings: 'Website details' };
+const TABS = { enquiries: 'Enquiries', departures: 'Group trips', reminders: 'Reminders', trip_reviews: 'Reviews', plans: 'Day plans', trips: 'Trips', experiences: 'Experiences', destinations: 'Destinations', gallery: 'Photos', posts: 'Blog', site_settings: 'Website details' };
 
 function login(message = '') {
   main.innerHTML = `<section class="band"><div class="narrow"><div class="head"><div><h1>Admin log in</h1><p class="soft">For the Taarova team. Travellers can <a href="account.html">log in here</a>.</p></div></div>
@@ -79,6 +81,8 @@ async function open(tab) {
   document.querySelectorAll('#tabs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.t === tab));
   $('body').innerHTML = '<p class="soft">Loading…</p>';
   if (tab === 'enquiries') return enquiries();
+  if (tab === 'reminders') return reminders($('body'), () => current === 'reminders');
+  if (tab === 'trip_reviews') return said();
   const order = tab === 'site_settings' ? 'id' : tab === 'departures' ? 'starts_on' : tab === 'posts' ? 'published_on' : 'sort';
   const [r, d, x, p, t] = await Promise.all([sb.from(tab).select('*').order(order), sb.from('destinations').select('slug,name').order('sort'), sb.from('experiences').select('slug,name').order('sort'), sb.from('plans').select('slug,name,days').order('sort'), sb.from('trips').select('slug,name').order('sort')]);
   if (current !== tab) return;
@@ -230,11 +234,13 @@ function saveCsv(data, cols = ['created_at', 'name', 'phone', 'item', 'party', '
   a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }
 
+const waLink = u => !u || /^https:\/\/chat\.whatsapp\.com\/[\w?=&-]{5,200}$/.test(u), BADLINK = 'Paste the invite link from WhatsApp. It starts with https://chat.whatsapp.com/';
 const waNumber = p => { const n = p.replace(/\D/g, ''); return n.length === 10 ? '91' + n : n.replace(/^0+/, ''); };
 
 // Every group trip with the people who signed up. Confirming someone adds them to the places booked on the website.
 async function groups(trips) {
-  const r = await sb.from('registrations').select('*').order('created_at').limit(1000);
+  const [r, info] = await Promise.all([sb.from('registrations').select('*').order('created_at').limit(1000), sb.from('group_info').select('*')]);
+  const more = id => info.data?.find(x => x.departure_id === id) || { group_url: '', note: '' };
   if (current !== 'departures') return;
   if (r.error) { $('body').innerHTML = fail(r.error); return; }
   const waiting = r.data.filter(x => x.status === 'new').length;
@@ -242,7 +248,7 @@ async function groups(trips) {
     <div class="list">${trips.map((d, i) => { const who = r.data.filter(x => x.departure_id === d.id); return `<section class="item gt-admin"><div class="thumb">${pic(d)}</div><div class="grow"><h3>${esc(d.name)}</h3><p class="small">${esc(d.starts_on)} to ${esc(d.ends_on)}. Register by ${esc(d.register_by)}. ${d.booked_direct + d.booked_site} of ${d.seats} places booked${d.booked_direct ? ` (${d.booked_direct} by phone or WhatsApp)` : ''}.</p></div>
       ${d.published ? d.registration_open ? '' : '<span class="state cancelled">Closed</span>' : '<span class="state cancelled">Hidden</span>'}${who.length ? `<button class="btn line" data-csv="${i}">Download list</button>` : ''}<button class="btn line" data-copy="${i}">Add another date</button><button class="btn white" data-i="${i}">Edit</button>
       <ul>${who.map(x => `<li data-id="${x.id}"><div><strong>${esc(x.name)}</strong>, ${plural(x.people, 'person', 'people')}<br><a href="tel:+${waNumber(x.phone)}">${esc(x.phone)}</a> · <a href="https://wa.me/${waNumber(x.phone)}" target="_blank" rel="noopener">WhatsApp</a>${x.notes ? `<br>${esc(x.notes)}` : ''}</div>
-        <select aria-label="Status for ${esc(x.name)}">${opt(SIGNED).map(([k, l]) => `<option value="${k}"${k === x.status ? ' selected' : ''}>${l}</option>`).join('')}</select><button type="button" class="linkbtn" data-del>Delete</button><p role="status"></p></li>`).join('') || '<li class="small">No sign-ups yet.</li>'}</ul></section>`; }).join('') || '<p class="empty">No group trips yet. Add one with its dates and number of places, and it appears on the homepage.</p>'}</div>`;
+        <select aria-label="Status for ${esc(x.name)}">${opt(SIGNED).map(([k, l]) => `<option value="${k}"${k === x.status ? ' selected' : ''}>${l}</option>`).join('')}</select><button type="button" class="linkbtn" data-del>Delete</button><p role="status"></p></li>`).join('') || '<li class="small">No sign-ups yet.</li>'}</ul><form class="form gt-info" data-info="${esc(d.id)}"><label>WhatsApp group link. Only confirmed people with an account see it<input name="group_url" placeholder="https://chat.whatsapp.com/…" value="${esc(more(d.id).group_url)}"></label><label>Note for confirmed people, such as where to meet or the driver's number<input name="note" maxlength="1000" value="${esc(more(d.id).note)}"></label><div class="full actions"><button class="btn white">Save group details</button><p role="status"></p></div></form></section>`; }).join('') || '<p class="empty">No group trips yet. Add one with its dates and number of places, and it appears on the homepage.</p>'}</div>`;
   $('add').onclick = () => dialog('departures', { seats: 12, booked_direct: 0 });
   const list = $('body').querySelector('.list');
   list.onclick = async e => {
@@ -257,7 +263,15 @@ async function groups(trips) {
     const q = await sb.from('registrations').delete().eq('id', x.id);
     q.error ? li.querySelector('[role=status]').textContent = 'Not deleted. ' + q.error.message : open('departures');
   };
+  list.onsubmit = async e => {
+    e.preventDefault();
+    const f = e.target, say = t => { f.querySelector('[role=status]').textContent = t; }, group_url = f.group_url.value.trim();
+    if (!waLink(group_url)) return say(BADLINK);
+    const { error } = await sb.from('group_info').upsert({ departure_id: f.dataset.info, group_url, note: f.note.value.trim() }, { onConflict: 'departure_id' });
+    say(error ? 'Not saved. ' + error.message : 'Saved.');
+  };
   list.onchange = async e => {
+    if (e.target.closest('form')) return;
     const li = e.target.closest('li'), x = r.data.find(y => y.id === li.dataset.id);
     e.target.disabled = true;
     const q = await sb.from('registrations').update({ status: e.target.value }).eq('id', x.id).select('id');
@@ -267,8 +281,35 @@ async function groups(trips) {
   };
 }
 
+// Reviews that travellers wrote in their account. Showing one copies it to Website details, where it can be edited or removed.
+async function said() {
+  const [r, p, t] = await Promise.all([sb.from('trip_reviews').select('*').order('created_at', { ascending: false }), sb.from('plans').select('name').order('sort'), sb.from('trips').select('name').order('sort')]);
+  if (current !== 'trip_reviews') return;
+  const bad = [r, p, t].find(x => x.error); if (bad) { $('body').innerHTML = fail(bad.error); return; }
+  const trips = [...p.data, ...t.data].map(x => x.name), guess = x => trips.filter(n => x.startsWith(n)).sort((a, b) => b.length - a.length)[0];
+  $('body').innerHTML = `<p class="soft rm-top">Only people who finished a trip with you can write one. A review goes on the website when you press Show.</p><div class="list">${r.data.map((x, i) => `<article class="item" data-i="${i}"><div class="grow"><h3>${esc(x.name)}, ${x.stars} out of 5</h3><p class="small">${esc(x.trip)}</p><p style="margin-top:6px">${esc(x.text)}</p></div>
+    ${x.status === 'shown' ? '<span class="state confirmed">On the website</span>' : `<label class="rv-on">Show it on<select>${trips.map(n => `<option${n === guess(x.trip) ? ' selected' : ''}>${esc(n)}</option>`).join('')}</select></label><button type="button" class="btn white" data-show>Show</button>`}<button type="button" class="linkbtn" data-del>Delete</button><p role="status"></p></article>`).join('') || '<p class="empty">No reviews yet. After you set a trip to Completed, the traveller can write one in their account.</p>'}</div>`;
+  $('body').querySelector('.list').onclick = async e => {
+    const el = e.target.closest('.item'), b = e.target.closest('[data-show], [data-del]'); if (!b) return;
+    const x = r.data[el.dataset.i], say = m => { el.querySelector('[role=status]').textContent = m; };
+    if ('del' in b.dataset) {
+      if (!confirm(`Delete the review from ${x.name}? ${x.status === 'shown' ? 'Its copy stays in Website details until you remove it there.' : "This can't be undone."}`)) return;
+      const q = await sb.from('trip_reviews').delete().eq('id', x.id);
+      return q.error ? say('Not deleted. ' + q.error.message) : open('trip_reviews');
+    }
+    b.disabled = true;
+    const s = await sb.from('site_settings').select('id,reviews').single();
+    const clean = v => v.replace(/\s*\n\s*/g, ' ').replace(/\|/g, '/');
+    const q = s.error ? s : await sb.from('site_settings').update({ reviews: [...(s.data.reviews || []), { name: clean(x.name), stars: x.stars, trip: el.querySelector('select').value, text: clean(x.text) }] }).eq('id', s.data.id).select('id');
+    if (q.error) { b.disabled = false; return say('Not shown. ' + q.error.message); }
+    const z = await sb.from('trip_reviews').update({ status: 'shown' }).eq('id', x.id);
+    z.error ? say('It is on the website, but this list was not updated. ' + z.error.message) : open('trip_reviews');
+  };
+}
+
 async function enquiries() {
-  const { data, error } = await sb.from('enquiries').select('*').order('created_at', { ascending: false }).limit(1000);
+  const [{ data, error }, people] = await Promise.all([sb.from('enquiries').select('*').order('created_at', { ascending: false }).limit(1000), sb.from('profiles').select('id,food,emergency_name,emergency_phone')]);
+  const who = Object.fromEntries((people.data || []).map(x => [x.id, x]));
   if (current !== 'enquiries') return;
   if (error) { $('body').innerHTML = fail(error); return; }
   const fresh = data.filter(x => x.status === 'new').length;
@@ -278,7 +319,7 @@ async function enquiries() {
       <p class="small">${plural(x.travellers, 'traveller')}, ${esc(x.party)}. ${esc(x.travel_month)}. From ${esc(x.start_city || 'not given')}. Sent ${new Date(x.created_at).toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' })}${x.user_id ? '. Has an account' : ''}</p>
       ${x.notes ? `<p style="margin-top:6px">${esc(x.notes)}</p>` : ''}<p style="margin-top:6px"><a href="tel:+${wa}">${esc(x.phone)}</a> · <a href="https://wa.me/${wa}" target="_blank" rel="noopener">WhatsApp</a></p></div>
       <div class="form" style="flex:2 1 420px;padding:0"><label>Status<select name="status">${opt(STATUS).map(([k, l]) => `<option value="${k}"${k === x.status ? ' selected' : ''}>${l}</option>`).join('')}</select></label>
-      <label>Quote in ₹<input name="quoted_price" type="number" min="0" value="${x.quoted_price ?? ''}"></label><label class="full">Message the traveller sees in their account<input name="reply" maxlength="1000" value="${esc(x.reply)}"></label>
+      <label>Quote in ₹<input name="quoted_price" type="number" min="0" value="${x.quoted_price ?? ''}"></label><label>First day of the trip<input name="starts_on" type="date" value="${esc(x.starts_on)}"></label><label>WhatsApp group link<input name="group_url" placeholder="https://chat.whatsapp.com/…" value="${esc(x.group_url)}"></label><label class="full">Message the traveller sees in their account<input name="reply" maxlength="1000" value="${esc(x.reply)}"></label>${x.user_id && who[x.user_id] ? `<p class="full small">${[who[x.user_id].food && 'Food: ' + who[x.user_id].food, who[x.user_id].emergency_phone && `Emergency contact: ${who[x.user_id].emergency_name} ${who[x.user_id].emergency_phone}`].filter(Boolean).map(esc).join('. ')}</p>` : ''}
       <div class="full actions"><button class="btn white">Save</button><button type="button" class="linkbtn" data-del>Delete</button><p role="status"></p></div></div></form>`;
   }).join('') || '<p class="empty">No enquiries yet. They appear here as soon as someone sends the form.</p>'}</div>`;
   if (data.length) $('csv').onclick = () => saveCsv(data);
@@ -286,7 +327,8 @@ async function enquiries() {
     const x = data[f.dataset.i], say = t => { f.querySelector('[role=status]').textContent = t; };
     f.onsubmit = async e => {
       e.preventDefault();
-      const r = await sb.from('enquiries').update({ status: f.status.value, quoted_price: f.quoted_price.value === '' ? null : +f.quoted_price.value, reply: f.reply.value.trim() }).eq('id', x.id).select('id');
+      if (!waLink(f.group_url.value.trim())) return say(BADLINK);
+      const r = await sb.from('enquiries').update({ starts_on: f.starts_on.value || null, group_url: f.group_url.value.trim(), status: f.status.value, quoted_price: f.quoted_price.value === '' ? null : +f.quoted_price.value, reply: f.reply.value.trim() }).eq('id', x.id).select('id');
       say(r.error || !r.data.length ? 'Not saved. ' + (r.error?.message || '') : 'Saved.');
     };
     f.querySelector('[data-del]').onclick = async () => {

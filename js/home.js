@@ -1,10 +1,10 @@
-import { example, names, $, esc, inr, pic, priceText, tripUrl, safeUrl, plural, WHO, TAGS, loadContent, getUser, shell, footer, enquiryForm, isClip, clip, playClips, postCard } from './common.js?v=18';
-import { drawing, ridges } from './peaks.js?v=18';
-import { planner, planName } from './plan.js?v=18';
-import { builder } from './build.js?v=18';
-import { packages, yatra } from './package.js?v=18';
-import { catalog, placeBar, card, wireCards } from './catalog.js?v=18';
-import { groupTrips, isOpen, joinLine, left } from './groups.js?v=18';
+import { example, names, $, esc, inr, pic, priceText, tripUrl, safeUrl, plural, WHO, TAGS, loadContent, getUser, shell, footer, enquiryForm, isClip, clip, playClips, postCard } from './common.js?v=19';
+import { drawing, ridges } from './peaks.js?v=19';
+import { planner, planName } from './plan.js?v=19';
+import { builder } from './build.js?v=19';
+import { packages, yatra } from './package.js?v=19';
+import { catalog, placeBar, card, wireCards } from './catalog.js?v=19';
+import { groupTrips, isOpen, joinLine, left } from './groups.js?v=19';
 
 // On the homepage itself, menu links scroll instead of loading the page again.
 const nav = user => { shell(user); here($('nav')); paint(); };

@@ -1,7 +1,8 @@
 // Every trip we sell, as one list: the row of places, the package cards and the "call me back" form.
-import { sb, $, esc, inr, pic, plural, getUser } from './common.js?v=18';
-import { chat } from './chat.js?v=18';
-import { upcoming } from './groups.js?v=18';
+import { sb, $, esc, inr, pic, plural, getUser } from './common.js?v=19';
+import { chat } from './chat.js?v=19';
+import { upcoming } from './groups.js?v=19';
+import { heart } from './saved.js?v=19';
 
 const icon = d => `<svg viewBox="0 0 48 34" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="${d}"/></svg>`;
 const PEAKS = 'M2 31 15 11l5 6L31 3l15 28zM31 3l-3 11 4 4 3-5';
@@ -75,7 +76,7 @@ const number = s => /^[0-9]{8,15}$/.test(s.whatsapp || '') ? s.whatsapp : '';
 
 export function card(p, s) {
   const said = reviewsOf(p.name, s), wa = number(s);
-  return `<article class="pk"><div class="pic">${pic(p.x)}${p.tag ? `<span class="pk-tag">${esc(p.tag)}</span>` : ''}</div>
+  return `<article class="pk"><div class="pic">${pic(p.x)}${p.tag ? `<span class="pk-tag">${esc(p.tag)}</span>` : ''}</div>${heart(p.key, p.name)}
     <div class="pk-txt"><p class="pk-days"><b>${length(p)}</b>${said.length ? starText(said) : ''}</p><h3><a href="${p.url}">${esc(p.name)}</a></h3><p class="pk-stops">${stopLine(p)}</p>
     <p class="pk-price">${!p.open ? '<b>Price before the season</b>' : p.price == null ? '<b>Price on request</b><span>We send it on WhatsApp</span>' : `<b>${inr(p.price)}</b><span>${p.unit}</span>${saving(p.x, p.price)}`}</p>
     <div class="pk-act">${wa ? `<a class="ic" href="tel:+${wa}" aria-label="Call us about ${esc(p.name)}">${PHONE}</a><button type="button" class="ic green" data-wa="${esc(p.name)}" aria-label="WhatsApp us about ${esc(p.name)}">${WA}</button>` : ''}<button type="button" class="btn line" data-call="${esc(p.name)}">Request a call</button></div></div></article>`;

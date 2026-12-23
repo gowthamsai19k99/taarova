@@ -1,5 +1,5 @@
-import { esc, plural, loadContent, getUser, shell, footer, names, LIKES } from './common.js?v=18';
-import { catalog, places, placeBar, card, wireCards } from './catalog.js?v=18';
+import { esc, plural, loadContent, getUser, shell, footer, names, LIKES } from './common.js?v=19';
+import { catalog, places, placeBar, card, wireCards } from './catalog.js?v=19';
 
 shell(null);
 const $ = id => document.getElementById(id);

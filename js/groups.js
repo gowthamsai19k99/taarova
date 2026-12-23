@@ -1,5 +1,5 @@
 // Group trips with fixed dates: the list on the homepage, the registration form and the reminder.
-import { sb, $, esc, inr, pic, plural } from './common.js?v=18';
+import { sb, $, esc, inr, pic, plural, getUser, fillIn } from './common.js?v=19';
 
 const day = (d, o) => new Date(d + 'T00:00:00').toLocaleDateString('en-GB', o);
 const today = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata' }).format(new Date());
@@ -77,6 +77,7 @@ export function register(d, s) {
   document.body.append(box);
   box.onclose = () => box.remove();
   $('r-close').onclick = () => box.close();
+  fillIn($('r-name'), $('r-phone')).catch(() => {});
   $('reg').onsubmit = async e => {
     e.preventDefault();
     if ($('r-website').value) return;
@@ -89,6 +90,8 @@ export function register(d, s) {
     const text = `Hi Taarova! I'm ${row.name}. I want to join: ${d.name}, ${span(d)}, ${plural(row.people, 'person', 'people')}.${row.notes ? '\n' + row.notes : ''}`;
     const btn = wa ? ` <a class="btn white" target="_blank" rel="noopener" href="https://wa.me/${wa}?text=${encodeURIComponent(text)}">Send on WhatsApp</a>` : '';
     $('r-send').disabled = true; say('Sending…');
+    const now = await getUser(10000);
+    if (now) row.user_id = now.id;
     let error;
     try { error = sb ? (await sb.from('registrations').insert(row)).error : { message: 'offline' }; } catch (x) { error = x; }
     if (!$('r-send')) return;
@@ -98,7 +101,7 @@ export function register(d, s) {
       return say(`<b>You are not registered yet.</b> ${/closed/.test(m) ? 'Registration for this trip has closed.' : /places/.test(m) ? 'There are not enough places left for your group.' : /Too many/.test(m) ? 'Too many people are registering. Try again in an hour.' : 'Check your connection and try again.'}${btn}`);
     }
     $('r-send').remove();
-    say(`<b>We have your registration.</b> We'll contact you on ${esc(row.phone)} to confirm your place.${btn}`);
+    say(`<b>We have your registration.</b> We'll contact you on ${esc(row.phone)} to confirm your place.${now ? ' You can follow it in <a href="account.html">My trips</a>.' : ''}${btn}`);
   };
   box.showModal();
 }

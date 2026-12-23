@@ -1,4 +1,4 @@
-import { sb, names, $, esc, pic, loadContent, getUser, shell, footer, longDay, postCard } from './common.js?v=18';
+import { sb, names, $, esc, pic, loadContent, getUser, shell, footer, longDay, postCard } from './common.js?v=19';
 
 shell(null);
 const [c, user] = await Promise.all([loadContent(), getUser()]);
