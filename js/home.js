@@ -1,10 +1,10 @@
-import { example, names, $, esc, inr, pic, priceText, tripUrl, safeUrl, plural, WHO, TAGS, loadContent, getUser, shell, footer, enquiryForm, isClip, clip, playClips, postCard } from './common.js?v=20';
-import { drawing, ridges } from './peaks.js?v=20';
-import { planner, planName } from './plan.js?v=20';
-import { builder } from './build.js?v=20';
-import { packages, yatra } from './package.js?v=20';
-import { catalog, placeBar, card, wireCards } from './catalog.js?v=20';
-import { groupTrips, isOpen, joinLine, left } from './groups.js?v=20';
+import { example, names, $, esc, inr, pic, priceText, tripUrl, safeUrl, plural, WHO, TAGS, loadContent, getUser, shell, footer, enquiryForm, isClip, clip, playClips, postCard } from './common.js?v=21';
+import { drawing, ridges } from './peaks.js?v=21';
+import { planner, planName } from './plan.js?v=21';
+import { builder } from './build.js?v=21';
+import { packages, yatra } from './package.js?v=21';
+import { catalog, placeBar, card, wireCards } from './catalog.js?v=21';
+import { groupTrips, isOpen, joinLine, left } from './groups.js?v=21';
 
 // On the homepage itself, menu links scroll instead of loading the page again.
 const nav = user => { shell(user); here($('nav')); paint(); };
@@ -88,10 +88,10 @@ $('chips').onclick = e => { const b = e.target.closest('button'); if (b) { st.ta
 // Cars and vans have no picture until there is a photo of the real one. Add its name in img/ as the third part.
 $('ride-grid').innerHTML = [
   ['Bikes', 'For the open road around Manali and up to Ladakh.', 'himalayan-bike', 'Ask for a bike'],
-  ['Hotels and homestays', 'From village homes to hotels, to suit your budget.', 'mountain-homestay', 'Ask for a room'],
+  ['Hotels and homestays', 'From village homes to hotels, to suit your budget.', 'tosh-stay-double', 'See our stay in Tosh', 'stay.html'],
   ['Cars', 'For couples and families who want their own pace.', '', 'Ask for a car'],
   ['Vans', 'For groups who want to travel together.', '', 'Ask for a van']
-].map(([t, p, img, ask]) => `<a href="#enquire"${img ? '' : ' class="bare"'} data-item="Custom trip" data-note="I need: ${t}">${img ? `<span class="pic"><img src="img/${img}.jpg" alt="" loading="lazy"></span>` : ''}<strong>${t}</strong><span class="soft">${p}</span><span class="go">${ask}</span></a>`).join('');
+].map(([t, p, img, ask, page]) => `<a ${page ? `href="${page}"` : `href="#enquire" data-item="Custom trip" data-note="I need: ${t}"`}${img ? '' : ' class="bare"'}>${img ? `<span class="pic"><img src="img/${img}.jpg" alt="" loading="lazy"></span>` : ''}<strong>${t}</strong><span class="soft">${p}</span><span class="go">${ask}</span></a>`).join('');
 
 // Featured experiences: the film night, then the ones ticked in admin. Visitors swipe or use the names.
 const cost = x => x.price == null ? esc(x.price_note || 'Price on request') : `From <b>${inr(x.price)}</b>${x.price_unit === 'group' ? ' per group' : ' each'}`;

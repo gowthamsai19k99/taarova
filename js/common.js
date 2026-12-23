@@ -1,6 +1,6 @@
-import { SUPABASE_URL, SUPABASE_KEY } from './config.js?v=20';
-import { drawing, skyline } from './peaks.js?v=20';
-import { chat } from './chat.js?v=20';
+import { SUPABASE_URL, SUPABASE_KEY } from './config.js?v=21';
+import { drawing, skyline } from './peaks.js?v=21';
+import { chat } from './chat.js?v=21';
 
 export const sb = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
 // Trips and photos load through a client with no login, so a slow login check can never hold up the page.
@@ -43,6 +43,14 @@ export function playClips(root) {
     b.onclick = () => { if (v.paused) { delete v.dataset.held; v.play().catch(() => {}); } else { v.dataset.held = 1; v.pause(); } };
     seen.observe(v);
   });
+}
+// Every photo of a trip or a stay, one after the other.
+export function album(shots, name, at = 0) {
+  const d = document.createElement('dialog');
+  d.className = 'album'; d.setAttribute('aria-label', 'Photos of ' + name);
+  d.innerHTML = `<div class="album-top"><strong>${esc(name)}</strong><button type="button" class="btn line" autofocus>Close</button></div><div class="album-in">${shots.map(x => isClip(x.image_url) ? clip(x.image_url, x.name) : `<div>${pic(x, true)}</div>`).join('')}</div>`;
+  document.body.append(d); d.onclose = () => d.remove(); d.querySelector('.btn').onclick = () => d.close();
+  d.showModal(); playClips(d); d.querySelector('.album-in').children[at]?.scrollIntoView({ block: 'start' });
 }
 export const pic = (x, eager) => {
   const u = safeUrl(x.image_url);

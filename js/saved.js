@@ -1,5 +1,5 @@
 // Trips a visitor has saved. They stay on this phone, and move to the account when the visitor logs in.
-import { sb, esc, getUser } from './common.js?v=20';
+import { sb, esc, getUser } from './common.js?v=21';
 
 const KEY = 'taarova-saved';
 let owner = null, trips = [], user = null;

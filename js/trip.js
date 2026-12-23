@@ -1,9 +1,10 @@
-import { names, $, esc, inr, pic, isClip, clip, playClips, priceFor, tripUrl, plural, MONTHS, LIKES, WHO, loadContent, getUser, shell, footer, enquiryForm, spy, longDay } from './common.js?v=20';
-import { upcoming, isOpen, register, span, booked, left, shortDay } from './groups.js?v=20';
-import { catalog, placeBar, card, wireCards, stops, baseOf, reviewsOf, starText, saving, length, stopLine, WA, askOn } from './catalog.js?v=20';
-import { hire, guideCost } from './package.js?v=20';
-import { planName } from './plan.js?v=20';
-import { heart } from './saved.js?v=20';
+import { names, $, esc, inr, pic, album, priceFor, tripUrl, plural, MONTHS, LIKES, WHO, loadContent, getUser, shell, footer, enquiryForm, spy, longDay } from './common.js?v=21';
+import { upcoming, isOpen, register, span, booked, left, shortDay } from './groups.js?v=21';
+import { catalog, placeBar, card, wireCards, stops, baseOf, reviewsOf, starText, saving, length, stopLine, WA, askOn } from './catalog.js?v=21';
+import { hire, guideCost } from './package.js?v=21';
+import { planName } from './plan.js?v=21';
+import { heart } from './saved.js?v=21';
+import { TOSH } from './stays.js?v=21';
 
 shell(null);
 const [c, user] = await Promise.all([loadContent(), getUser()]);
@@ -169,7 +170,8 @@ if (!t) {
     ['Duration', length(me) + (road ? `, ${plural(road, 'night')} of them on the road` : '')], ['Start and end', t.end_city && t.end_city !== base ? `${base} to ${t.end_city}` : base], ['Stay', stopLine(me)], ['Meals', meals],
     ['Walking', p?.walk], ['Best time', p?.season || t.dates], ['Group size', t.group_size], ['Vehicle', p && groups.Cab ? 'Swift Dzire, Ertiga or Innova Crysta, by group size and choice' : ''], ['Ideal for', (t.likes || t.audience || []).map(k => LIKES[k] || WHO[k]).filter(Boolean).join(', ')]
   ].filter(([, v]) => v);
-  const parts = [['highlights', 'Highlights', t.highlights?.length], ['options', 'Options', 1], ['compare', 'Compare', family.length > 1], ['itinerary', 'Itinerary', t.itinerary.length], ['included', 'Included', t.includes.length], ['details', 'In short', 1], ['know', 'Before you go', t.good_to_know || pack.length], ['questions', 'Questions', faqs.length], ['refunds', 'Refunds', 1]].filter(x => x[2]);
+  const inTosh = p && !shut && p.destination_slug === 'kasol-tosh' && me.stops.some(z => z[0] === 'Tosh');
+  const parts = [['highlights', 'Highlights', t.highlights?.length], ['options', 'Options', 1], ['compare', 'Compare', family.length > 1], ['itinerary', 'Itinerary', t.itinerary.length], ['sleep', 'Your stay', inTosh], ['included', 'Included', t.includes.length], ['details', 'In short', 1], ['know', 'Before you go', t.good_to_know || pack.length], ['questions', 'Questions', faqs.length], ['refunds', 'Refunds', 1]].filter(x => x[2]);
   const seeAll = shots.length > 1 ? `<button type="button" class="gal-all" id="gal-all">View all ${shots.length} photos</button>` : '';
   const like = all.filter(x => x.key !== key && x.place === t.destination_slug && x.open).concat(all.filter(x => x.key !== key && x.place !== t.destination_slug && x.open)).slice(0, 4);
 
@@ -185,6 +187,7 @@ if (!t) {
     <section class="tb options" id="options"><h2>${shut ? 'Dates and price' : 'Package options'}</h2><div id="opts"></div></section>
     ${box('compare', 'Compare trips', family.length > 1 ? '<div id="cmp"></div>' : '')}
     ${box('itinerary', p?.days === 1 ? 'Your day, hour by hour' : 'Itinerary', t.itinerary.length ? days() + (p ? '<p class="small" style="margin-top:18px">Times are a guide. The road and the weather can change them.</p>' : '') : '', '<button type="button" class="linkbtn" id="all" hidden>Open all days</button>')}
+    ${box('sleep', 'Where you can stay and eat in Tosh', inTosh ? `<p>${esc(TOSH.name)} is a guest house and café run by a friend of ours. Ask for it, and we check if it is free for your dates. You walk the last 20 minutes, so carry a backpack.</p><div class="sleep">${[TOSH.top[2], TOSH.rooms[0], TOSH.top[1], TOSH.cafe[1]].map(x => `<figure>${pic(x)}<figcaption>${esc(x.name)}</figcaption></figure>`).join('')}</div><a class="btn line" href="${TOSH.url}">See the rooms, food and views</a>` : '')}
     <section class="cols inout" id="included"><div><h2>Included</h2><ul class="yes">${li(t.includes)}</ul></div><div><h2>Not included</h2><ul class="no">${li(out)}</ul></div></section>
     ${box('details', 'Your trip in short', `<dl class="glance">${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${p && k === 'Stay' || k === 'Stay' ? v : esc(v)}</dd></div>`).join('')}</dl>`)}
     ${box('know', 'Know before you go', (t.good_to_know ? `<p>${esc(t.good_to_know)}</p>` : '') + (pack.length ? `<details class="dd ask-q"><summary><span class="dd-t">What to pack</span></summary><div><ul class="two-col">${li(pack)}</ul></div></details>` : ''))}
@@ -236,7 +239,7 @@ if (!t) {
   $('main').addEventListener('click', e => {
     const a = e.target.closest('a[href^="#"]'), shot = e.target.closest('[data-shot]');
     if (a) { e.preventDefault(); $(a.hash.slice(1)).scrollIntoView(); }
-    if (shot || e.target.closest('#gal-all')) album(shot ? +shot.dataset.shot : 0);
+    if (shot || e.target.closest('#gal-all')) album(shots, t.name, shot ? +shot.dataset.shot : 0);
     const talk = e.target.closest('[data-chat]'); if (talk) { document.querySelector('.help')?.remove(); askOn(talk, t.name, wa, () => st.text); }
     if (e.target.closest('[data-share]')) share();
     if (e.target.closest('[data-join]')) register(dates.find(d => d.id === st.date), s);
@@ -263,13 +266,6 @@ if (!t) {
     document.body.append(h);
     h.addEventListener('click', e => { if (e.target.closest('button')) { if (e.target.closest('[data-now]')) askOn($('main').querySelector('[data-chat]'), t.name, wa, () => st.text); h.remove(); try { sessionStorage.setItem('taarova-help', '1'); } catch { /* optional */ } } });
   }, 8000);
-  function album(at) {
-    const d = document.createElement('dialog');
-    d.className = 'album'; d.setAttribute('aria-label', 'Photos of ' + t.name);
-    d.innerHTML = `<div class="album-top"><strong>${esc(t.name)}</strong><button type="button" class="btn line" autofocus>Close</button></div><div class="album-in">${shots.map(x => isClip(x.image_url) ? clip(x.image_url, x.name) : `<div>${pic(x, true)}</div>`).join('')}</div>`;
-    document.body.append(d); d.onclose = () => d.remove(); d.querySelector('.btn').onclick = () => d.close();
-    d.showModal(); playClips(d); d.querySelector('.album-in').children[at]?.scrollIntoView({ block: 'start' });
-  }
   wireCards($('more'), s);
   spy($('jump'));
   const folds = [...document.querySelectorAll('#itinerary .dd')];

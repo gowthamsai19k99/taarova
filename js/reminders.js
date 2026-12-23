@@ -1,7 +1,7 @@
 // Admin only. Finds people worth a friendly nudge and writes the WhatsApp message. Nothing is sent from here:
 // each button opens WhatsApp with the message ready, and the owner presses send.
-import { sb, esc, plural } from './common.js?v=20';
-import { upcoming, isOpen, left, span, shortDay } from './groups.js?v=20';
+import { sb, esc, plural } from './common.js?v=21';
+import { upcoming, isOpen, left, span, shortDay } from './groups.js?v=21';
 
 const DAY = 864e5;
 const KINDS = {
