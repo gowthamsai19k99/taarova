@@ -1,0 +1,6 @@
+{
+  // Hosting on Cloudflare. There is nothing to build: it serves this folder.
+  "name": "taarova",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./", "not_found_handling": "404-page" }
+}

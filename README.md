@@ -43,7 +43,11 @@ To remove an admin, delete their row from `public.admins`. Nobody can make thems
 1. Create an empty repository on GitHub and upload everything in this folder, including `.nojekyll`.
 2. In the repository: **Settings > Pages > Deploy from a branch > main > / (root)**.
 
-Cloudflare Pages also works: connect the repository, leave the build command empty and set the output folder to `/`.
+## Put it on Cloudflare
+
+1. In Cloudflare, open **Workers & Pages > Create application** and import this GitHub repository. When GitHub asks, choose **Only select repositories** and pick only this one.
+2. Leave the build command empty. `wrangler.jsonc` says which folder to serve, `.assetsignore` keeps the setup files off the website, and `_headers` adds security rules that GitHub Pages cannot.
+3. Every upload to `main` then goes online by itself.
 
 ## Move to your own domain
 
@@ -78,6 +82,11 @@ In **Website details**, the guide price is per day for the whole group, and the 
 - **Countdown.** Fill in **First day of the trip** in an enquiry and set it to **Confirmed**.
 - **Reviews.** A traveller can write one after you set the trip to **Completed**, or the day after a group trip ends. It goes on the website only when you press **Show** under **Reviews**.
 - **Reminders** lists who to message today and writes the text. It never sends anything by itself. Offers go only to people who ticked the box in their account, once a week at most. If someone replies STOP, press **They asked to stop**.
+
+## Keep it safe
+
+- Turn on **Two-step login** at the top of `admin.html`. The database then refuses admin work without the code from your phone. If you lose the phone, delete the entry for your user in `auth.mfa_factors` in Supabase.
+- Turn on two-step login for GitHub, Supabase, Cloudflare, the email service and the place you bought the domain too.
 
 ## Look after it
 
