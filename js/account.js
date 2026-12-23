@@ -1,7 +1,7 @@
-import { names, sb, $, esc, inr, pic, plural, LIKES, STATUS, loadContent, getUser, isAdmin, shell, footer, longDay } from './common.js?v=19';
-import { catalog, card, wireCards, askOn, WA } from './catalog.js?v=19';
-import { span, isOpen, left } from './groups.js?v=19';
-import { savedTrips, forget, synced } from './saved.js?v=19';
+import { names, sb, $, esc, inr, pic, plural, LIKES, STATUS, loadContent, getUser, isAdmin, shell, footer, longDay } from './common.js?v=20';
+import { catalog, card, wireCards, askOn, WA } from './catalog.js?v=20';
+import { span, isOpen, left } from './groups.js?v=20';
+import { savedTrips, forget, synced } from './saved.js?v=20';
 
 shell(null);
 const content = await loadContent();

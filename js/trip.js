@@ -1,9 +1,9 @@
-import { names, $, esc, inr, pic, isClip, clip, playClips, priceFor, tripUrl, plural, MONTHS, LIKES, WHO, loadContent, getUser, shell, footer, enquiryForm, spy, longDay } from './common.js?v=19';
-import { upcoming, isOpen, register, span, booked, left, shortDay } from './groups.js?v=19';
-import { catalog, placeBar, card, wireCards, stops, baseOf, reviewsOf, starText, saving, length, stopLine, WA, askOn } from './catalog.js?v=19';
-import { hire, guideCost } from './package.js?v=19';
-import { planName } from './plan.js?v=19';
-import { heart } from './saved.js?v=19';
+import { names, $, esc, inr, pic, isClip, clip, playClips, priceFor, tripUrl, plural, MONTHS, LIKES, WHO, loadContent, getUser, shell, footer, enquiryForm, spy, longDay } from './common.js?v=20';
+import { upcoming, isOpen, register, span, booked, left, shortDay } from './groups.js?v=20';
+import { catalog, placeBar, card, wireCards, stops, baseOf, reviewsOf, starText, saving, length, stopLine, WA, askOn } from './catalog.js?v=20';
+import { hire, guideCost } from './package.js?v=20';
+import { planName } from './plan.js?v=20';
+import { heart } from './saved.js?v=20';
 
 shell(null);
 const [c, user] = await Promise.all([loadContent(), getUser()]);

@@ -1,5 +1,5 @@
-import { sb, $, esc, inr, pic, safeUrl, MONTHS, WHO, TAGS, LIKES, LEVELS, STATUS, plural, getUser, isAdmin } from './common.js?v=19';
-import { reminders } from './reminders.js?v=19';
+import { sb, $, esc, inr, pic, safeUrl, MONTHS, WHO, TAGS, LIKES, LEVELS, STATUS, plural, getUser, isAdmin } from './common.js?v=20';
+import { reminders } from './reminders.js?v=20';
 
 // The database checks admin rights on every read and write. This page only decides what to show.
 const main = $('main');
@@ -66,11 +66,58 @@ async function start() {
     main.innerHTML = `<section class="band"><div class="narrow"><h1>No admin access</h1><p class="soft" style="margin:16px 0">${esc(user.email)} is a traveller account. Ask the site owner to add it as an admin.</p><div class="actions"><a class="btn red" href="account.html">My trips</a><button class="btn line" id="out">Log out</button></div></div></section>`;
     $('out').onclick = out; return;
   }
-  main.innerHTML = `<section class="band"><div class="wrap"><div class="head"><h1>Admin</h1><div class="actions"><a class="btn line" href="index.html">View website</a><button class="btn line" id="out">Log out</button></div></div>
+  // With two-step login on, the database also refuses admin work until the code is given.
+  const [f, level] = await Promise.all([sb.auth.mfa.listFactors(), sb.auth.mfa.getAuthenticatorAssuranceLevel()]);
+  if (f.error || level.error) return login('We couldn\'t check your login. Check your connection and try again.');
+  if (f.data.totp[0] && level.data.currentLevel !== 'aal2') return askCode(f.data.totp[0]);
+  main.innerHTML = `<section class="band"><div class="wrap"><div class="head"><h1>Admin</h1><div class="actions"><a class="btn line" href="index.html">View website</a><button class="btn line" id="two">Two-step login: ${f.data.totp[0] ? 'on' : 'off'}</button><button class="btn line" id="out">Log out</button></div></div>
     <div class="tabs" id="tabs">${opt(TABS).map(([k, v]) => `<button data-t="${k}">${v}</button>`).join('')}</div><div id="body"></div></div></section>`;
   $('out').onclick = out;
+  $('two').onclick = twoStep;
   $('tabs').onclick = e => { if (e.target.dataset.t) open(e.target.dataset.t); };
   open('enquiries');
+}
+const CODE = id => `<label>6-digit code<input id="${id}" required inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" title="The 6 digits from your app"></label>`;
+function askCode(factor) {
+  main.innerHTML = `<section class="band"><div class="narrow"><div class="head"><div><h1>Enter your code</h1><p class="soft">Open the app where you keep your login codes and type the one for Taarova.</p></div></div>
+    <form class="form" id="f">${CODE('l-code')}<div class="actions"><button class="btn red">Continue</button><button type="button" class="btn line" id="out">Log out</button></div><p class="msg" id="l-msg" role="status"></p></form></div></section>`;
+  $('out').onclick = out; $('l-code').focus();
+  $('f').onsubmit = async e => {
+    e.preventDefault(); $('l-msg').textContent = 'One moment…';
+    const { error } = await sb.auth.mfa.challengeAndVerify({ factorId: factor.id, code: $('l-code').value });
+    if (error) { $('l-msg').textContent = 'That code didn\'t work. Wait for a new one and try again.'; $('l-code').value = ''; $('l-code').focus(); } else start();
+  };
+}
+async function twoStep() {
+  const d = document.createElement('dialog'), say = t => { d.querySelector('.msg').textContent = t; };
+  const { data, error } = await sb.auth.mfa.listFactors();
+  const on = data?.totp[0];
+  d.innerHTML = `<form class="form"><h2 class="full">Two-step login</h2>${on ? '<p class="full">It is on. Logging in needs your password and a code from your phone.</p>' : '<p class="full">Even if someone learns your password, they can\'t get in without a code from your phone. You need an app that makes login codes, such as Apple Passwords or Google Authenticator.</p><div class="full" data-qr></div>'}
+    <div class="full actions"><button class="btn ${on ? 'line' : 'red'}">${on ? 'Turn off' : 'Set it up'}</button><button type="button" class="btn line" data-close>Close</button></div><p class="full msg" role="status">${error ? 'We couldn\'t check this. Close it and try again.' : ''}</p></form>`;
+  document.body.append(d); d.showModal(); d.onclose = () => d.remove();
+  d.querySelector('[data-close]').onclick = () => d.close();
+  let fresh;
+  d.querySelector('form').onsubmit = async e => {
+    e.preventDefault(); if (error) return; say('One moment…');
+    if (on) {
+      if (!confirm('Turn off two-step login? Your admin will be protected by your password only.')) return say('');
+      const r = await sb.auth.mfa.unenroll({ factorId: on.id });
+      if (r.error) return say(r.error.message);
+      await sb.auth.refreshSession(); d.close(); return start();
+    }
+    if (!fresh) {
+      for (const x of data.all.filter(y => y.status !== 'verified')) await sb.auth.mfa.unenroll({ factorId: x.id });
+      const r = await sb.auth.mfa.enroll({ factorType: 'totp', issuer: 'Taarova', friendlyName: 'Admin phone' });
+      if (r.error) return say(r.error.message);
+      fresh = r.data; say('');
+      d.querySelector('[data-qr]').innerHTML = `<p>Scan this with your app, then type the code it shows.</p><img alt="Square code to scan with your login code app" style="width:200px;height:200px;margin:14px 0;background:#fff"><p>On this phone already? <a data-app>Add it to your app</a>, or type this key: <b style="overflow-wrap:anywhere">${esc(fresh.totp.secret)}</b></p><div style="margin-top:14px">${CODE('two-code')}</div>`;
+      d.querySelector('[data-qr] img').src = fresh.totp.qr_code; d.querySelector('[data-app]').href = fresh.totp.uri;
+      d.querySelector('.btn').textContent = 'Turn on'; return;
+    }
+    const r = await sb.auth.mfa.challengeAndVerify({ factorId: fresh.id, code: $('two-code').value });
+    if (r.error) return say('That code didn\'t work. Wait for a new one and try again.');
+    d.close(); start();
+  };
 }
 const out = async () => { await sb.auth.signOut(); login(); };
 const fail = e => `<p class="empty">Something went wrong: ${esc(e.message)}</p>`;

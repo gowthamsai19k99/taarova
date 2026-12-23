@@ -1,6 +1,6 @@
-import { SUPABASE_URL, SUPABASE_KEY } from './config.js?v=19';
-import { drawing, skyline } from './peaks.js?v=19';
-import { chat } from './chat.js?v=19';
+import { SUPABASE_URL, SUPABASE_KEY } from './config.js?v=20';
+import { drawing, skyline } from './peaks.js?v=20';
+import { chat } from './chat.js?v=20';
 
 export const sb = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
 // Trips and photos load through a client with no login, so a slow login check can never hold up the page.
@@ -24,7 +24,7 @@ const still = u => u.startsWith('img/') ? ` poster="${esc(u.replace(/mp4$/i, 'jp
 export const example = u => /^img\/stock-/.test(u || '') ? '<span class="eg">Example video</span>' : '';
 export const clip = (url, label) => {
   const u = safeUrl(url);
-  return isClip(u) ? `<button type="button" class="clip" aria-label="${esc(label)}. Play or pause the video"><video src="${esc(u)}"${still(u)} muted loop playsinline></video>${example(u)}</button>` : '';
+  return isClip(u) ? `<button type="button" class="clip" aria-label="${esc(label)}. Play or pause the video"><video src="${esc(u)}"${still(u).replace(' poster=', ' data-poster=')} muted loop playsinline></video>${example(u)}</button>` : '';
 };
 // Clips play only while they are on screen. A tap pauses one, and it stays paused.
 export function playClips(root) {
@@ -32,8 +32,11 @@ export function playClips(root) {
   const seen = new IntersectionObserver(es => es.forEach(({ target: v, isIntersecting }) => {
     if (!isIntersecting) v.pause(); else if (!calm && !v.dataset.held) v.play().catch(() => {});
   }), { threshold: .4 });
+  // The still picture loads a little before the clip comes on screen.
+  const near = new IntersectionObserver(es => es.forEach(({ target: v, isIntersecting }) => { if (isIntersecting) { v.poster = v.dataset.poster; near.unobserve(v); } }), { rootMargin: '700px' });
   root.querySelectorAll('.clip').forEach(b => {
     const v = b.firstChild;
+    if (v.dataset.poster) near.observe(v);
     v.muted = true;
     v.onplay = v.onpause = () => b.classList.toggle('paused', v.paused);
     b.classList.add('paused');

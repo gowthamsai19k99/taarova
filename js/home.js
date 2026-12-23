@@ -1,10 +1,10 @@
-import { example, names, $, esc, inr, pic, priceText, tripUrl, safeUrl, plural, WHO, TAGS, loadContent, getUser, shell, footer, enquiryForm, isClip, clip, playClips, postCard } from './common.js?v=19';
-import { drawing, ridges } from './peaks.js?v=19';
-import { planner, planName } from './plan.js?v=19';
-import { builder } from './build.js?v=19';
-import { packages, yatra } from './package.js?v=19';
-import { catalog, placeBar, card, wireCards } from './catalog.js?v=19';
-import { groupTrips, isOpen, joinLine, left } from './groups.js?v=19';
+import { example, names, $, esc, inr, pic, priceText, tripUrl, safeUrl, plural, WHO, TAGS, loadContent, getUser, shell, footer, enquiryForm, isClip, clip, playClips, postCard } from './common.js?v=20';
+import { drawing, ridges } from './peaks.js?v=20';
+import { planner, planName } from './plan.js?v=20';
+import { builder } from './build.js?v=20';
+import { packages, yatra } from './package.js?v=20';
+import { catalog, placeBar, card, wireCards } from './catalog.js?v=20';
+import { groupTrips, isOpen, joinLine, left } from './groups.js?v=20';
 
 // On the homepage itself, menu links scroll instead of loading the page again.
 const nav = user => { shell(user); here($('nav')); paint(); };
@@ -117,8 +117,11 @@ show(0);
 const media = safeUrl(s.hero_media_url), poster = safeUrl(s.hero_poster_url);
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 $('screen').innerHTML = (/\.(mp4|webm)$/i.test(media)
-  ? `<video src="${esc(media)}" poster="${esc(poster)}" ${still ? '' : 'autoplay'} muted loop playsinline aria-label="${/film/.test(media) ? 'Friends on blankets watching a film on an outdoor screen' : 'Film night'}"></video>${example(media)}`
+  ? `<video src="${esc(media)}" poster="${esc(poster)}" preload="none" muted loop playsinline aria-label="${/film/.test(media) ? 'Friends on blankets watching a film on an outdoor screen' : 'Film night'}"></video>${example(media)}`
   : `<img src="${esc(media || 'img/himachal-mist-poster.jpg')}" alt="">`);
+// The film loads only when the visitor gets near it.
+const reel = $('screen').querySelector('video');
+if (reel && !still) new IntersectionObserver(([e]) => { e.isIntersecting ? reel.play().catch(() => {}) : reel.pause(); }, { rootMargin: '200px' }).observe(reel);
 $('tiers').innerHTML = [['Seat', s.cinema_price], ['Private setup for two', s.cinema_couple_price], ['Birthdays and proposals', null]].map(([l, p]) => `<div><dt>${l}</dt><dd>${p == null ? 'On request' : inr(p)}</dd></div>`).join('');
 
 const clips = c.gallery.filter(g => isClip(g.image_url));
