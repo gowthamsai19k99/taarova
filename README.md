@@ -7,7 +7,7 @@ Website for Himalayan trips: public pages, traveller accounts and an admin area.
 | `index.html`, `trip.html` | Everyone: search, trips, experiences, photos, enquiry form |
 | `blog.html` | Everyone: posts written in Admin |
 | `gatherings.html` | Everyone: Taarova Gatherings, a coming soon page |
-| `account.html` | Travellers: sign up, log in, see enquiries and quotes |
+| `account.html` | Travellers: sign up, log in, follow trips, saved trips, packing list, reviews |
 | `admin.html` | The team: enquiries, trips, prices, photos, contact details |
 | `terms.html`, `privacy.html`, `404.html` | Everyone |
 
@@ -71,6 +71,14 @@ In **Website details**, the guide price is per day for the whole group, and the 
 
 **Taarova Gatherings** (`gatherings.html`) is a future idea, so it has no dates, prices or booking. The four ideas are a list at the top of `js/gatherings.js`, and the look is in `css/gatherings.css`. People who ask to hear about it appear in Admin under **Enquiries** as "Taarova Gatherings: tell me when it opens".
 
+## Traveller accounts
+
+- **Saved trips** work without an account, on one device. After logging in they move to the account.
+- **WhatsApp groups.** Paste the invite link under a group trip, or in an enquiry, in Admin. Only people you set to **Confirmed**, who were logged in when they registered, see it. The **community link** for everyone with an account is in **Website details**.
+- **Countdown.** Fill in **First day of the trip** in an enquiry and set it to **Confirmed**.
+- **Reviews.** A traveller can write one after you set the trip to **Completed**, or the day after a group trip ends. It goes on the website only when you press **Show** under **Reviews**.
+- **Reminders** lists who to message today and writes the text. It never sends anything by itself. Offers go only to people who ticked the box in their account, once a week at most. If someone replies STOP, press **They asked to stop**.
+
 ## Look after it
 
 - New enquiries appear in `admin.html`. The site does not send an alert, so check it daily.
@@ -81,7 +89,7 @@ In **Website details**, the guide price is per day for the whole group, and the 
 `supabase/migrations` has the full setup, in order. To create a second copy of the site, run all the files in a new Supabase project's SQL Editor and change `js/config.js`.
 
 - Visitors read published content and can send enquiries, but cannot read them.
-- Travellers read only their own profile and enquiries.
+- Travellers read only their own profile, saved trips, enquiries, registrations and reviews.
 - Only people listed in `public.admins` can change content, upload photos or read all enquiries.
 - If you change the Supabase project, change its address in the `Content-Security-Policy` line of each page too.
 - Visitors can register for a group trip but cannot read who else did. They see only the number of places booked.
