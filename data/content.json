@@ -1116,6 +1116,15 @@
    "cover": null
   },
   {
+   "id": "13f7c2b7-7f37-412d-9a0d-23e710a724cd",
+   "caption": "Blue sky over Tosh",
+   "image_url": "img/tosh-peaks-flag.jpg",
+   "shape": "tall",
+   "sort": 15,
+   "published": true,
+   "cover": null
+  },
+  {
    "id": "15a783e7-01fa-483c-95f0-e7c237b2dfc4",
    "caption": "Manikaran at dusk",
    "image_url": "img/manikaran-dusk.jpg",
@@ -1728,7 +1737,7 @@
    ],
    "good_to_know": "If snow closes the Tosh road, we stay in Kasol or a nearby village.",
    "price": null,
-   "image_url": "img/himachal-snow-peaks.jpg",
+   "image_url": "img/tosh-peaks-flag.jpg",
    "sort": 40,
    "published": true,
    "video_url": "",
@@ -1913,7 +1922,7 @@
    ],
    "good_to_know": "If snow closes the Tosh road, we stay in Kasol or a nearby village.",
    "price": null,
-   "image_url": "img/tosh-cafe-view.jpg",
+   "image_url": "img/himachal-snow-peaks.jpg",
    "sort": 42,
    "published": true,
    "video_url": "",
