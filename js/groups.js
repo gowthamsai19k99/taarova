@@ -1,5 +1,5 @@
 // Group trips with fixed dates: the list on the homepage, the registration form and the reminder.
-import { sb, $, esc, inr, pic, plural, getUser, fillIn } from './common.js?v=23';
+import { sb, $, esc, inr, pic, plural, getUser, fillIn } from './common.js?v=24';
 
 const day = (d, o) => new Date(d + 'T00:00:00').toLocaleDateString('en-GB', o);
 const today = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata' }).format(new Date());

@@ -1,9 +1,9 @@
-import { example, names, $, esc, inr, pic, priceFor, safeUrl, plural, WHO, loadContent, getUser, shell, footer, enquiryForm, isClip, clip, playClips, postCard } from './common.js?v=23';
-import { ridges } from './peaks.js?v=23';
-import { planName } from './plan.js?v=23';
-import { packages, tripPack } from './package.js?v=23';
-import { catalog, wireCards } from './catalog.js?v=23';
-import { groupTrips, isOpen, joinLine } from './groups.js?v=23';
+import { example, names, $, esc, inr, pic, priceFor, safeUrl, plural, WHO, loadContent, getUser, shell, footer, enquiryForm, isClip, clip, playClips, postCard } from './common.js?v=24';
+import { ridges } from './peaks.js?v=24';
+import { planName } from './plan.js?v=24';
+import { packages, tripPack } from './package.js?v=24';
+import { catalog, wireCards } from './catalog.js?v=24';
+import { groupTrips, isOpen, joinLine } from './groups.js?v=24';
 
 // On the homepage itself, menu links scroll instead of loading the page again.
 const nav = user => { shell(user); here($('nav')); paint(); };
@@ -121,7 +121,7 @@ const send = ({ item, plan, people, party, note }) => {
 };
 const groups = groupTrips(c, s);
 
-// Two trips to compare: the one ticked as featured in admin, and Kasol with the plans ticked as "our pick".
+// Trips to compare: the one ticked as featured in admin, Kasol with the plans ticked as "our pick", and the first Uttarakhand trip.
 const valley = c.destinations.find(d => d.slug === 'kasol-tosh');
 let days = null;
 if (valley && kasol.length) {
@@ -135,6 +135,8 @@ if (valley && kasol.length) {
   }).days;
 }
 if (main) tripPack($('manali'), main.x, { url: main.url, send });
+const yatra = catalog(c).find(p => p.place === 'kedarnath-badrinath');
+if (yatra) tripPack($('uttarakhand'), yatra.x, { url: yatra.url, send });
 const each = (x, n = 4) => { const g = priceFor(x, n); return g ? inr(g.price) : 'On request'; };
 const starts = (main?.x.choices || []).filter(x => x.group === 'Start' && x.add != null);
 const shorter = [...new Map(kasol.map(p => [p.days, p])).values()].filter(p => p.days % 2);
@@ -152,8 +154,16 @@ const pair = [
     ['What you see', 'Kasol cafés, Chalal village, Manikaran hot springs, and Tosh and its waterfall'],
     ['Good for', 'A short break on a small budget'],
     ['Best time', 'March to November for Tosh. Kasol is open all year'],
-    ['Getting there', `You meet us in Kasol${s.from_city && s.city_bus_price ? `, or add the ${esc(s.from_city)} bus for ${inr(s.city_bus_price)}` : ''}`]]]
+    ['Getting there', `You meet us in Kasol${s.from_city && s.city_bus_price ? `, or add the ${esc(s.from_city)} bus for ${inr(s.city_bus_price)}` : ''}`]]],
+  yatra && ['uttarakhand', `Uttarakhand: ${yatra.name}`, pic(yatra.x), [
+    ['How long', `${plural(yatra.days, 'day')}, ${plural(yatra.nights, 'night')}`],
+    ['Price each', yatra.open ? yatra.price == null ? 'On request' : `<b>${inr(yatra.price)}</b>` : '<span class="soon">Opens in season</span><br>We add the price before it opens'],
+    ['What you see', 'Yamunotri, Gangotri, Kedarnath and Badrinath'],
+    ['Good for', 'A temple journey with family or friends'],
+    ['Best time', 'May, June, September and October'],
+    ['Getting there', `Starts and ends in ${esc(yatra.x.start_city)}`]]]
 ].filter(Boolean);
+$('worlds').dataset.n = pair.length;
 $('worlds').innerHTML = pair.map(([id, name, img, rows]) => `<article><div class="pic">${img}</div><h3>${esc(name)}</h3>
   <dl>${rows.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl><button type="button" class="btn" data-world="${id}" aria-label="Show ${esc(name)}"></button></article>`).join('');
 

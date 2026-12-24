@@ -80,7 +80,7 @@ svg.art{color:var(--ink)}
 @keyframes show{to{opacity:1}}
 /* the trip chooser: one place at a time, each with its own colour */
 .choose{--ground:var(--deodar);--on:#fff;padding:clamp(48px,6vw,84px) max(4vw,18px);background:var(--ground);color:var(--on);transition:background-color .6s,color .6s}
-.choose[data-on=manali]{--ground:#c3dff1;--on:var(--ink)}.choose[data-on=yatras]{--ground:#f2c65f;--on:var(--ink)}
+.choose[data-on=manali]{--ground:#c3dff1;--on:var(--ink)}.choose[data-on=uttarakhand]{--ground:#f2c65f;--on:var(--ink)}
 .worlds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:26px 0 34px}
 .worlds button{position:relative;display:grid;align-content:end;height:190px;padding:18px 20px;overflow:hidden;border:0;background:var(--night);color:#fff;text-align:left;font-size:15px;font-weight:600;cursor:pointer}
 .worlds button[hidden]{display:none}.worlds .pic,.worlds .pic>*{position:absolute;inset:0}.worlds .pic::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 25%,rgb(10 17 40 / .78))}
@@ -643,7 +643,7 @@ body:has(.tour) .wa{display:none}
 @media(max-width:760px){.star-in{grid-template-columns:minmax(0,1fr)}.star-films{width:min(100%,460px);margin:10px auto;gap:12px 10px}.star-film{padding:7px}.star .go .btn{flex:1 1 auto}.star-line{margin-top:4px}.star-price{gap:14px}.star-price b{font-size:52px;flex:none}.star-price span{font-size:15px}}
 .star-also{margin:-8px 0 24px;font-size:18px}.star-also b{font-size:24px}
 /* two trips side by side; the rows line up so they can be compared */
-.duo-lead{margin-top:10px;font-size:18px}
+.duo-lead{margin-top:10px;font-size:18px}.duo-lead a{color:inherit;font-weight:600}
 .duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(10px,2vw,28px);margin:28px 0 clamp(44px,5vw,72px)}
 .duo article{display:grid;grid-row:span 9;grid-template-rows:subgrid;background:var(--snow);color:var(--ink);padding-bottom:24px}
 .duo .pic{position:relative;height:clamp(150px,22vw,300px);overflow:hidden}.duo .pic>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -651,6 +651,8 @@ body:has(.tour) .wa{display:none}
 .duo dl{display:grid;grid-row:span 6;grid-template-rows:subgrid;margin:0;padding:0 28px}
 .duo dl div{padding:12px 0;border-top:1px solid var(--line)}.duo dt{font-size:14px;color:var(--soft)}.duo dd{margin:2px 0 0;font-size:17px;line-height:1.45}.duo dd b{font-size:20px}
 .duo .btn{margin:14px 28px 0;background:var(--gold);color:var(--ink)}.duo .btn[aria-pressed=true]{background:var(--pale);box-shadow:inset 0 0 0 2px var(--deodar)}
+.duo[data-n="3"]{grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(10px,1.5vw,22px)}.duo[data-n="3"] h3{padding-inline:22px;font-size:clamp(23px,2.5vw,36px)}.duo[data-n="3"] dl{padding-inline:22px}.duo[data-n="3"] .btn{margin-inline:22px}.duo article:nth-child(3) .pic img{object-position:50% 88%}
+.pack-shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}.pack-shots>*{width:100%;height:clamp(150px,26vw,360px);object-fit:cover;object-position:50% 70%}.pack-base{display:flex;align-items:center;gap:12px;font-weight:600}
 .days.whole h4{font-size:19px}.pack-box h4+ul{margin-top:-8px}
-@media(max-width:760px){.duo{margin-inline:-6px;gap:0 8px}.duo h3{padding:14px 12px 12px}.duo dl{padding:0 12px}.duo dt{font-size:13px;line-height:1.3}.duo dd{font-size:15px}.duo dd b{font-size:17px}.duo .btn{margin:12px 12px 0;padding-inline:6px;font-size:15px}.duo article{padding-bottom:14px}}
+@media(max-width:760px){.duo{margin-inline:-6px;gap:0 8px}.duo h3{padding:14px 12px 12px}.duo dl{padding:0 12px}.duo dt{font-size:13px;line-height:1.3}.duo dd{font-size:15px}.duo dd b{font-size:17px}.duo .btn{margin:12px 12px 0;padding-inline:6px;font-size:15px}.duo article{padding-bottom:14px}.duo[data-n="3"]{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 8px}.duo[data-n="3"] h3,.duo[data-n="3"] dl{padding-inline:12px}.duo[data-n="3"] .btn{margin-inline:12px}.duo article:nth-child(3){grid-column:1/-1;margin-top:12px}.duo article:nth-child(3) .pic{height:210px}}
 .world{scroll-margin-top:28px}.know-first{margin-top:26px;max-width:66ch}

@@ -1,4 +1,4 @@
-import { esc, inr, pic, plural, priceFor, stepper } from './common.js?v=23';
+import { esc, inr, isClip, pic, plural, priceFor, safeUrl, stepper } from './common.js?v=24';
 
 const lines = a => a.map(x => `<li>${esc(x)}</li>`).join('');
 
@@ -132,11 +132,12 @@ export function packages(root, { plans, photo, own, places, free = 8, guide = nu
 
 // One trip with fixed days: where it starts, how many people, the price, and every day in full.
 export function tripPack(root, t, { url, send }) {
+  const shut = t.bookable === false, shots = shut ? (t.photos || []).filter(u => safeUrl(u) && !isClip(u)).slice(0, 3) : [];
   const starts = (t.choices || []).filter(x => x.group === 'Start'), low = Math.min(...(t.group_prices || []).map(g => g.people));
   const st = { start: 0, n: Number.isFinite(low) ? Math.max(2, low) : 2 };
-  root.innerHTML = `<div class="intro"><h3>${esc(t.name)}</h3><p>${esc(t.summary)}</p></div><div class="screen-card"><div class="pack-top">
-    <div class="chips pack-days" role="group" aria-label="Where you start">${starts.map((x, i) => `<button type="button" data-start="${i}">From ${esc(x.name)}</button>`).join('')}</div>
-    ${stepper(st.n)}<div class="pack-price" role="status"></div><a class="btn gold" href="#enquire" data-ask>Ask for this trip</a></div>
+  root.innerHTML = `<div class="intro"><h3>${esc(t.name)}</h3><p>${esc(t.summary)}</p></div><div class="screen-card">${shots.length ? `<div class="pack-shots">${shots.map(u => pic({ image_url: u, name: t.name })).join('')}</div>` : ''}<div class="pack-top">
+    ${starts.length ? `<div class="chips pack-days" role="group" aria-label="Where you start">${starts.map((x, i) => `<button type="button" data-start="${i}">From ${esc(x.name)}</button>`).join('')}</div>` : `<p class="pack-base">${shut ? '<span class="soon">Opens in season</span>' : ''}From ${esc(t.start_city)}</p>`}
+    ${stepper(st.n)}<div class="pack-price" role="status"></div><a class="btn gold" href="#enquire" data-ask>${shut ? 'Ask about next season' : 'Ask for this trip'}</a></div>
     <div class="pack plain"><div><ol class="days whole">${t.itinerary.map((d, i) => `<li><h4>Day ${i + 1}: ${esc(d.title)}</h4><p class="soft">${esc(d.text)}</p></li>`).join('')}</ol>${t.good_to_know ? `<p class="know-first"><b>Good to know:</b> ${esc(t.good_to_know)}</p>` : ''}</div>
     <aside class="pack-box"><h4>What's included</h4><ul>${lines(t.includes)}</ul><h4>Not included</h4><ul>${lines(t.excludes)}</ul><a class="more" href="${url}">See photos and the full plan</a></aside></div></div>`;
   const cost = () => { const g = priceFor(t, st.n), x = starts[st.start]; return g && !(st.n < low) && x?.add !== null ? g.price + (x?.add || 0) : null; };
@@ -144,7 +145,7 @@ export function tripPack(root, t, { url, send }) {
     const each = cost(), who = plural(st.n, 'person', 'people');
     root.querySelector('output').textContent = st.n;
     root.querySelectorAll('[data-start]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.start === st.start));
-    root.querySelector('.pack-price').innerHTML = each == null ? `<span>We'll send you the price for <b>${who}</b> on WhatsApp.${Number.isFinite(low) && st.n < low ? ` The set price is for ${low} or more.` : ''}</span>` : `<strong>${inr(each)}</strong><span>each. <b>${inr(each * st.n)}</b> for ${who}, before GST.</span>`;
+    root.querySelector('.pack-price').innerHTML = shut ? '<span>Read the plan now. We add dates and prices before the season starts.</span>' : each == null ? `<span>We'll send you the price for <b>${who}</b> on WhatsApp.${Number.isFinite(low) && st.n < low ? ` The set price is for ${low} or more.` : ''}</span>` : `<strong>${inr(each)}</strong><span>each. <b>${inr(each * st.n)}</b> for ${who}, before GST.</span>`;
   };
   root.onclick = e => {
     const b = e.target.closest('[data-start], [data-n], [data-ask]');

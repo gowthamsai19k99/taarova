@@ -1,0 +1,3 @@
+-- Uttarakhand joins the homepage with the seasonal Char Dham trip, led by the Kedarnath temple and trishul photos.
+update public.destinations set published = true, name = 'Uttarakhand', tagline = 'Snow peaks, ancient temples and the evening aarti. The Char Dham yatra opens in season.' where slug = 'kedarnath-badrinath';
+update public.trips set published = true, bookable = false, image_url = 'img/kedarnath-temple.jpg', photos = array['img/kedarnath-temple-front.jpg', 'img/kedarnath-trishul.jpg', 'img/uttarakhand-valley.jpg', 'img/kedarnath-trek.jpg', 'img/badrinath-night.jpg', 'img/dhari-devi-temple.jpg', 'img/neelkanth-sunrise.jpg'] where slug = 'char-dham-yatra';

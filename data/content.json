@@ -3,11 +3,11 @@
   {
    "id": "206d8ad4-77f6-43a2-a764-b8e6df9f9447",
    "slug": "kedarnath-badrinath",
-   "name": "Kedarnath & Badrinath",
-   "tagline": "Snow peaks, ancient temples and the evening aarti, with stays, transport and trek support arranged.",
+   "name": "Uttarakhand",
+   "tagline": "Snow peaks, ancient temples and the evening aarti. The Char Dham yatra opens in season.",
    "image_url": "img/uttarakhand-valley.jpg",
    "sort": 10,
-   "published": false,
+   "published": true,
    "about": "",
    "activities": []
   },
@@ -173,7 +173,14 @@
     "Gloves, a warm cap and thick socks"
    ],
    "stops": "Manali 2, Kasol 1",
-   "photos": ["img/clip-bonfire-friends.mp4", "img/clip-snow-walk.mp4", "img/clip-kasol-riverside.mp4", "img/stream-cafe.jpg", "img/manikaran-dusk.jpg", "img/bonfire-sparks.jpg"],
+   "photos": [
+    "img/clip-bonfire-friends.mp4",
+    "img/clip-snow-walk.mp4",
+    "img/clip-kasol-riverside.mp4",
+    "img/stream-cafe.jpg",
+    "img/manikaran-dusk.jpg",
+    "img/bonfire-sparks.jpg"
+   ],
    "highlights": [
     "Hadimba Temple, Vashisht and Old Manali",
     "Solang Valley, the Atal Tunnel and Sissu",
@@ -358,7 +365,7 @@
     "private"
    ],
    "badge": "Yatra",
-   "image_url": "img/uttarakhand-valley.jpg",
+   "image_url": "img/kedarnath-temple.jpg",
    "itinerary": [
     {
      "title": "Haridwar to Barkot",
@@ -425,7 +432,7 @@
    ],
    "good_to_know": "Yatra registration is compulsory. Yamunotri and Kedarnath both need a steep walk, so check with your doctor if you have heart, breathing or blood pressure problems. Opening and closing dates are announced each year, and rain can change the route.",
    "sort": 12,
-   "published": false,
+   "published": true,
    "updated_at": "2026-12-22T00:06:22.959726+00:00",
    "bookable": false,
    "group_prices": [],
@@ -435,11 +442,11 @@
    "packing": [],
    "stops": "",
    "photos": [
-    "img/kedarnath-temple.jpg",
-    "img/kedarnath-trek.jpg",
+    "img/kedarnath-temple-front.jpg",
     "img/kedarnath-trishul.jpg",
+    "img/uttarakhand-valley.jpg",
+    "img/kedarnath-trek.jpg",
     "img/badrinath-night.jpg",
-    "img/kedarnath-tent.jpg",
     "img/dhari-devi-temple.jpg",
     "img/neelkanth-sunrise.jpg"
    ],
