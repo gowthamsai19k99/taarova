@@ -1,8 +1,8 @@
 // Every trip we sell, as one list: the row of places, the package cards and the "call me back" form.
-import { sb, $, esc, inr, pic, plural, getUser } from './common.js?v=22';
-import { chat } from './chat.js?v=22';
-import { upcoming } from './groups.js?v=22';
-import { heart } from './saved.js?v=22';
+import { sb, $, esc, inr, pic, plural, getUser } from './common.js?v=23';
+import { chat } from './chat.js?v=23';
+import { upcoming } from './groups.js?v=23';
+import { heart } from './saved.js?v=23';
 
 const icon = d => `<svg viewBox="0 0 48 34" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="${d}"/></svg>`;
 const PEAKS = 'M2 31 15 11l5 6L31 3l15 28zM31 3l-3 11 4 4 3-5';

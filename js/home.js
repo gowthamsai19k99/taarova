@@ -1,9 +1,9 @@
-import { example, names, $, esc, inr, pic, priceFor, safeUrl, plural, WHO, loadContent, getUser, shell, footer, enquiryForm, isClip, clip, playClips, postCard } from './common.js?v=22';
-import { ridges } from './peaks.js?v=22';
-import { planName } from './plan.js?v=22';
-import { packages, tripPack } from './package.js?v=22';
-import { catalog, wireCards } from './catalog.js?v=22';
-import { groupTrips, isOpen, joinLine } from './groups.js?v=22';
+import { example, names, $, esc, inr, pic, priceFor, safeUrl, plural, WHO, loadContent, getUser, shell, footer, enquiryForm, isClip, clip, playClips, postCard } from './common.js?v=23';
+import { ridges } from './peaks.js?v=23';
+import { planName } from './plan.js?v=23';
+import { packages, tripPack } from './package.js?v=23';
+import { catalog, wireCards } from './catalog.js?v=23';
+import { groupTrips, isOpen, joinLine } from './groups.js?v=23';
 
 // On the homepage itself, menu links scroll instead of loading the page again.
 const nav = user => { shell(user); here($('nav')); paint(); };
@@ -159,15 +159,16 @@ $('worlds').innerHTML = pair.map(([id, name, img, rows]) => `<article><div class
 
 // The trip ticked as featured in admin, with its place standing behind the peaks.
 const star = main;
+const FILMS = { 'img/clip-bonfire-friends.mp4': 'Friends around a bonfire in the snow', 'img/clip-snow-walk.mp4': 'Walking through fresh snow towards the peaks', 'img/clip-kasol-riverside.mp4': 'The river and hills from a café in Kasol' };
 if (star) {
-  const t = star.x, place = c.destinations.find(d => d.slug === t.destination_slug)?.name || t.name, film = (t.photos || []).find(isClip);
+  const t = star.x, place = c.destinations.find(d => d.slug === t.destination_slug)?.name || t.name, films = (t.photos || []).filter(isClip).slice(0, 3);
   $('star').innerHTML = `<h2 class="vh">Your ${esc(place)} story starts here</h2>
     <div class="star-sky" aria-hidden="true"><span class="star-your">Your</span><span class="star-word" style="--n:${Math.max(6, place.length)}">${esc(place)}</span><img src="img/winter-peaks.webp" loading="lazy" alt="" width="1055" height="1000"></div>
     <div class="wrap star-in"><div><p class="star-line serif" aria-hidden="true">story starts here.</p>
       <h3><a href="${star.url}">${esc(t.name)}</a></h3><ul>${(t.highlights || []).slice(0, 4).map(x => `<li>${esc(x)}</li>`).join('')}</ul>
       <p class="star-price">${star.price == null ? '<b>Price on request</b>' : `<b>${inr(star.price)}</b><span>${t.start_city ? `from ${esc(t.start_city)}<br>` : ''}${star.unit}, plus GST</span>`}</p>${star.price == null ? '' : (t.choices || []).filter(x => x.group === 'Start' && x.add).map(x => `<p class="star-also"><b>${inr(star.price + x.add)}</b> from ${esc(x.name)}</p>`).join('')}
       <div class="go"><a class="btn gold" href="${star.url}">See the full plan</a><button type="button" class="btn line" data-wa="${esc(t.name)}">Start a chat</button></div></div>
-      ${film ? `<div class="star-film">${clip(film, 'Friends around a bonfire in the snow')}</div>` : ''}</div>`;
+      ${films.length ? `<div class="star-films" data-n="${films.length}">${films.map(u => `<div class="star-film">${clip(u, FILMS[u] || 'A moment from the trip')}</div>`).join('')}</div>` : ''}</div>`;
   $('star').hidden = false;
   playClips($('star')); wireCards($('star'), s);
 }

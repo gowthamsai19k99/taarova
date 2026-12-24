@@ -1,10 +1,10 @@
-import { names, $, esc, inr, pic, album, priceFor, tripUrl, plural, MONTHS, LIKES, WHO, loadContent, getUser, shell, footer, enquiryForm, spy, longDay } from './common.js?v=22';
-import { upcoming, isOpen, register, span, booked, left, shortDay } from './groups.js?v=22';
-import { catalog, placeBar, card, wireCards, stops, baseOf, reviewsOf, starText, saving, length, stopLine, WA, askOn } from './catalog.js?v=22';
-import { hire, guideCost } from './package.js?v=22';
-import { planName } from './plan.js?v=22';
-import { heart } from './saved.js?v=22';
-import { TOSH } from './stays.js?v=22';
+import { names, $, esc, inr, pic, album, priceFor, tripUrl, plural, MONTHS, LIKES, WHO, loadContent, getUser, shell, footer, enquiryForm, spy, longDay } from './common.js?v=23';
+import { upcoming, isOpen, register, span, booked, left, shortDay } from './groups.js?v=23';
+import { catalog, placeBar, card, wireCards, stops, baseOf, reviewsOf, starText, saving, length, stopLine, WA, askOn } from './catalog.js?v=23';
+import { hire, guideCost } from './package.js?v=23';
+import { planName } from './plan.js?v=23';
+import { heart } from './saved.js?v=23';
+import { TOSH } from './stays.js?v=23';
 
 shell(null);
 const [c, user] = await Promise.all([loadContent(), getUser()]);

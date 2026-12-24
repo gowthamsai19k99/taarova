@@ -173,13 +173,7 @@
     "Gloves, a warm cap and thick socks"
    ],
    "stops": "Manali 2, Kasol 1",
-   "photos": [
-    "img/clip-bonfire-friends.mp4",
-    "img/stream-cafe.jpg",
-    "img/manikaran-dusk.jpg",
-    "img/bonfire-sparks.jpg",
-    "img/clip-kasol-river.mp4"
-   ],
+   "photos": ["img/clip-bonfire-friends.mp4", "img/clip-snow-walk.mp4", "img/clip-kasol-riverside.mp4", "img/stream-cafe.jpg", "img/manikaran-dusk.jpg", "img/bonfire-sparks.jpg"],
    "highlights": [
     "Hadimba Temple, Vashisht and Old Manali",
     "Solang Valley, the Atal Tunnel and Sissu",
@@ -1688,7 +1682,7 @@
    "group_prices": [
     {
      "people": 1,
-     "price": 2050,
+     "price": 2350,
      "note": "Shared cab up to Tosh. You pay for the cab back"
     },
     {
@@ -1810,7 +1804,7 @@
    "group_prices": [
     {
      "people": 1,
-     "price": 2050,
+     "price": 2350,
      "note": "Shared cab one way. You pay for the cab back"
     },
     {
@@ -1924,7 +1918,7 @@
    "group_prices": [
     {
      "people": 1,
-     "price": 2300,
+     "price": 2650,
      "note": "Shared cab up to Tosh. You pay for the cab back"
     },
     {
