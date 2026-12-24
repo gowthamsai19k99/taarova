@@ -314,7 +314,7 @@
     "img/kedarnath-trek.jpg",
     "img/kedarnath-trishul.jpg",
     "img/badrinath-night.jpg",
-    "img/kedarnath-tent.jpg",
+    "img/kedarnath-temple-front.jpg",
     "img/dhari-devi-temple.jpg",
     "img/neelkanth-sunrise.jpg",
     "img/uttarakhand-valley.jpg"
@@ -1013,7 +1013,7 @@
    "tags": [
     "adventure"
    ],
-   "image_url": "img/clip-kutla-camp.mp4",
+   "image_url": "img/kutla-camp-fire.jpg",
    "sort": 25,
    "published": true,
    "price_unit": "person",
@@ -1335,8 +1335,8 @@
   },
   {
    "id": "472319a4-5d95-4a9f-b628-39ad00d4677a",
-   "caption": "Our tent near Kedarnath",
-   "image_url": "img/kedarnath-tent.jpg",
+   "caption": "On the road to Gangotri",
+   "image_url": "img/gangotri-road.jpg",
    "shape": "tall",
    "sort": 34,
    "published": true,
@@ -1461,8 +1461,8 @@
   },
   {
    "id": "b405b7d6-5f1d-4e4b-beac-dabc1000f854",
-   "caption": "A riverside café",
-   "image_url": "img/clip-kasol-river.mp4",
+   "caption": "Morning at Kedarnath",
+   "image_url": "img/clip-kedarnath-temple.mp4",
    "shape": "tall",
    "sort": 205,
    "published": true,
@@ -2491,7 +2491,7 @@
    ],
    "good_to_know": "Kutla is a steep walk, best from April to November. Tell us if anyone in your group finds climbing hard. We check the camping rules before you pay. If camping isn't allowed or the weather turns, you sleep in a room in Tosh instead.",
    "price": null,
-   "image_url": "img/clip-kutla-camp.jpg",
+   "image_url": "img/kutla-camp-fire.jpg",
    "sort": 44,
    "published": true,
    "video_url": "img/stock-camp-pot.mp4",
