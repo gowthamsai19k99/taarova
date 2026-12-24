@@ -7,10 +7,10 @@
 <meta name="theme-color" content="#ffffff">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Taarova Himalayan trips</title>
-<meta name="claude:search" content="Homepage of Taarova, a Himalayan travel brand with trips to Kedarnath, Badrinath, Kasol, Tosh, Manali and Ladakh. Visitors see a recommended place first, make their own Kasol, Tosh or Manali trip, read day by day itineraries, swipe through experiences such as a film night, a bonfire and stargazing, open a trip page and send an enquiry. Editorial white and green design with serif headlines, fine mountain line drawings, travel photos and a night section for outdoor cinema. A travel agency or tour operator website.">
-<meta name="description" content="Group and private Himalayan trips: Do Dham and Char Dham yatra, Kasol and Tosh, Manali and Ladakh, with local drivers and stays.">
+<meta name="claude:search" content="Homepage of Taarova, a Himalayan travel brand with two trips in Himachal: Manali, Sissu and Kasol in six days, and Kasol, Chalal and Tosh for one to five days. Visitors compare the two, read day by day itineraries, swipe through experiences such as a film night, a bonfire and stargazing, open a trip page and send an enquiry. Editorial white and green design with serif headlines, fine mountain line drawings, travel photos and a night section for outdoor cinema. A travel agency or tour operator website.">
+<meta name="description" content="Himachal trips with local drivers and stays: Manali, Sissu and Kasol in six days, or Kasol, Chalal and Tosh for 1 to 5 days.">
 <meta property="og:title" content="Taarova Himalayan trips">
-<meta property="og:description" content="Group and private trips in Himachal, Uttarakhand and Ladakh.">
+<meta property="og:description" content="Manali, Sissu and Kasol in six days, or Kasol, Chalal and Tosh for 1 to 5 days.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://gowthamsai19k99.github.io/taarova/">
 <meta property="og:image" content="https://gowthamsai19k99.github.io/taarova/img/kedarnath-temple.jpg">
@@ -18,8 +18,9 @@
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Manrope:wght@400..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=21">
-<link rel="stylesheet" href="css/gatherings.css?v=21">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&display=swap">
+<link rel="stylesheet" href="css/site.css?v=22">
+<link rel="stylesheet" href="css/gatherings.css?v=22">
 </head>
 <body>
 <nav id="nav" class="over" aria-label="Main"></nav>
@@ -28,14 +29,13 @@
   <picture><source id="hero-tall" media="(max-width:900px) and (orientation:portrait)" srcset="img/opening-tall.jpg"><img id="hero-photo" src="img/opening-wide.jpg" alt="Clouds and mist over forested mountains" fetchpriority="high"></picture>
   <div class="wrap">
     <h1 id="hero-title"><span>You pick the mountain.</span> <span>We plan the rest.</span></h1>
-    <p id="hero-note">Group and private trips in Himachal, Uttarakhand and Ladakh, with drivers and stays we know ourselves.</p>
+    <p id="hero-note">Group and private trips to Manali, Sissu, Kasol and Tosh, with drivers and stays we know ourselves.</p>
     <div class="go"><a class="btn gold" href="#trips">Plan my trip</a>
     <a class="btn line" href="#experiences">See experiences</a>
     <button type="button" class="hold" id="hold" hidden></button>
     <a class="explore" href="#trips">Scroll to explore<svg width="22" height="12" viewBox="0 0 22 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 1l10 10L21 1"/></svg></a></div>
   </div>
 </header>
-<div class="placebar" id="places" role="navigation" aria-label="Places"></div>
 
 <main>
 <section class="band" id="next" hidden><div class="wrap">
@@ -43,22 +43,14 @@
   <div id="next-list"></div>
 </div></section>
 
-<section class="band packs" id="packages"><div class="wrap">
-  <div class="head"><h2>Choose your trip</h2><p class="soft">Open one to see the photos, the full itinerary and the price for your group.</p><a class="btn line" id="rail-all" href="packages.html">See all trips</a></div>
-  <div class="rail" id="rail"></div>
-</div></section>
+<section class="star" id="star" hidden></section>
 
-<section class="choose" id="trips" data-on="kasol"><div class="wrap">
-  <h2>Where do you want to go?</h2>
-  <div class="worlds" id="worlds" role="group" aria-label="Choose a place">
-    <button type="button" data-world="kasol" aria-pressed="true"><span class="pic"><img src="img/himachal-snow-peaks.jpg" alt="" loading="lazy"></span><strong>Kasol and Tosh</strong><span>1 to 5 days</span></button>
-    <button type="button" data-world="manali" aria-pressed="false"><span class="pic" id="manali-pic"></span><strong>Manali</strong><span>1 to 3 days</span></button>
-    <button type="button" data-world="yatras" aria-pressed="false"><span class="pic"><img src="img/kedarnath-temple.jpg" alt="" loading="lazy"></span><strong>Do Dham and Char Dham</strong><span>Opens in season</span></button>
-  </div>
-  <div class="world" id="kasol"><div class="intro"><h3>Kasol and Tosh</h3><p data-about></p></div><div data-pack></div></div>
-  <div class="world" id="manali" hidden><div class="intro"><h3>Manali</h3><p data-about></p></div><div data-pack></div></div>
-  <div class="world" id="yatras" hidden><div class="intro"><h3>Do Dham and Char Dham</h3><p>Two yatras from Haridwar. The temples close for winter and open again in spring, so look through the plans now.</p></div>
-    <div class="yatras" id="yatra-grid"></div></div>
+<section class="choose" id="trips" data-on="manali"><div class="wrap">
+  <h2>Two trips. Which one suits you?</h2>
+  <p class="duo-lead">Compare them here, then open the one you like.</p>
+  <div class="duo" id="worlds"></div>
+  <div class="world" id="manali"></div>
+  <div class="world" id="kasol" hidden><div class="intro"><h3>Kasol, Chalal and Tosh</h3><p data-about></p></div><div data-pack></div></div>
 </div></section>
 
 <section class="night" id="experiences">
@@ -94,31 +86,17 @@
   </div>
 </section>
 
-<section class="band" id="plan"><div class="wrap">
-  <div class="head"><h2>All day plans</h2><p class="soft">Every day trip and trek, written out day by day. Choose one, then hire a guide or add extras.</p></div>
-  <div id="planner"></div>
-</div></section>
-
-<section class="band" id="longer-trips"><div class="wrap">
-  <div class="head"><h2>Longer trips</h2><p class="soft">Stays, transport and dates planned from start to finish.</p></div>
-  <div class="chips" id="chips" role="group" aria-label="Filter trips"></div>
-  <p class="soft" id="count" role="status"></p>
-  <div class="trips" id="trip-grid"></div>
-</div></section>
-
 <section class="solo" id="solo"><div class="wrap">
   <div class="solo-clip" id="solo-clip"></div>
   <div>
     <h2>Travelling solo?</h2>
     <p class="big">Come alone and join a group, or go at your own pace with a plan made for one.</p>
     <dl class="ways">
-      <div><dt>Join a group trip</dt><dd>You pay for one place, and you travel with others.</dd></div>
+      <div><dt>Join a group trip</dt><dd>When a group date is open, you pay for one place and travel with others.</dd></div>
       <div><dt>Go on your own dates</dt><dd>A cab and a room can cost more for one person, so we send you the full price first.</dd></div>
-      <div><dt>Don't trek alone</dt><dd>Add a local guide to any day plan. We recommend one for treks.</dd></div>
+      <div><dt>Don't trek alone</dt><dd>Add a local guide to any Kasol and Tosh trip. We recommend one for treks.</dd></div>
     </dl>
-    <h3 id="solo-title">Group trips you can join alone</h3>
-    <ul class="joins" id="solo-trips"></ul>
-    <div class="actions"><a class="btn gold" href="#plan" id="solo-plans">See solo day plans</a>
+    <div class="actions"><a class="btn gold" href="#kasol">See Kasol and Tosh prices for one</a>
     <a class="btn line" href="#enquire" data-item="Custom trip" data-party="solo" data-note="I'm travelling solo.">Ask about going solo</a></div>
   </div>
 </div></section>
@@ -161,6 +139,6 @@
 </main>
 <footer id="footer"></footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4/dist/umd/supabase.js" integrity="sha384-sLWJsCmP+Z4Qn+HgF7Hi64Djta4fZMu0fcgi3uUL3GFV/ubx2G86LPOuMf7+ZIyX" crossorigin="anonymous"></script>
-<script type="module" src="js/home.js?v=21"></script>
+<script type="module" src="js/home.js?v=22"></script>
 </body>
 </html>
