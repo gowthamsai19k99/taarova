@@ -1,8 +1,8 @@
 // Every trip we sell, as one list: the row of places, the package cards and the "call me back" form.
-import { sb, $, esc, inr, pic, plural, getUser } from './common.js?v=21';
-import { chat } from './chat.js?v=21';
-import { upcoming } from './groups.js?v=21';
-import { heart } from './saved.js?v=21';
+import { sb, $, esc, inr, pic, plural, getUser } from './common.js?v=22';
+import { chat } from './chat.js?v=22';
+import { upcoming } from './groups.js?v=22';
+import { heart } from './saved.js?v=22';
 
 const icon = d => `<svg viewBox="0 0 48 34" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="${d}"/></svg>`;
 const PEAKS = 'M2 31 15 11l5 6L31 3l15 28zM31 3l-3 11 4 4 3-5';
@@ -49,7 +49,7 @@ export function catalog(c) {
     };
   };
   const all = [...(c.plans || []).map(p => make('plan', p)), ...c.trips.map(t => make('trip', t))];
-  const rank = p => p.open ? p.price != null ? p.x.pick ? 0 : 1 : 2 : 3;
+  const rank = p => p.open && p.x.featured ? -1 : p.open ? p.price != null ? p.x.pick ? 0 : 1 : 2 : 3;
   return all.map((p, i) => [p, i]).sort(([a, i], [b, j]) => rank(a) - rank(b) || i - j).map(([p]) => p);
 }
 

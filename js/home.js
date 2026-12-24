@@ -1,10 +1,9 @@
-import { example, names, $, esc, inr, pic, priceText, tripUrl, safeUrl, plural, WHO, TAGS, loadContent, getUser, shell, footer, enquiryForm, isClip, clip, playClips, postCard } from './common.js?v=21';
-import { drawing, ridges } from './peaks.js?v=21';
-import { planner, planName } from './plan.js?v=21';
-import { builder } from './build.js?v=21';
-import { packages, yatra } from './package.js?v=21';
-import { catalog, placeBar, card, wireCards } from './catalog.js?v=21';
-import { groupTrips, isOpen, joinLine, left } from './groups.js?v=21';
+import { example, names, $, esc, inr, pic, priceFor, safeUrl, plural, WHO, loadContent, getUser, shell, footer, enquiryForm, isClip, clip, playClips, postCard } from './common.js?v=22';
+import { ridges } from './peaks.js?v=22';
+import { planName } from './plan.js?v=22';
+import { packages, tripPack } from './package.js?v=22';
+import { catalog, wireCards } from './catalog.js?v=22';
+import { groupTrips, isOpen, joinLine } from './groups.js?v=22';
 
 // On the homepage itself, menu links scroll instead of loading the page again.
 const nav = user => { shell(user); here($('nav')); paint(); };
@@ -19,7 +18,6 @@ $('nav').addEventListener('click', paint);
 const here = root => root.querySelectorAll('a[href^="index.html#"]').forEach(a => a.setAttribute('href', a.getAttribute('href').slice(10)));
 
 nav(null);
-$('manali-pic').innerHTML = drawing('manali');
 $('dusk').innerHTML = ridges(['#9fb7c9', '#43607c', '#0a1128']);
 $('dawn').innerHTML = ridges(['#1d2c50', '#0b2a25']);
 const [c, user] = await Promise.all([loadContent(), getUser()]);
@@ -59,35 +57,18 @@ upright.addEventListener('change', opening);
 new IntersectionObserver(([e]) => { if (!film || held) return; e.isIntersecting ? film.play().catch(() => {}) : film.pause(); }).observe($('top'));
 
 // how it works: real plans to pick from, then what a quote covers
-const picks = c.destinations.map(d => (c.plans || []).filter(p => p.destination_slug === d.slug)).filter(a => a.length).flatMap(a => a.slice(0, 2)).slice(0, 4);
-$('step-pick').innerHTML = `<ul>${picks.map(p => `<li><b>${esc(p.name)}</b><span>${plural(p.days, 'day')}</span></li>`).join('')}</ul>`;
+const main = catalog(c).find(p => p.open && p.x.featured);
+const kasol = (c.plans || []).filter(p => p.destination_slug === 'kasol-tosh' && p.pick && p.bookable !== false).sort((a, b) => a.days - b.days || a.sort - b.sort);
+const range = `${kasol[0]?.days} to ${kasol.at(-1)?.days} days`;
+$('step-pick').innerHTML = `<ul>${[main && [main.name, plural(main.days, 'day')], kasol.length && ['Kasol, Chalal and Tosh', range]].filter(Boolean).map(([a, b]) => `<li><b>${esc(a)}</b><span>${b}</span></li>`).join('')}</ul>`;
 $('step-quote').innerHTML = `<strong>Your quote</strong><dl>${[['Dates', 'The ones you choose'], ['Cab', 'With a local driver'], ['Room', 'To suit your budget'], ['Guide', `One day free from ${s.guide_free_from || 8} people`], ['Price', 'In full, before you pay']].map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>`;
 
 // solo travellers
 $('solo-clip').innerHTML = clip('img/clip-stream-bridge.mp4', 'Walking across a mountain stream with a dog');
 playClips($('solo-clip'));
-const joins = c.trips.filter(t => t.bookable !== false && t.audience.includes('solo') && t.tags.includes('group'));
-$('solo-title').hidden = !joins.length;
-$('solo-trips').innerHTML = joins.map(t => `<li><a href="${tripUrl(t)}"><strong>${esc(t.name)}</strong><span>${plural(t.nights, 'night')}</span><span class="price">${priceText(t)}</span></a></li>`).join('');
-
-// trips. The yatras have a section of their own.
-const longer = c.trips.filter(t => !t.tags.includes('yatra'));
-const st = { tag: '' };
-const used = new Set(longer.flatMap(t => t.tags));
-$('chips').innerHTML = [['', 'All'], ...Object.entries(TAGS).filter(([k]) => used.has(k))].map(([k, v]) => `<button data-k="${k}">${v}</button>`).join('');
-function list() {
-  const trips = longer.filter(t => !st.tag || t.tags.includes(st.tag));
-  $('trip-grid').innerHTML = trips.map((t, i) => `<a class="trip${!i && trips.length % 3 === 1 && trips.length > 1 ? ' wide' : ''}" href="${tripUrl(t)}"><div class="pic">${pic(t)}</div>
-    <div><h3>${esc(t.name)}</h3><p class="soft">${plural(t.nights, 'night')}${t.start_city ? ' from ' + esc(t.start_city) : ''}</p><p class="soft">${esc(t.dates)}</p><p class="price">${priceText(t)}</p></div></a>`).join('')
-    + `<a class="trip own${trips.length % 3 ? '' : ' across'}" href="#enquire" data-item="Custom trip"><h3>${trips.length ? 'Want something else?' : 'No trip matches that yet'}</h3><p>Tell us the place, the dates and your budget. We'll plan a trip around you.</p><span class="btn line">Ask for a custom trip</span></a>`;
-  $('count').innerHTML = `${plural(trips.length, 'trip')}. GST is extra.`;
-  document.querySelectorAll('#chips button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === st.tag));
-}
-$('chips').onclick = e => { const b = e.target.closest('button'); if (b) { st.tag = b.dataset.k; list(); } };
-
 // Cars and vans have no picture until there is a photo of the real one. Add its name in img/ as the third part.
 $('ride-grid').innerHTML = [
-  ['Bikes', 'For the open road around Manali and up to Ladakh.', 'himalayan-bike', 'Ask for a bike'],
+  ['Bikes', 'For the open road around Manali and Kasol.', 'himalayan-bike', 'Ask for a bike'],
   ['Hotels and homestays', 'From village homes to hotels, to suit your budget.', 'tosh-stay-double', 'See our stay in Tosh', 'stay.html'],
   ['Cars', 'For couples and families who want their own pace.', '', 'Ask for a car'],
   ['Vans', 'For groups who want to travel together.', '', 'Ask for a van']
@@ -129,7 +110,6 @@ $('clips').innerHTML = clips.map(g => `<figure>${clip(g.image_url, g.caption)}<f
 $('clips').hidden = !clips.length;
 playClips($('clips'));
 $('gal').innerHTML = c.gallery.filter(g => !isClip(g.image_url)).map(g => `<figure class="${esc(g.shape)}">${pic(g)}<figcaption>${esc(g.caption)}</figcaption></figure>`).join('');
-list();
 enquiryForm($('enquiry'), { items: [...(c.plans || []).filter(p => p.bookable !== false).map(planName), ...[...c.trips, ...c.experiences].map(x => x.name)], settings: s, user });
 const send = ({ item, plan, people, party, note }) => {
   $('e-item').value = plan ? planName(plan) : item;
@@ -139,61 +119,79 @@ const send = ({ item, plan, people, party, note }) => {
   $('e-notes').value = [note, ...$('e-notes').value.split('\n').filter(l => !l.startsWith('My plan:') && l !== "I'm travelling solo.")].join('\n').trim();
   $('enq').dispatchEvent(new Event('input'));
 };
-const plans = planner(c, s, send);
 const groups = groupTrips(c, s);
 
-// One trip chooser for every place. The packages are the plans ticked as "our pick" in admin.
-const packs = {};
-for (const [box, slug] of [['kasol', 'kasol-tosh'], ['manali', 'manali']]) {
-  const d = c.destinations.find(x => x.slug === slug), el = $(box);
-  if (!d) { el.dataset.none = 1; continue; }
-  el.querySelector('[data-about]').textContent = d.about || d.tagline;
-  const group = groups.find(g => g.destination_slug === slug && isOpen(g));
+// Two trips to compare: the one ticked as featured in admin, and Kasol with the plans ticked as "our pick".
+const valley = c.destinations.find(d => d.slug === 'kasol-tosh');
+let days = null;
+if (valley && kasol.length) {
+  const el = $('kasol');
+  el.querySelector('[data-about]').textContent = valley.about || valley.tagline;
+  const group = groups.find(g => g.destination_slug === valley.slug && isOpen(g));
   if (group) el.querySelector('.intro').insertAdjacentHTML('afterend', joinLine(group));
-  packs[box] = packages(el.querySelector('[data-pack]'), {
-    plans: (c.plans || []).filter(p => p.destination_slug === slug && p.pick && p.bookable !== false).sort((a, b) => a.days - b.days || a.sort - b.sort),
-    photo: box === 'kasol', places: box === 'kasol', own: box === 'manali' && d.activities?.length ? root => builder(root, d, send) : null, free: s.guide_free_from, guide: s.guide_price,
-    from: box === 'kasol' && s.from_city ? { city: s.from_city, pickup: s.city_pickup, drop: s.city_drop, bus: s.city_bus_price, cab: s.city_cab_price, cabFrom: s.city_cab_from || 4, seats: s.city_cab_seats || 6 } : null, send, open: (...a) => plans?.open(...a)
-  });
+  days = packages(el.querySelector('[data-pack]'), {
+    plans: kasol, photo: true, places: true, free: s.guide_free_from, guide: s.guide_price, send,
+    from: s.from_city ? { city: s.from_city, pickup: s.city_pickup, drop: s.city_drop, bus: s.city_bus_price, cab: s.city_cab_price, cabFrom: s.city_cab_from || 4, seats: s.city_cab_seats || 6 } : null
+  }).days;
 }
-const yatras = c.trips.filter(t => t.tags.includes('yatra'));
-if (!yatras.length) $('yatras').dataset.none = 1;
-yatras.forEach(t => { const el = document.createElement('article'); el.id = t.slug; $('yatra-grid').append(el); yatra(el, t, { url: tripUrl(t), send }); });
+if (main) tripPack($('manali'), main.x, { url: main.url, send });
+const each = (x, n = 4) => { const g = priceFor(x, n); return g ? inr(g.price) : 'On request'; };
+const starts = (main?.x.choices || []).filter(x => x.group === 'Start' && x.add != null);
+const shorter = [...new Map(kasol.map(p => [p.days, p])).values()].filter(p => p.days % 2);
+const pair = [
+  main && ['manali', main.name, pic(main.x), [
+    ['How long', `${plural(main.days, 'day')}, ${plural(main.nights, 'night')}`],
+    ['Price each, 4 or more people', main.price == null ? 'On request' : starts.length ? starts.map(x => `<b>${inr(main.price + x.add)}</b> from ${esc(x.name)}`).join('<br>') : `<b>${inr(main.price)}</b>`],
+    ['What you see', 'Hadimba Temple, Old Manali, Solang Valley, the Atal Tunnel, Sissu and Kasol'],
+    ['Good for', 'Snow and a full winter holiday'],
+    ['Best time', 'December to March'],
+    ['Getting there', 'The bus from Delhi and back is in the price']]],
+  valley && kasol.length && ['kasol', 'Kasol, Chalal and Tosh', pic(valley), [
+    ['How long', `${range}, you choose`],
+    ['Price each, 4 or more people', shorter.map(p => `<b>${each(p)}</b> for ${plural(p.days, 'day')}`).join('<br>')],
+    ['What you see', 'Kasol cafés, Chalal village, Manikaran hot springs, and Tosh and its waterfall'],
+    ['Good for', 'A short break on a small budget'],
+    ['Best time', 'March to November for Tosh. Kasol is open all year'],
+    ['Getting there', `You meet us in Kasol${s.from_city && s.city_bus_price ? `, or add the ${esc(s.from_city)} bus for ${inr(s.city_bus_price)}` : ''}`]]]
+].filter(Boolean);
+$('worlds').innerHTML = pair.map(([id, name, img, rows]) => `<article><div class="pic">${img}</div><h3>${esc(name)}</h3>
+  <dl>${rows.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl><button type="button" class="btn" data-world="${id}" aria-label="Show ${esc(name)}"></button></article>`).join('');
 
-// The row of places under the opening, and the package cards below it.
-const soon = groups.find(isOpen);
-placeBar($('places'), c);
-// The packages with a set price come first.
-const sale = catalog(c), row = sale.filter(p => p.open).slice(0, 8);
-$('rail').innerHTML = row.map(p => card(p, s)).join('');
-$('rail-all').textContent = `See all ${sale.length} trips`;
-wireCards($('rail'), s);
-if (groups.length) $('places').firstChild.insertAdjacentHTML('afterbegin', `<a class="live" href="#next"><b>${soon ? `${left(soon)} left` : 'Dates'}</b><span>Group trips</span></a>`);
-// Shows one place at a time. The section takes that place's colour.
+// The trip ticked as featured in admin, with its place standing behind the peaks.
+const star = main;
+if (star) {
+  const t = star.x, place = c.destinations.find(d => d.slug === t.destination_slug)?.name || t.name, film = (t.photos || []).find(isClip);
+  $('star').innerHTML = `<h2 class="vh">Your ${esc(place)} story starts here</h2>
+    <div class="star-sky" aria-hidden="true"><span class="star-your">Your</span><span class="star-word" style="--n:${Math.max(6, place.length)}">${esc(place)}</span><img src="img/winter-peaks.webp" loading="lazy" alt="" width="1055" height="1000"></div>
+    <div class="wrap star-in"><div><p class="star-line serif" aria-hidden="true">story starts here.</p>
+      <h3><a href="${star.url}">${esc(t.name)}</a></h3><ul>${(t.highlights || []).slice(0, 4).map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+      <p class="star-price">${star.price == null ? '<b>Price on request</b>' : `<b>${inr(star.price)}</b><span>${t.start_city ? `from ${esc(t.start_city)}<br>` : ''}${star.unit}, plus GST</span>`}</p>${star.price == null ? '' : (t.choices || []).filter(x => x.group === 'Start' && x.add).map(x => `<p class="star-also"><b>${inr(star.price + x.add)}</b> from ${esc(x.name)}</p>`).join('')}
+      <div class="go"><a class="btn gold" href="${star.url}">See the full plan</a><button type="button" class="btn line" data-wa="${esc(t.name)}">Start a chat</button></div></div>
+      ${film ? `<div class="star-film">${clip(film, 'Friends around a bonfire in the snow')}</div>` : ''}</div>`;
+  $('star').hidden = false;
+  playClips($('star')); wireCards($('star'), s);
+}
+// Shows one trip at a time. The section takes that trip's colour.
 function world(id) {
   $('trips').dataset.on = id;
   document.querySelectorAll('.world').forEach(w => { w.hidden = w.id !== id; });
-  $('worlds').querySelectorAll('button').forEach(b => { b.setAttribute('aria-pressed', b.dataset.world === id); b.hidden = !!$(b.dataset.world).dataset.none; });
+  $('worlds').querySelectorAll('[data-world]').forEach(b => { const on = b.dataset.world === id; b.setAttribute('aria-pressed', on); b.textContent = on ? 'Shown below' : 'See this trip'; });
   dispatchEvent(new Event('scroll'));
 }
-$('worlds').onclick = e => { const b = e.target.closest('button'); if (b) world(b.dataset.world); };
-// A link to a place opens it first, so the page has somewhere to scroll. Old links to the whole valley open the 3-day trip.
+$('worlds').onclick = e => { const b = e.target.closest('[data-world]'); if (b) { world(b.dataset.world); $(b.dataset.world).scrollIntoView(); } };
+// A link to a trip opens it first, so the page has somewhere to scroll. Old links to the whole valley open the 3-day trip.
 function reach(hash) {
   const id = hash === '#valley' ? 'kasol' : hash.slice(1), el = id && document.getElementById(id), w = el?.closest('.world');
-  if (hash === '#valley') packs.kasol?.days(3);
+  if (hash === '#valley') days?.(3);
   if (w) world(w.id);
   return el;
 }
-world('kasol');
+if (pair.length) world(pair[0][0]); else $('trips').hidden = true;
 document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (a) reach(a.hash); }, true);
 addEventListener('hashchange', () => reach(location.hash)?.scrollIntoView());
-// The trip from Delhi, for visitors who don't want to reach Kasol by themselves.
-const far = c.trips.find(t => t.destination_slug === 'kasol-tosh' && t.other_start && t.bookable !== false);
-if (far) $('kasol').querySelector('.intro').insertAdjacentHTML('beforeend', `<p class="from">Coming from ${esc(far.start_city)}? <a class="more" href="${tripUrl(far)}">See the trip from ${esc(far.start_city)} and back</a></p>`);
 const posts = (c.posts || []).slice(0, 3);
 $('blog').hidden = !posts.length;
 $('blog-row').innerHTML = posts.map(postCard).join('');
-$('solo-plans').onclick = () => plans?.solo();
 footer(s, { places: names(c.destinations) });
 here($('footer'));
 document.addEventListener('click', e => {

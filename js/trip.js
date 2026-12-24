@@ -1,10 +1,10 @@
-import { names, $, esc, inr, pic, album, priceFor, tripUrl, plural, MONTHS, LIKES, WHO, loadContent, getUser, shell, footer, enquiryForm, spy, longDay } from './common.js?v=21';
-import { upcoming, isOpen, register, span, booked, left, shortDay } from './groups.js?v=21';
-import { catalog, placeBar, card, wireCards, stops, baseOf, reviewsOf, starText, saving, length, stopLine, WA, askOn } from './catalog.js?v=21';
-import { hire, guideCost } from './package.js?v=21';
-import { planName } from './plan.js?v=21';
-import { heart } from './saved.js?v=21';
-import { TOSH } from './stays.js?v=21';
+import { names, $, esc, inr, pic, album, priceFor, tripUrl, plural, MONTHS, LIKES, WHO, loadContent, getUser, shell, footer, enquiryForm, spy, longDay } from './common.js?v=22';
+import { upcoming, isOpen, register, span, booked, left, shortDay } from './groups.js?v=22';
+import { catalog, placeBar, card, wireCards, stops, baseOf, reviewsOf, starText, saving, length, stopLine, WA, askOn } from './catalog.js?v=22';
+import { hire, guideCost } from './package.js?v=22';
+import { planName } from './plan.js?v=22';
+import { heart } from './saved.js?v=22';
+import { TOSH } from './stays.js?v=22';
 
 shell(null);
 const [c, user] = await Promise.all([loadContent(), getUser()]);
@@ -33,7 +33,7 @@ const li = a => a.map(x => `<li>${esc(x)}</li>`).join('');
 const box = (id, title, body, side = '') => body ? `<section class="tb" id="${id}"><div class="dd-top"><h2>${title}</h2>${side}</div>${body}</section>` : '';
 
 if (!t) {
-  $('main').innerHTML = `<section class="band"><div class="wrap"><h1>We couldn't find that trip</h1><p class="soft" style="margin:16px 0 24px">It may have been renamed or taken down.</p><a class="btn red" href="packages.html">See all trips</a></div></section>`;
+  $('main').innerHTML = `<section class="band"><div class="wrap"><h1>We couldn't find that trip</h1><p class="soft" style="margin:16px 0 24px">It may have been renamed or taken down.</p><a class="btn red" href="index.html#trips">See our trips</a></div></section>`;
 } else {
   document.title = t.name + ' · Taarova';
   document.querySelector('meta[name=description]').content = t.summary;
@@ -179,7 +179,7 @@ if (!t) {
   <div class="shotgrid" data-n="${show}">${!shots[0].image_url ? pic(shots[0]) : shots.slice(0, show).map((x, i) => `<button type="button" data-shot="${i}" aria-label="Open photo ${i + 1} of ${shots.length}">${pic(x, i === 0)}</button>`).join('')}${seeAll}</div>
   <div class="tour-cols"><div class="tour-main">
     <header class="tour-head"><h1>${esc(t.name)}</h1><p class="tour-days"><b>${length(me)}</b>${me.stops.length ? `<span>${stopLine(me)}</span>` : ''}${said.length ? starText(said) : ''}</p>
-      <p class="crumbs"><a href="index.html">Home</a><a href="packages.html">All trips</a><span>${esc(t.name)}</span></p><p>${esc(t.summary)}</p><div class="keep">${heart(key, t.name, true)}<button type="button" class="sv sv-w" data-share><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4M5 12v8h14v-8"/></svg><span>Send to a friend</span></button><span class="small" id="shared" role="status"></span></div></header>
+      <p class="crumbs"><a href="index.html">Home</a><a href="index.html#trips">Trips</a><span>${esc(t.name)}</span></p><p>${esc(t.summary)}</p><div class="keep">${heart(key, t.name, true)}<button type="button" class="sv sv-w" data-share><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4M5 12v8h14v-8"/></svg><span>Send to a friend</span></button><span class="small" id="shared" role="status"></span></div></header>
     <div class="tabs2" role="tablist" aria-label="Trip or reviews"><button type="button" role="tab" id="tab-plan" aria-controls="pane-plan" aria-selected="true">Trip plan</button><button type="button" role="tab" id="tab-says" aria-controls="pane-says" aria-selected="false" tabindex="-1">Reviews${said.length ? ` (${said.length})` : ''}</button></div>
     <div id="pane-plan" role="tabpanel" aria-labelledby="tab-plan">
     <div class="jump" id="jump" role="navigation" aria-label="On this page"><div class="wrap">${parts.map(([id, name]) => `<a href="#${id}">${name}</a>`).join('')}</div></div>

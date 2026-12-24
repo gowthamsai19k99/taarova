@@ -1,7 +1,7 @@
-import { names, sb, $, esc, inr, pic, plural, LIKES, STATUS, loadContent, getUser, isAdmin, shell, footer, longDay } from './common.js?v=21';
-import { catalog, card, wireCards, askOn, WA } from './catalog.js?v=21';
-import { span, isOpen, left } from './groups.js?v=21';
-import { savedTrips, forget, synced } from './saved.js?v=21';
+import { names, sb, $, esc, inr, pic, plural, LIKES, STATUS, loadContent, getUser, isAdmin, shell, footer, longDay } from './common.js?v=22';
+import { catalog, card, wireCards, askOn, WA } from './catalog.js?v=22';
+import { span, isOpen, left } from './groups.js?v=22';
+import { savedTrips, forget, synced } from './saved.js?v=22';
 
 shell(null);
 const content = await loadContent();
@@ -107,9 +107,9 @@ async function home() {
   const picks = () => { const have = savedTrips(); return all.filter(x => x.open && !have.includes(x.key) && (!me.likes.length || x.who.some(k => me.likes.includes(k)))).slice(0, 4); };
 
   const PANES = {
-    trips: () => `${lead}${alertBox}${broken ? '<p class="empty">We couldn\'t load your trips. Refresh the page to try again.</p>' : list.length ? `<div class="ac-list">${list.filter(x => x !== next).map(row).join('')}</div>` : '<div class="ac-empty"><h2>No trips yet</h2><p>Send an enquiry from any trip and follow it here.</p><a class="btn red" href="packages.html">See all trips</a></div>'}
+    trips: () => `${lead}${alertBox}${broken ? '<p class="empty">We couldn\'t load your trips. Refresh the page to try again.</p>' : list.length ? `<div class="ac-list">${list.filter(x => x !== next).map(row).join('')}</div>` : '<div class="ac-empty"><h2>No trips yet</h2><p>Send an enquiry from any trip and follow it here.</p><a class="btn red" href="index.html#trips">See our trips</a></div>'}
       ${groupLink(settings.community_url) ? `<div class="ac-club"><div><h2>Taarova travellers on WhatsApp</h2><p>New group dates, road and snow updates, and people to travel with.</p></div><a class="btn chatbtn" href="${esc(settings.community_url)}" target="_blank" rel="noopener">${WA} Join the community</a></div>` : ''}`,
-    saved: () => { const s = savedList(), more = picks(); return `${s.length ? `<div class="rail">${s.map(x => card(x, settings)).join('')}</div>` : '<div class="ac-empty"><h2>Nothing saved yet</h2><p>Tap the heart on a trip to keep it here.</p><a class="btn red" href="packages.html">See all trips</a></div>'}
+    saved: () => { const s = savedList(), more = picks(); return `${s.length ? `<div class="rail">${s.map(x => card(x, settings)).join('')}</div>` : '<div class="ac-empty"><h2>Nothing saved yet</h2><p>Tap the heart on a trip to keep it here.</p><a class="btn red" href="index.html#trips">See our trips</a></div>'}
       ${more.length ? `<h2 class="ac-h">${me.likes.length ? 'Picked for you' : 'You may like these'}</h2>${me.likes.length ? '' : '<p class="soft">Choose how you travel under My details, and we match these to you.</p>'}<div class="rail">${more.map(x => card(x, settings)).join('')}</div>` : ''}`; },
     packing: () => `<div class="ac-pack"><h2>${next ? `Packing for ${esc(next.name)}` : 'Your packing list'}</h2><p id="pk-line" role="status">${packLine()}</p><progress id="pk-bar" max="${pack.length}" value="${packed.length}" aria-label="Packed"></progress>
       <div class="ac-ticks">${pack.map((x, i) => `<label><input type="checkbox" data-pack="${i}"${packed.includes(x) ? ' checked' : ''}><span>${esc(x)}</span></label>`).join('')}</div><button type="button" class="linkbtn" id="pk-clear">Untick everything</button></div>`,

@@ -1,5 +1,5 @@
-import { esc, plural, loadContent, getUser, shell, footer, names, LIKES } from './common.js?v=21';
-import { catalog, places, placeBar, card, wireCards } from './catalog.js?v=21';
+import { esc, plural, loadContent, getUser, shell, footer, names, LIKES } from './common.js?v=22';
+import { catalog, places, placeBar, card, wireCards } from './catalog.js?v=22';
 
 shell(null);
 const $ = id => document.getElementById(id);
@@ -22,7 +22,7 @@ function draw() {
   if (st.sort === 'days') list.sort((a, b) => a.days - b.days);
   $('title').textContent = here ? `${here.name} trips` : 'All our trips';
   document.title = `${$('title').textContent} · Taarova`;
-  $('about').textContent = here ? c.destinations.find(d => d.slug === here.has[0].place && here.has.every(x => x.place === d.slug))?.tagline || '' : 'Day trips, treks, road trips and yatras in Himachal, Uttarakhand and Ladakh.';
+  $('about').textContent = here ? c.destinations.find(d => d.slug === here.has[0].place && here.has.every(x => x.place === d.slug))?.tagline || '' : 'Trips to Manali, Sissu, Kasol and Tosh.';
   $('found').textContent = `${plural(list.length, 'package')} found`;
   $('list').innerHTML = list.map(p => card(p, s)).join('') || '<p class="empty">No package fits all of these. Clear a filter, or tell us what you want on WhatsApp and we plan it for you.</p>';
   $('clear').hidden = !(st.days || st.cost || st.who);
