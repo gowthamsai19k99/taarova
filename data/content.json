@@ -7,19 +7,19 @@
    "tagline": "Snow peaks, ancient temples and the evening aarti, with stays, transport and trek support arranged.",
    "image_url": "img/uttarakhand-valley.jpg",
    "sort": 10,
-   "published": true,
+   "published": false,
    "about": "",
    "activities": []
   },
   {
    "id": "313943ea-04a1-400a-af76-29396b5095a6",
    "slug": "kasol-tosh",
-   "name": "Kasol & Tosh",
+   "name": "Kasol, Chalal & Tosh",
    "tagline": "Riverside cafés in Parvati Valley and a hilltop village facing the snow.",
    "image_url": "img/himachal-snow-peaks.jpg",
    "sort": 20,
    "published": true,
-   "about": "Riverside cafés, forest walks and a village that faces the snow. It suits a small budget, and two days are enough to see both sides of the valley. If this is your first trip with us, go here.",
+   "about": "Riverside cafés, forest walks and a village that faces the snow. It suits a small budget, and two days are enough to see both sides of the valley.",
    "activities": [
     "Café hopping in Kasol",
     "Manikaran hot springs",
@@ -62,12 +62,175 @@
    "tagline": "High passes, blue lakes and monasteries. Runs June to September.",
    "image_url": "",
    "sort": 50,
-   "published": true,
+   "published": false,
    "about": "",
    "activities": []
   }
  ],
  "trips": [
+  {
+   "id": "85b0845d-601e-4714-9fe6-e0ed8e73513e",
+   "slug": "manali-sissu-kasol-six-days",
+   "destination_slug": "manali",
+   "name": "Manali, Sissu and Kasol in six days",
+   "summary": "Old temples, snow at Solang, the Atal Tunnel to Sissu, then riverside cafés and a bonfire in Kasol. Start from Delhi or Hyderabad.",
+   "nights": 5,
+   "start_city": "Delhi",
+   "price": 10999,
+   "price_unit": "person",
+   "dates": "December to March, dates on request",
+   "months": [
+    12,
+    1,
+    2,
+    3
+   ],
+   "audience": [
+    "solo",
+    "friends",
+    "couple",
+    "family"
+   ],
+   "tags": [
+    "group",
+    "snow",
+    "night"
+   ],
+   "badge": "Winter",
+   "image_url": "img/tosh-stay-lake.jpg",
+   "itinerary": [
+    {
+     "title": "Leave Delhi in the evening",
+     "text": "Meet us at Kashmiri Gate, Delhi, and travel through the night to Manali.",
+     "drive": "About 530 km, 12 to 14 hours",
+     "stay": "Overnight bus"
+    },
+    {
+     "title": "Hadimba Temple and Old Manali",
+     "text": "Check in and rest. Then Hadimba Temple and its cedar forest, the temple and hot springs at Vashisht, the lanes of Old Manali and an evening on Mall Road.",
+     "drive": "Short drives around town",
+     "stay": "Manali",
+     "meals": "Dinner"
+    },
+    {
+     "title": "Solang Valley, Atal Tunnel and Sissu",
+     "text": "Snow time at Solang Valley, then through the Atal Tunnel to Sissu for the lake and the waterfall view. Back to Manali for the night.",
+     "drive": "About 80 km there and back",
+     "stay": "Manali",
+     "meals": "Breakfast and dinner"
+    },
+    {
+     "title": "Down the valley to Kasol",
+     "text": "Drive through Kullu along the Beas, then up the Parvati Valley to Kasol. Cafés by the river, the market street, and a bonfire at night.",
+     "drive": "About 75 km, 3 hours",
+     "stay": "Kasol",
+     "meals": "Breakfast and dinner"
+    },
+    {
+     "title": "Manikaran and Chalal, then the night bus",
+     "text": "Visit the gurudwara, the temple and the hot springs at Manikaran, and walk through the pines to Chalal. Board the bus to Delhi in the evening.",
+     "drive": "Overnight to Delhi",
+     "stay": "Overnight bus",
+     "meals": "Breakfast"
+    },
+    {
+     "title": "Reach Delhi",
+     "text": "We drop you at Kashmiri Gate or Majnu Ka Tilla in the morning. Leave some spare time before an onward train or flight, because mountain roads can be slow."
+    }
+   ],
+   "includes": [
+    "Overnight bus from Delhi and back",
+    "2 nights in Manali and 1 night in Kasol, with a room for every 2 people",
+    "3 breakfasts and 3 dinners",
+    "Cab for all the sightseeing in the plan",
+    "A bonfire night in Kasol",
+    "Itinerary and instructions on WhatsApp"
+   ],
+   "excludes": [
+    "Travel to Delhi and back, unless you start from Hyderabad",
+    "Lunch and café bills",
+    "Ropeway, paragliding, rafting, snow rides and other paid activities",
+    "Snow clothes and entry tickets",
+    "A 4x4 vehicle, if snow makes it necessary",
+    "5% GST"
+   ],
+   "good_to_know": "Snow depends on the weather, and heavy snow can close the road to Solang, the Atal Tunnel or Sissu. If it does, we go to Naggar instead. The Hyderabad price adds a sleeper train to Delhi and back, about one more day each way. If you want to fly, we send you a price.",
+   "sort": 5,
+   "published": true,
+   "updated_at": "2026-12-22T00:06:22.959726+00:00",
+   "bookable": true,
+   "group_prices": [
+    {
+     "people": 4,
+     "price": 10999,
+     "note": "The bus from Delhi and back, a room for every 2 people, meals and sightseeing in the plan"
+    }
+   ],
+   "end_city": "Delhi",
+   "other_start": "",
+   "group_size": "",
+   "packing": [
+    "Gloves, a warm cap and thick socks"
+   ],
+   "stops": "Manali 2, Kasol 1",
+   "photos": [
+    "img/clip-bonfire-friends.mp4",
+    "img/stream-cafe.jpg",
+    "img/manikaran-dusk.jpg",
+    "img/bonfire-sparks.jpg",
+    "img/clip-kasol-river.mp4"
+   ],
+   "highlights": [
+    "Hadimba Temple, Vashisht and Old Manali",
+    "Solang Valley, the Atal Tunnel and Sissu",
+    "Kasol cafés, Chalal and Manikaran",
+    "A bonfire night in Kasol"
+   ],
+   "regular_price": null,
+   "choices": [
+    {
+     "group": "Start",
+     "name": "Delhi",
+     "add": 0
+    },
+    {
+     "group": "Start",
+     "name": "Hyderabad",
+     "add": 2000
+    },
+    {
+     "group": "Stay",
+     "name": "Budget",
+     "add": 0
+    },
+    {
+     "group": "Stay",
+     "name": "Standard",
+     "add": null
+    },
+    {
+     "group": "Stay",
+     "name": "Premium",
+     "add": null
+    },
+    {
+     "group": "Room sharing",
+     "name": "Double",
+     "add": 0
+    },
+    {
+     "group": "Room sharing",
+     "name": "Single",
+     "add": null
+    },
+    {
+     "group": "Room sharing",
+     "name": "Triple",
+     "add": null
+    }
+   ],
+   "featured": true
+  },
   {
    "id": "f0d1f848-c1c4-4cf4-8a28-453e0ef17423",
    "slug": "kedarnath-badrinath-yatra",
@@ -144,7 +307,7 @@
    ],
    "good_to_know": "Yatra registration is compulsory. The trek to Kedarnath is long and steep, so check with your doctor if you have heart, breathing or blood pressure problems. Opening and closing dates are announced each year.",
    "sort": 10,
-   "published": true,
+   "published": false,
    "updated_at": "2026-12-22T00:06:22.959726+00:00",
    "bookable": false,
    "group_prices": [],
@@ -169,7 +332,8 @@
     "Help with yatra registration"
    ],
    "regular_price": null,
-   "choices": []
+   "choices": [],
+   "featured": false
   },
   {
    "id": "024dc97e-b0b0-5078-890f-7e88ed417f3d",
@@ -267,7 +431,7 @@
    ],
    "good_to_know": "Yatra registration is compulsory. Yamunotri and Kedarnath both need a steep walk, so check with your doctor if you have heart, breathing or blood pressure problems. Opening and closing dates are announced each year, and rain can change the route.",
    "sort": 12,
-   "published": true,
+   "published": false,
    "updated_at": "2026-12-22T00:06:22.959726+00:00",
    "bookable": false,
    "group_prices": [],
@@ -292,7 +456,8 @@
     "Help with yatra registration"
    ],
    "regular_price": null,
-   "choices": []
+   "choices": [],
+   "featured": false
   },
   {
    "id": "663db7b9-a3bd-47f9-87ba-1fdf5fb52b46",
@@ -376,7 +541,7 @@
    ],
    "good_to_know": "The road to Barshaini can close after snow or heavy rain. If it does, we stay in Kasol or a nearby village.",
    "sort": 20,
-   "published": true,
+   "published": false,
    "updated_at": "2026-12-22T00:06:22.959726+00:00",
    "bookable": true,
    "group_prices": [],
@@ -399,7 +564,8 @@
     "Good for solo travellers, with a trip coordinator"
    ],
    "regular_price": null,
-   "choices": []
+   "choices": [],
+   "featured": false
   },
   {
    "id": "931ab161-53d3-4410-80ab-930b75e0f423",
@@ -470,7 +636,7 @@
    ],
    "good_to_know": "Snow depends on the weather. Roads past Solang and the tunnel are controlled by the local administration.",
    "sort": 30,
-   "published": true,
+   "published": false,
    "updated_at": "2026-12-22T00:06:22.959726+00:00",
    "bookable": true,
    "group_prices": [],
@@ -486,7 +652,8 @@
     "Bus from Delhi and back in the price"
    ],
    "regular_price": null,
-   "choices": []
+   "choices": [],
+   "featured": false
   },
   {
    "id": "41230f1c-b3be-41eb-9d2a-3efd8913dc77",
@@ -558,7 +725,7 @@
    ],
    "good_to_know": "Outdoor film nights move indoors when it is wet or too cold.",
    "sort": 40,
-   "published": true,
+   "published": false,
    "updated_at": "2026-12-22T00:06:22.959726+00:00",
    "bookable": true,
    "group_prices": [],
@@ -574,7 +741,8 @@
     "Volvo seats from Delhi and back"
    ],
    "regular_price": null,
-   "choices": []
+   "choices": [],
+   "featured": false
   },
   {
    "id": "d3e14917-694f-42f7-ab32-e3f50c988557",
@@ -648,7 +816,7 @@
    ],
    "good_to_know": "Price is per adult with at least four adults travelling. Ask us for child rates.",
    "sort": 50,
-   "published": true,
+   "published": false,
    "updated_at": "2026-12-22T00:06:22.959726+00:00",
    "bookable": true,
    "group_prices": [
@@ -670,7 +838,8 @@
     "Family rooms, breakfast and dinner"
    ],
    "regular_price": null,
-   "choices": []
+   "choices": [],
+   "featured": false
   },
   {
    "id": "703b7c65-de36-4f83-9fec-828f0fbaf9fe",
@@ -757,7 +926,7 @@
    ],
    "good_to_know": "You will sleep above 3,000 metres. Talk to your doctor before booking if you have heart or breathing problems, and tell us straight away if you feel unwell on the trip.",
    "sort": 70,
-   "published": true,
+   "published": false,
    "updated_at": "2026-12-22T00:06:22.959726+00:00",
    "bookable": true,
    "group_prices": [],
@@ -774,7 +943,8 @@
     "A rest day in Leh to get used to the height"
    ],
    "regular_price": null,
-   "choices": []
+   "choices": [],
+   "featured": false
   }
  ],
  "experiences": [
@@ -871,7 +1041,7 @@
    ],
    "image_url": "img/badrinath-night.jpg",
    "sort": 30,
-   "published": true,
+   "published": false,
    "price_unit": "person",
    "summary": "",
    "featured": false
@@ -890,7 +1060,7 @@
    ],
    "image_url": "img/dhari-devi-temple.jpg",
    "sort": 40,
-   "published": true,
+   "published": false,
    "price_unit": "person",
    "summary": "",
    "featured": false
@@ -1318,7 +1488,7 @@
   {
    "id": 1,
    "hero_title": "You pick the mountain. We plan the rest.",
-   "hero_note": "Group and private trips in Himachal, Uttarakhand and Ladakh, with drivers and stays we know ourselves.",
+   "hero_note": "Group and private trips to Manali, Sissu, Kasol and Tosh, with drivers and stays we know ourselves.",
    "hero_media_url": "img/stock-film-night.mp4",
    "hero_poster_url": "img/stock-film-night.jpg",
    "whatsapp": "917675983861",
@@ -1435,7 +1605,7 @@
    "price": null,
    "image_url": "img/clip-kasol-river.jpg",
    "sort": 20,
-   "published": true,
+   "published": false,
    "video_url": "img/clip-kasol-river.mp4",
    "extras": [
     "cinema-under-the-stars",
@@ -2542,7 +2712,7 @@
    "price": null,
    "image_url": "img/kutla-trail-rock.jpg",
    "sort": 50,
-   "published": true,
+   "published": false,
    "video_url": "img/clip-forest-trail.mp4",
    "extras": [
     "bonfire-night",
@@ -2640,7 +2810,7 @@
    "price": null,
    "image_url": "img/clip-kutla-camp.jpg",
    "sort": 55,
-   "published": true,
+   "published": false,
    "video_url": "img/clip-kutla-camp.mp4",
    "extras": [
     "pahadi-cooking",
@@ -2700,7 +2870,7 @@
    "price": null,
    "image_url": "",
    "sort": 60,
-   "published": true,
+   "published": false,
    "video_url": "",
    "extras": [
     "bonfire-night",
@@ -2770,7 +2940,7 @@
    "image_url": "",
    "sort": 65,
    "video_url": "img/stock-camp-stove.mp4",
-   "published": true,
+   "published": false,
    "extras": [
     "cinema-under-the-stars",
     "bonfire-night",
@@ -2830,7 +3000,7 @@
    "price": null,
    "image_url": "",
    "sort": 70,
-   "published": true,
+   "published": false,
    "video_url": "",
    "extras": [
     "cinema-under-the-stars",
@@ -2894,7 +3064,7 @@
    "price": null,
    "image_url": "",
    "sort": 80,
-   "published": true,
+   "published": false,
    "video_url": "",
    "extras": [
     "cinema-under-the-stars",
@@ -2956,7 +3126,7 @@
    "price": null,
    "image_url": "",
    "sort": 90,
-   "published": true,
+   "published": false,
    "video_url": "",
    "extras": [
     "cinema-under-the-stars",
@@ -3017,7 +3187,7 @@
    "price": null,
    "image_url": "",
    "sort": 100,
-   "published": true,
+   "published": false,
    "video_url": "",
    "extras": [
     "cinema-under-the-stars",
@@ -3077,7 +3247,7 @@
    "price": null,
    "image_url": "",
    "sort": 105,
-   "published": true,
+   "published": false,
    "video_url": "",
    "extras": [
     "cinema-under-the-stars",
@@ -3244,7 +3414,7 @@
    "price": null,
    "image_url": "",
    "sort": 110,
-   "published": true,
+   "published": false,
    "video_url": "",
    "extras": [
     "cinema-under-the-stars",
@@ -3339,7 +3509,7 @@
    "price": null,
    "image_url": "",
    "sort": 120,
-   "published": true,
+   "published": false,
    "video_url": "",
    "extras": [
     "cinema-under-the-stars",
@@ -3440,7 +3610,7 @@
    "price": null,
    "image_url": "",
    "sort": 125,
-   "published": true,
+   "published": false,
    "video_url": "",
    "extras": [
     "cinema-under-the-stars",
@@ -3533,7 +3703,7 @@
    "price": null,
    "image_url": "",
    "sort": 130,
-   "published": true,
+   "published": false,
    "video_url": "",
    "extras": [
     "bonfire-night",
