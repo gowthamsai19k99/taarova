@@ -1,6 +1,6 @@
 // The green WhatsApp button opens this short chat first. It asks a few questions, writes the message,
 // and lets the visitor change it. Nothing is sent from here: WhatsApp opens with the message ready to send.
-import { esc, MONTHS, WHO } from './common.js?v=24';
+import { esc, MONTHS, WHO } from './common.js?v=25';
 
 const KEY = 'taarova-chat';
 const UNSURE = 'Not sure yet';

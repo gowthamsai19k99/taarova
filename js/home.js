@@ -1,9 +1,9 @@
-import { example, names, $, esc, inr, pic, priceFor, safeUrl, plural, WHO, loadContent, getUser, shell, footer, enquiryForm, isClip, clip, playClips, postCard } from './common.js?v=24';
-import { ridges } from './peaks.js?v=24';
-import { planName } from './plan.js?v=24';
-import { packages, tripPack } from './package.js?v=24';
-import { catalog, wireCards } from './catalog.js?v=24';
-import { groupTrips, isOpen, joinLine } from './groups.js?v=24';
+import { example, names, $, esc, inr, pic, priceFor, safeUrl, plural, WHO, loadContent, getUser, shell, footer, enquiryForm, isClip, clip, playClips, postCard } from './common.js?v=25';
+import { ridges } from './peaks.js?v=25';
+import { planName } from './plan.js?v=25';
+import { packages, tripPack } from './package.js?v=25';
+import { catalog, wireCards } from './catalog.js?v=25';
+import { groupTrips, isOpen, joinLine } from './groups.js?v=25';
 
 // On the homepage itself, menu links scroll instead of loading the page again.
 const nav = user => { shell(user); here($('nav')); paint(); };
@@ -60,8 +60,10 @@ new IntersectionObserver(([e]) => { if (!film || held) return; e.isIntersecting 
 const main = catalog(c).find(p => p.open && p.x.featured);
 const kasol = (c.plans || []).filter(p => p.destination_slug === 'kasol-tosh' && p.pick && p.bookable !== false).sort((a, b) => a.days - b.days || a.sort - b.sort);
 const range = `${kasol[0]?.days} to ${kasol.at(-1)?.days} days`;
-$('step-pick').innerHTML = `<ul>${[main && [main.name, plural(main.days, 'day')], kasol.length && ['Kasol, Chalal and Tosh', range]].filter(Boolean).map(([a, b]) => `<li><b>${esc(a)}</b><span>${b}</span></li>`).join('')}</ul>`;
-$('step-quote').innerHTML = `<strong>Your quote</strong><dl>${[['Dates', 'The ones you choose'], ['Cab', 'With a local driver'], ['Room', 'To suit your budget'], ['Guide', `One day free from ${s.guide_free_from || 8} people`], ['Price', 'In full, before you pay']].map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>`;
+// Step 1 joins a photo of each trip. Step 2 draws the route with what we settle together.
+$('step-pick').innerHTML = [main && ['manali', 'stock-hadimba-snow', 'Manali and Sissu', plural(main.days, 'day')], kasol.length && ['kasol', 'stream-cafe', 'Kasol, Chalal and Tosh', range]].filter(Boolean).map(([id, img, a, b]) => `<a href="#${id}"><img src="img/${img}.jpg" alt="" loading="lazy"><span><b>${a}</b>${b}</span></a>`).join('');
+$('step-quote').innerHTML = `<img src="img/plan-map.svg" alt="Route from Delhi to Manali, Sissu, Kasol and Tosh" loading="lazy">${['Sissu', 'Manali', 'Kasol', 'Tosh', 'From Delhi'].map(x => `<i class="at-${x.split(' ').pop().toLowerCase()}" aria-hidden="true">${x}</i>`).join('')}
+  <div class="note"><strong>Your plan</strong><ul>${['Your dates', 'Cab and driver', 'Room in your budget', 'Price before you pay'].map(x => `<li>${x}</li>`).join('')}</ul></div>`;
 
 // solo travellers
 $('solo-clip').innerHTML = clip('img/clip-stream-bridge.mp4', 'Walking across a mountain stream with a dog');
