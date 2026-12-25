@@ -1,5 +1,5 @@
-import { sb, $, esc, inr, pic, safeUrl, MONTHS, WHO, TAGS, LIKES, LEVELS, STATUS, plural, getUser, isAdmin } from './common.js?v=27';
-import { reminders } from './reminders.js?v=27';
+import { sb, $, esc, inr, pic, safeUrl, MONTHS, WHO, TAGS, LIKES, LEVELS, STATUS, plural, getUser, isAdmin } from './common.js?v=28';
+import { reminders } from './reminders.js?v=28';
 
 // The database checks admin rights on every read and write. This page only decides what to show.
 const main = $('main');

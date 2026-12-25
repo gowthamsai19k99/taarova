@@ -1,4 +1,4 @@
-import { esc, inr, isClip, pic, plural, priceFor, safeUrl, stepper } from './common.js?v=27';
+import { esc, inr, isClip, pic, plural, priceFor, safeUrl, stepper } from './common.js?v=28';
 
 const lines = a => a.map(x => `<li>${esc(x)}</li>`).join('');
 

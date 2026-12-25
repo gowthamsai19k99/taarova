@@ -262,7 +262,7 @@ a:hover>div>h3{text-decoration:underline;text-decoration-thickness:1px;text-unde
 .night>.wrap{padding:clamp(28px,4vw,56px) max(4vw,18px) clamp(48px,6vw,84px);max-width:calc(1280px + 8vw)}
 .dusk{height:clamp(230px,31vw,430px);display:flex;align-items:end;background:linear-gradient(var(--snow),#e6eff5 40%,#c4d5e2)}
 .dusk svg,.dawn svg{display:block;width:100%;height:clamp(130px,20vw,290px)}
-.dawn svg{height:clamp(80px,11vw,160px);margin-bottom:-1px}
+.dawn svg{height:clamp(80px,11vw,160px)}#how{position:relative;margin-top:-3px;background:#fff}
 .screen{aspect-ratio:16/9}
 .txt{display:grid;gap:20px;justify-items:start}
 .txt h2{font-size:clamp(38px,4.3vw,60px)}
