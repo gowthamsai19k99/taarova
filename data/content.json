@@ -41,7 +41,7 @@
    "image_url": "",
    "sort": 30,
    "published": true,
-   "about": "Bigger mountains, longer drives and more for the whole family: old temples, snow, paragliding, and the road through the Atal Tunnel to Sissu.",
+   "about": "Bigger mountains, longer drives and more for the whole family: old temples, snow, and the road through the Atal Tunnel to Sissu.",
    "activities": [
     "Hadimba Temple",
     "Old Manali cafés",
@@ -49,7 +49,6 @@
     "Atal Tunnel and Sissu",
     "Jogini waterfall",
     "Snow walk",
-    "Paragliding",
     "Stargazing",
     "Bonfire night",
     "Film night"
@@ -1119,7 +1118,7 @@
    ],
    "image_url": "",
    "sort": 70,
-   "published": true,
+   "published": false,
    "price_unit": "person",
    "summary": "Take off from Solang with a pilot and land in the valley. It depends on the wind.",
    "featured": true
@@ -1138,7 +1137,7 @@
    ],
    "image_url": "",
    "sort": 72,
-   "published": true,
+   "published": false,
    "price_unit": "person",
    "summary": "Fly with a pilot from Billing down to Bir. It depends on the wind, and it stops in the monsoon.",
    "featured": true
