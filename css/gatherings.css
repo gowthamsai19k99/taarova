@@ -1,10 +1,10 @@
 /* Taarova Gatherings: the coming soon page, and its short section on the homepage. Forest green, bark and warm paper. */
 :root{--forest:#0b2a25;--moss:#123b33;--paper:#f3ead9;--bark:#d8c3a0;--soil:#2b2118}
 .gx{background:var(--forest)}
-.gx-hero,.gx-ideas,.gx-moment,.gx-teaser{color:var(--paper)}
-.gx-hero h1,.gx-ideas h2,.gx-ideas h3,.gx-moment h2,.gx-teaser h2{color:var(--paper)}
-.gx-hero :focus-visible,.gx-ideas :focus-visible,.gx-teaser :focus-visible{outline-color:var(--gold)}
-.gx-hero .line:hover,.gx-teaser .line:hover{background:rgb(243 234 217 / .1)}
+.gx-hero,.gx-ideas,.gx-moment{color:var(--paper)}
+.gx-hero h1,.gx-ideas h2,.gx-ideas h3,.gx-moment h2{color:var(--paper)}
+.gx-hero :focus-visible,.gx-ideas :focus-visible{outline-color:var(--gold)}
+.gx-hero .line:hover{background:rgb(243 234 217 / .1)}
 .gx-soon{display:inline-block;padding:3px 12px;border:1px solid var(--gold);color:var(--gold);font:600 15px/1.5 var(--sans);letter-spacing:0;white-space:nowrap}
 
 /* opening: words on the forest, one tall photo running off the right edge */
@@ -81,9 +81,3 @@
 .gx .skyline{background:var(--bark)}.gx #footer{position:relative;margin-top:-1px;background:linear-gradient(var(--bark) 60px,var(--deodar) 60px)}
 
 /* homepage section */
-.gx-teaser{background:var(--forest);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.42fr)}
-.gx-teaser-pic{position:relative;min-height:clamp(440px,46vw,640px);overflow:hidden}.gx-teaser-pic img{position:absolute;inset:0}
-.gx-teaser-txt{display:grid;gap:20px;align-content:center;justify-items:start;padding:clamp(48px,6vw,96px) max(4vw,18px,(100vw - 1280px)/2) clamp(48px,6vw,96px) clamp(28px,5vw,84px)}
-.gx-teaser .serif{font-size:clamp(27px,2.6vw,37px);line-height:1.16;color:var(--bark);max-width:22em}
-.gx-teaser p:not(.serif){max-width:54ch}
-@media(max-width:820px){.gx-teaser{grid-template-columns:minmax(0,1fr)}.gx-teaser-pic{min-height:320px}.gx-teaser-txt{padding:40px max(4vw,18px) 56px}}

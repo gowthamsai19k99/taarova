@@ -262,7 +262,7 @@ a:hover>div>h3{text-decoration:underline;text-decoration-thickness:1px;text-unde
 .night>.wrap{padding:clamp(28px,4vw,56px) max(4vw,18px) clamp(48px,6vw,84px);max-width:calc(1280px + 8vw)}
 .dusk{height:clamp(230px,31vw,430px);display:flex;align-items:end;background:linear-gradient(var(--snow),#e6eff5 40%,#c4d5e2)}
 .dusk svg,.dawn svg{display:block;width:100%;height:clamp(130px,20vw,290px)}
-.dawn svg{height:clamp(80px,11vw,160px)}
+.dawn svg{height:clamp(80px,11vw,160px);margin-bottom:-1px}
 .screen{aspect-ratio:16/9}
 .txt{display:grid;gap:20px;justify-items:start}
 .txt h2{font-size:clamp(38px,4.3vw,60px)}
@@ -280,7 +280,7 @@ a:hover>div>h3{text-decoration:underline;text-decoration-thickness:1px;text-unde
 .deck::-webkit-scrollbar,.deck-tabs::-webkit-scrollbar{display:none}
 .scene{scroll-snap-align:start;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(30px,5vw,76px);align-items:center}
 .scene h3{font-size:clamp(38px,4.3vw,60px);line-height:1.02;letter-spacing:-.016em}
-.view{height:clamp(300px,42vw,560px);overflow:hidden}.view .clip{height:100%}
+.view{position:relative;height:clamp(300px,42vw,560px);overflow:hidden}#gatherings video{object-position:50% 34%}#gatherings .gx-soon{margin-bottom:16px}#gatherings .btn.line{color:#fff;border-color:rgb(255 255 255/.7);background:none}.view-from{position:absolute;right:0;bottom:0;padding:5px 12px;background:rgb(10 17 40/.78);font-size:14px;font-weight:500;pointer-events:none}.view .clip{height:100%}
 .more-title{margin:clamp(40px,5vw,64px) 0 16px;font-size:clamp(28px,3vw,38px)}.night .joins{margin:0}.night .joins a{grid-template-columns:240px minmax(0,1fr) auto;border-color:#2c3a66!important}
 .night :focus-visible{outline-color:var(--gold);outline-offset:-2px}
 @media(max-width:900px){.scene{grid-template-columns:minmax(0,1fr);align-content:start;gap:26px}.night .joins a{grid-template-columns:minmax(0,1fr) auto}.night .joins strong{grid-column:1/-1}}

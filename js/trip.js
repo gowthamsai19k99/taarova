@@ -1,10 +1,10 @@
-import { names, $, esc, inr, pic, album, priceFor, tripUrl, plural, MONTHS, LIKES, WHO, loadContent, getUser, shell, footer, enquiryForm, spy, longDay } from './common.js?v=26';
-import { upcoming, isOpen, register, span, booked, left, shortDay } from './groups.js?v=26';
-import { catalog, placeBar, card, wireCards, stops, baseOf, reviewsOf, starText, saving, length, stopLine, WA, askOn } from './catalog.js?v=26';
-import { hire, guideCost } from './package.js?v=26';
-import { planName } from './plan.js?v=26';
-import { heart } from './saved.js?v=26';
-import { TOSH } from './stays.js?v=26';
+import { names, $, esc, inr, pic, album, priceFor, tripUrl, plural, MONTHS, LIKES, WHO, loadContent, getUser, shell, footer, enquiryForm, spy, longDay } from './common.js?v=27';
+import { upcoming, isOpen, register, span, booked, left, shortDay } from './groups.js?v=27';
+import { catalog, placeBar, card, wireCards, stops, baseOf, reviewsOf, starText, saving, length, stopLine, WA, askOn } from './catalog.js?v=27';
+import { hire, guideCost } from './package.js?v=27';
+import { planName } from './plan.js?v=27';
+import { heart } from './saved.js?v=27';
+import { TOSH } from './stays.js?v=27';
 
 shell(null);
 const [c, user] = await Promise.all([loadContent(), getUser()]);

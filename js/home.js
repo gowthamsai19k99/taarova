@@ -1,9 +1,9 @@
-import { example, names, $, esc, inr, pic, priceFor, safeUrl, plural, WHO, loadContent, getUser, shell, footer, enquiryForm, isClip, clip, playClips, postCard } from './common.js?v=26';
-import { ridges } from './peaks.js?v=26';
-import { planName } from './plan.js?v=26';
-import { packages, tripPack } from './package.js?v=26';
-import { catalog, wireCards } from './catalog.js?v=26';
-import { groupTrips, isOpen, joinLine } from './groups.js?v=26';
+import { example, names, $, esc, inr, pic, priceFor, safeUrl, plural, WHO, loadContent, getUser, shell, footer, enquiryForm, isClip, clip, playClips, postCard } from './common.js?v=27';
+import { ridges } from './peaks.js?v=27';
+import { planName } from './plan.js?v=27';
+import { packages, tripPack } from './package.js?v=27';
+import { catalog, wireCards } from './catalog.js?v=27';
+import { groupTrips, isOpen, joinLine } from './groups.js?v=27';
 
 // On the homepage itself, menu links scroll instead of loading the page again.
 const nav = user => { shell(user); here($('nav')); paint(); };
@@ -19,7 +19,7 @@ const here = root => root.querySelectorAll('a[href^="index.html#"]').forEach(a =
 
 nav(null);
 $('dusk').innerHTML = ridges(['#9fb7c9', '#43607c', '#0a1128']);
-$('dawn').innerHTML = ridges(['#1d2c50', '#0b2a25']);
+$('dawn').innerHTML = ridges(['#43607c', getComputedStyle(document.body).backgroundColor]);
 const [c, user] = await Promise.all([loadContent(), getUser()]);
 nav(user);
 const s = c.site_settings[0] || {};
@@ -81,7 +81,8 @@ const cost = x => x.price == null ? esc(x.price_note || 'Price on request') : `F
 const featured = c.experiences.filter(x => x.featured && x.slug !== 'cinema-under-the-stars');
 const view = x => `<div class="view">${isClip(x.image_url) ? clip(x.image_url, x.name) : pic(x)}</div>`;
 $('deck').insertAdjacentHTML('beforeend', featured.filter(x => safeUrl(x.image_url)).map(x => `<article class="scene" data-name="${esc(x.name)}">${view(x)}<div class="txt"><h3>${esc(x.name)}</h3>${x.summary ? `<p>${esc(x.summary)}</p>` : ''}
-    <dl class="tiers"><div><dt>Where</dt><dd>${esc(x.place)}</dd></div><div><dt>How long</dt><dd>${esc(x.duration)}</dd></div><div><dt>Price</dt><dd>${cost(x)}</dd></div></dl><a class="btn gold" href="#enquire" data-item="${esc(x.name)}">Ask about this</a></div></article>`).join(''));
+    <dl class="tiers"><div><dt>Where</dt><dd>${esc(x.place)}</dd></div><div><dt>How long</dt><dd>${esc(x.duration)}</dd></div><div><dt>Price</dt><dd>${cost(x)}</dd></div></dl><a class="btn gold" href="#enquire" data-item="${esc(x.name)}">Ask about this</a></div></article>`).join('') + `<article class="scene" id="gatherings" data-name="Gatherings"><div class="view">${clip('img/clip-crystal-artist.mp4', 'A masked artist balancing a crystal ball among bamboo')}<span class="view-from">Crystal ball artist, Kyoto</span></div>
+  <div class="txt"><span class="gx-soon">Coming soon</span><h3>Taarova Gatherings</h3><p>Mountain music, unexpected performances and shared tables. It's an idea we're working on, and nothing is open to book yet.</p><a class="btn line" href="gatherings.html">See what we're imagining</a></div></article>`);
 playClips($('deck'));
 $('night-more').innerHTML = featured.filter(x => !safeUrl(x.image_url)).map(x => `<li><a href="#enquire" data-item="${esc(x.name)}"><strong>${esc(x.name)}</strong><span>${esc(x.summary || x.place)}</span><span class="price">${cost(x)}</span></a></li>`).join('');
 const deck = $('deck'), scenes = [...deck.children];
