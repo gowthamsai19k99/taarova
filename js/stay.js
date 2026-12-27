@@ -1,5 +1,5 @@
-import { names, $, esc, pic, loadContent, getUser, shell, footer, enquiryForm, album, longDay } from './common.js?v=29';
-import { TOSH as x } from './stays.js?v=29';
+import { names, $, esc, pic, loadContent, getUser, shell, footer, enquiryForm, album, longDay } from './common.js?v=30';
+import { TOSH as x } from './stays.js?v=30';
 
 shell(null);
 const [c, user] = await Promise.all([loadContent(), getUser()]);

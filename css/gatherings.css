@@ -1,10 +1,10 @@
-/* No Signal Gatherings: the coming soon page, and its short section on the homepage. Forest green, bark and warm paper. */
-:root{--forest:#0b2a25;--moss:#123b33;--paper:#f3ead9;--bark:#d8c3a0;--soil:#2b2118}
+/* No Signal Gatherings: the coming soon page, and its short section on the homepage. Night blue, bark and warm paper. */
+:root{--forest:#0a1128;--moss:#1b2b50;--paper:#f3e4c6;--bark:#d8c3a0;--soil:#2b2118}
 .gx{background:var(--forest)}
 .gx-hero,.gx-ideas,.gx-moment{color:var(--paper)}
 .gx-hero h1,.gx-ideas h2,.gx-ideas h3,.gx-moment h2{color:var(--paper)}
 .gx-hero :focus-visible,.gx-ideas :focus-visible{outline-color:var(--gold)}
-.gx-hero .line:hover{background:rgb(243 234 217 / .1)}
+.gx-hero .line:hover{background:rgb(243 228 198 / .1)}
 .gx-soon{display:inline-block;padding:3px 12px;border:1px solid var(--gold);color:var(--gold);font:600 15px/1.5 var(--sans);letter-spacing:0;white-space:nowrap}
 
 /* opening: words on the forest, one tall photo running off the right edge */
@@ -16,11 +16,11 @@
 .gx-lead{max-width:56ch;margin:26px 0 30px;font-size:18px}
 .gx-hero-pic{position:relative;overflow:hidden}
 .gx-hero-pic img{position:absolute;inset:0;object-position:50% 60%}
-.gx-hero-pic::after{content:"";position:absolute;inset:0;background:linear-gradient(rgb(11 42 37 / .72),transparent 24%)}
+.gx-hero-pic::after{content:"";position:absolute;inset:0;background:linear-gradient(rgb(20 33 61 / .72),transparent 24%)}
 @media(max-width:820px){
   .gx-hero{grid-template-columns:minmax(0,1fr)}
   .gx-hero-pic{position:absolute;inset:0 0 auto;height:min(64svh,560px)}
-  .gx-hero-pic::after{background:linear-gradient(rgb(11 42 37 / .6),rgb(11 42 37 / .05) 26%,rgb(11 42 37 / .3) 55%,var(--forest))}
+  .gx-hero-pic::after{background:linear-gradient(rgb(20 33 61 / .6),rgb(20 33 61 / .05) 26%,rgb(20 33 61 / .3) 55%,var(--forest))}
   .gx-hero-txt{position:relative;z-index:1;padding:min(29svh,260px) max(4vw,18px) 96px}
   .gx-name{margin:0;padding-bottom:18px}.gx-lead{font-size:17px;margin:18px 0 24px}
 }
@@ -44,7 +44,7 @@
 .gx-idea:nth-child(2) .gx-pic,.gx-idea:nth-child(3) .gx-pic{aspect-ratio:4/5}
 .gx-idea:nth-child(3) img{object-position:50% 72%}.gx-idea:nth-child(4) .gx-pic{aspect-ratio:1}.gx-idea:nth-child(4) video{object-position:50% 12%}
 .gx-pic{position:relative}.gx-pic .clip{height:100%;background:var(--moss)}
-.gx-from{position:absolute;inset:auto 0 0;padding:44px 16px 12px;background:linear-gradient(transparent,rgb(8 26 24 / .8));font-size:15px;font-weight:500;text-align:right;pointer-events:none}
+.gx-from{position:absolute;inset:auto 0 0;padding:44px 16px 12px;background:linear-gradient(transparent,rgb(10 17 40 / .8));font-size:15px;font-weight:500;text-align:right;pointer-events:none}
 .gx-pic img{transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
 .gx-idea:hover img,.gx-idea:focus-within img{transform:scale(1.045)}
 .gx-idea h3{margin:22px 0 8px;font-size:clamp(34px,3.4vw,48px);line-height:1.04;letter-spacing:-.012em}
@@ -58,11 +58,11 @@
 /* one evening, full width */
 .gx-moment{position:relative;display:grid;align-items:end;min-height:min(100vh,900px);overflow:hidden;background:var(--soil)}
 .gx-moment>img{position:absolute;inset:0}
-.gx-moment::after{content:"";position:absolute;inset:0;background:linear-gradient(rgb(11 42 37 / 0) 30%,rgb(8 26 24 / .86))}
+.gx-moment::after{content:"";position:absolute;inset:0;background:linear-gradient(rgb(20 33 61 / 0) 30%,rgb(10 17 40 / .86))}
 .gx-moment-txt{position:relative;z-index:1;width:100%;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px clamp(28px,6vw,96px);align-items:end;padding:120px max(4vw,18px,(100% - 1280px)/2) clamp(44px,7vw,92px)}
 .gx-moment h2{font-size:clamp(46px,6.4vw,96px);line-height:.98}.gx-moment h2 span{display:block}
 .gx-moment p{font-size:18px;max-width:54ch}.gx-moment p+p{margin-top:16px}
-@media(max-width:820px){.gx-moment-txt{grid-template-columns:minmax(0,1fr)}.gx-moment>img{object-position:38% 50%}.gx-moment::after{background:linear-gradient(rgb(11 42 37 / .05),rgb(8 26 24 / .62) 44%,rgb(8 26 24 / .92))}.gx-moment p{font-size:17px}}
+@media(max-width:820px){.gx-moment-txt{grid-template-columns:minmax(0,1fr)}.gx-moment>img{object-position:38% 50%}.gx-moment::after{background:linear-gradient(rgb(20 33 61 / .05),rgb(10 17 40 / .62) 44%,rgb(10 17 40 / .92))}.gx-moment p{font-size:17px}}
 
 /* hear about it first */
 .gx-hear{background:var(--bark);color:var(--soil);padding:clamp(60px,8vw,120px) max(4vw,18px)}

@@ -1,6 +1,6 @@
-import { SUPABASE_URL, SUPABASE_KEY } from './config.js?v=29';
-import { drawing, skyline } from './peaks.js?v=29';
-import { chat } from './chat.js?v=29';
+import { SUPABASE_URL, SUPABASE_KEY } from './config.js?v=30';
+import { drawing, skyline } from './peaks.js?v=30';
+import { chat } from './chat.js?v=30';
 
 export const sb = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
 // Trips and photos load through a client with no login, so a slow login check can never hold up the page.
@@ -121,7 +121,7 @@ export function spy(bar) {
 export const longDay = d => new Date(d + 'T00:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 export const postCard = p => `<a class="trip" href="blog.html?post=${encodeURIComponent(p.slug)}"><div class="pic">${pic(p)}</div><div><h3>${esc(p.name)}</h3><p class="soft">${esc(p.summary)}</p></div></a>`;
 
-const logo = (file) => `<img src="img/${file}.svg" width="234" height="36" alt="No Signal Trips">`;
+const logo = (file) => `<img src="img/${file}.svg" width="264" height="46" alt="No Signal Trips">`;
 
 export function shell(user) {
   $('nav').innerHTML = `<a class="logo" href="index.html">${logo('logo')}</a>
