@@ -1,5 +1,5 @@
 // Group trips with fixed dates: the list on the homepage, the registration form and the reminder.
-import { sb, $, esc, inr, pic, plural, getUser, fillIn } from './common.js?v=28';
+import { sb, $, esc, inr, pic, plural, getUser, fillIn } from './common.js?v=29';
 
 const day = (d, o) => new Date(d + 'T00:00:00').toLocaleDateString('en-GB', o);
 const today = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata' }).format(new Date());
@@ -87,7 +87,7 @@ export function register(d, s) {
     if (digits < 8 || digits > 15) { say('Check your phone number. It needs 8 to 15 digits.'); return $('r-phone').focus(); }
     const row = { departure_id: d.id, name: v('name'), phone: v('phone'), people: +v('people'), notes: v('notes') };
     const wa = /^[0-9]{8,15}$/.test(s.whatsapp || '') ? s.whatsapp : '';
-    const text = `Hi Taarova! I'm ${row.name}. I want to join: ${d.name}, ${span(d)}, ${plural(row.people, 'person', 'people')}.${row.notes ? '\n' + row.notes : ''}`;
+    const text = `Hi No Signal Trips! I'm ${row.name}. I want to join: ${d.name}, ${span(d)}, ${plural(row.people, 'person', 'people')}.${row.notes ? '\n' + row.notes : ''}`;
     const btn = wa ? ` <a class="btn white" target="_blank" rel="noopener" href="https://wa.me/${wa}?text=${encodeURIComponent(text)}">Send on WhatsApp</a>` : '';
     $('r-send').disabled = true; say('Sending…');
     const now = await getUser(10000);

@@ -1,7 +1,7 @@
-import { names, sb, $, esc, inr, pic, plural, LIKES, STATUS, loadContent, getUser, isAdmin, shell, footer, longDay } from './common.js?v=28';
-import { catalog, card, wireCards, askOn, WA } from './catalog.js?v=28';
-import { span, isOpen, left } from './groups.js?v=28';
-import { savedTrips, forget, synced } from './saved.js?v=28';
+import { names, sb, $, esc, inr, pic, plural, LIKES, STATUS, loadContent, getUser, isAdmin, shell, footer, longDay } from './common.js?v=29';
+import { catalog, card, wireCards, askOn, WA } from './catalog.js?v=29';
+import { span, isOpen, left } from './groups.js?v=29';
+import { savedTrips, forget, synced } from './saved.js?v=29';
 
 shell(null);
 const content = await loadContent();
@@ -98,7 +98,7 @@ async function home() {
   const review = x => !x.done ? '' : v.data?.some(y => y.source_id === x.id) ? '<p class="small">Thank you for your review.</p>' : `<button type="button" class="btn gold" data-review="${esc(x.id)}">Write a review</button>`;
   const row = x => `<article class="ac-trip"><div class="ac-top"><h3>${x.m ? `<a href="${x.m.url}">${esc(x.name)}</a>` : esc(x.name)}</h3>${x.price != null ? `<p class="ac-price"><b>${inr(x.price)}</b> in total</p>` : ''}</div>
     <p class="small">${esc(x.when)}${x.when ? ', ' : ''}${plural(x.people, 'person', 'people')}</p>${x.status === 'cancelled' ? '<p><span class="state cancelled">Cancelled</span></p>' : steps(x.steps, x.status)}
-    ${x.note ? `<p class="ac-note"><b>From Taarova:</b> ${esc(x.note)}</p>` : ''}<div class="actions">${join(x)}${talk(x)}${review(x)}</div></article>`;
+    ${x.note ? `<p class="ac-note"><b>From No Signal Trips:</b> ${esc(x.note)}</p>` : ''}<div class="actions">${join(x)}${talk(x)}${review(x)}</div></article>`;
   const broken = q.error || r.error;
 
   // Real group dates for trips this person saved. "Only 2 places left" comes from the booked places in admin.
@@ -108,7 +108,7 @@ async function home() {
 
   const PANES = {
     trips: () => `${lead}${alertBox}${broken ? '<p class="empty">We couldn\'t load your trips. Refresh the page to try again.</p>' : list.length ? `<div class="ac-list">${list.filter(x => x !== next).map(row).join('')}</div>` : '<div class="ac-empty"><h2>No trips yet</h2><p>Send an enquiry from any trip and follow it here.</p><a class="btn red" href="index.html#trips">See our trips</a></div>'}
-      ${groupLink(settings.community_url) ? `<div class="ac-club"><div><h2>Taarova travellers on WhatsApp</h2><p>New group dates, road and snow updates, and people to travel with.</p></div><a class="btn chatbtn" href="${esc(settings.community_url)}" target="_blank" rel="noopener">${WA} Join the community</a></div>` : ''}`,
+      ${groupLink(settings.community_url) ? `<div class="ac-club"><div><h2>No Signal travellers on WhatsApp</h2><p>New group dates, road and snow updates, and people to travel with.</p></div><a class="btn chatbtn" href="${esc(settings.community_url)}" target="_blank" rel="noopener">${WA} Join the community</a></div>` : ''}`,
     saved: () => { const s = savedList(), more = picks(); return `${s.length ? `<div class="rail">${s.map(x => card(x, settings)).join('')}</div>` : '<div class="ac-empty"><h2>Nothing saved yet</h2><p>Tap the heart on a trip to keep it here.</p><a class="btn red" href="index.html#trips">See our trips</a></div>'}
       ${more.length ? `<h2 class="ac-h">${me.likes.length ? 'Picked for you' : 'You may like these'}</h2>${me.likes.length ? '' : '<p class="soft">Choose how you travel under My details, and we match these to you.</p>'}<div class="rail">${more.map(x => card(x, settings)).join('')}</div>` : ''}`; },
     packing: () => `<div class="ac-pack"><h2>${next ? `Packing for ${esc(next.name)}` : 'Your packing list'}</h2><p id="pk-line" role="status">${packLine()}</p><progress id="pk-bar" max="${pack.length}" value="${packed.length}" aria-label="Packed"></progress>
@@ -147,7 +147,7 @@ async function home() {
   });
   pane.addEventListener('click', e => {
     const t = e.target.closest('[data-talk]'), w = e.target.closest('[data-review]');
-    if (t) { const x = list.find(y => y.id === t.dataset.talk); askOn(t, x.name, wa, () => `Hi Taarova! ${me.full_name ? `I'm ${me.full_name}. ` : ''}This is about my trip: ${x.name}${x.when ? ', ' + x.when : ''}, ${plural(x.people, 'person', 'people')}.\nStatus: ${STATUS[x.status]}${x.price != null ? `, ${inr(x.price)}` : ''}\n`); }
+    if (t) { const x = list.find(y => y.id === t.dataset.talk); askOn(t, x.name, wa, () => `Hi No Signal Trips! ${me.full_name ? `I'm ${me.full_name}. ` : ''}This is about my trip: ${x.name}${x.when ? ', ' + x.when : ''}, ${plural(x.people, 'person', 'people')}.\nStatus: ${STATUS[x.status]}${x.price != null ? `, ${inr(x.price)}` : ''}\n`); }
     if (w) rate(list.find(y => y.id === w.dataset.review));
   });
 

@@ -1,5 +1,5 @@
-import { sb, $, esc, inr, pic, safeUrl, MONTHS, WHO, TAGS, LIKES, LEVELS, STATUS, plural, getUser, isAdmin } from './common.js?v=28';
-import { reminders } from './reminders.js?v=28';
+import { sb, $, esc, inr, pic, safeUrl, MONTHS, WHO, TAGS, LIKES, LEVELS, STATUS, plural, getUser, isAdmin } from './common.js?v=29';
+import { reminders } from './reminders.js?v=29';
 
 // The database checks admin rights on every read and write. This page only decides what to show.
 const main = $('main');
@@ -49,7 +49,7 @@ const KINDS = {
 const TABS = { enquiries: 'Enquiries', departures: 'Group trips', reminders: 'Reminders', trip_reviews: 'Reviews', plans: 'Day plans', trips: 'Trips', experiences: 'Experiences', destinations: 'Destinations', gallery: 'Photos', posts: 'Blog', site_settings: 'Website details' };
 
 function login(message = '') {
-  main.innerHTML = `<section class="band"><div class="narrow"><div class="head"><div><h1>Admin log in</h1><p class="soft">For the Taarova team. Travellers can <a href="account.html">log in here</a>.</p></div></div>
+  main.innerHTML = `<section class="band"><div class="narrow"><div class="head"><div><h1>Admin log in</h1><p class="soft">For the No Signal Trips team. Travellers can <a href="account.html">log in here</a>.</p></div></div>
     <form class="form" id="f"><label>Email<input id="l-email" type="email" required autocomplete="email"></label><label>Password<input id="l-pass" type="password" required autocomplete="current-password"></label>
     <button class="btn red">Log in</button><p class="msg" id="l-msg" role="status">${esc(message)}</p></form></div></section>`;
   $('f').onsubmit = async e => {
@@ -79,7 +79,7 @@ async function start() {
 }
 const CODE = id => `<label>6-digit code<input id="${id}" required inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" title="The 6 digits from your app"></label>`;
 function askCode(factor) {
-  main.innerHTML = `<section class="band"><div class="narrow"><div class="head"><div><h1>Enter your code</h1><p class="soft">Open the app where you keep your login codes and type the one for Taarova.</p></div></div>
+  main.innerHTML = `<section class="band"><div class="narrow"><div class="head"><div><h1>Enter your code</h1><p class="soft">Open the app where you keep your login codes and type the one for No Signal Trips.</p></div></div>
     <form class="form" id="f">${CODE('l-code')}<div class="actions"><button class="btn red">Continue</button><button type="button" class="btn line" id="out">Log out</button></div><p class="msg" id="l-msg" role="status"></p></form></div></section>`;
   $('out').onclick = out; $('l-code').focus();
   $('f').onsubmit = async e => {
@@ -107,7 +107,7 @@ async function twoStep() {
     }
     if (!fresh) {
       for (const x of data.all.filter(y => y.status !== 'verified')) await sb.auth.mfa.unenroll({ factorId: x.id });
-      const r = await sb.auth.mfa.enroll({ factorType: 'totp', issuer: 'Taarova', friendlyName: 'Admin phone' });
+      const r = await sb.auth.mfa.enroll({ factorType: 'totp', issuer: 'No Signal Trips', friendlyName: 'Admin phone' });
       if (r.error) return say(r.error.message);
       fresh = r.data; say('');
       d.querySelector('[data-qr]').innerHTML = `<p>Scan this with your app, then type the code it shows.</p><img alt="Square code to scan with your login code app" style="width:200px;height:200px;margin:14px 0;background:#fff"><p>On this phone already? <a data-app>Add it to your app</a>, or type this key: <b style="overflow-wrap:anywhere">${esc(fresh.totp.secret)}</b></p><div style="margin-top:14px">${CODE('two-code')}</div>`;
@@ -274,7 +274,7 @@ function editor(el, tab, row, done, cancel) {
 }
 
 // A copy to keep. Cells that start like a formula get a quote mark, so a spreadsheet never runs text a visitor typed.
-function saveCsv(data, cols = ['created_at', 'name', 'phone', 'item', 'party', 'travellers', 'travel_month', 'start_city', 'notes', 'status', 'quoted_price', 'reply'], file = 'taarova-enquiries.csv') {
+function saveCsv(data, cols = ['created_at', 'name', 'phone', 'item', 'party', 'travellers', 'travel_month', 'start_city', 'notes', 'status', 'quoted_price', 'reply'], file = 'no-signal-trips-enquiries.csv') {
   const cell = v => { const t = String(v ?? ''); return '"' + (/^[=+\-@\t\r]/.test(t) ? "'" + t : t).replace(/"/g, '""') + '"'; };
   const text = '\ufeff' + [cols, ...data.map(x => cols.map(c => x[c]))].map(r => r.map(cell).join(',')).join('\r\n');
   const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(new Blob([text], { type: 'text/csv' })), download: file });

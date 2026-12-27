@@ -1,6 +1,6 @@
 // The green WhatsApp button opens this short chat first. It asks a few questions, writes the message,
 // and lets the visitor change it. Nothing is sent from here: WhatsApp opens with the message ready to send.
-import { esc, MONTHS, WHO } from './common.js?v=28';
+import { esc, MONTHS, WHO } from './common.js?v=29';
 
 const KEY = 'taarova-chat';
 const UNSURE = 'Not sure yet';
@@ -68,7 +68,7 @@ export function chat(button, { wa, places = [], item = '', ready }) {
     q('.chat-body').onclick = null;
     q('.chat-body').innerHTML = `<p class="bot" id="chat-now" tabindex="-1">Check your message. You can change anything here.</p>
       <div class="chat-rows">${rows.map(([k, v]) => `<label>${k}<input data-row="${k}" value="${esc(v)}" maxlength="80"></label>`).join('')}</div>
-      <label class="chat-text">Your message<textarea rows="8" maxlength="1200">${esc(`Hi Taarova! ${item ? `I'd like to know more about ${item}.` : "I'd like to plan a trip."}\n${rows.map(r => r.join(': ')).join('\n')}`)}</textarea></label>`;
+      <label class="chat-text">Your message<textarea rows="8" maxlength="1200">${esc(`Hi No Signal Trips! ${item ? `I'd like to know more about ${item}.` : "I'd like to plan a trip."}\n${rows.map(r => r.join(': ')).join('\n')}`)}</textarea></label>`;
     const box = q('textarea');
     // Changing a box above updates only its own line, so anything typed in the message stays.
     q('.chat-rows').oninput = e => {
@@ -97,8 +97,8 @@ export function chat(button, { wa, places = [], item = '', ready }) {
     if (first) {
       panel = document.createElement('section');
       panel.className = 'chat'; panel.id = 'chat';
-      panel.setAttribute('role', 'dialog'); panel.setAttribute('aria-label', 'Write a WhatsApp message to Taarova');
-      panel.innerHTML = `<header><div><strong>Plan with Taarova</strong><span>We reply on WhatsApp</span></div><button type="button" class="chat-x" aria-label="Close the chat"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12M16 4 4 16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></header><div class="chat-body"></div><div class="chat-foot"></div>`;
+      panel.setAttribute('role', 'dialog'); panel.setAttribute('aria-label', 'Write a WhatsApp message to No Signal Trips');
+      panel.innerHTML = `<header><div><strong>Plan with No Signal Trips</strong><span>We reply on WhatsApp</span></div><button type="button" class="chat-x" aria-label="Close the chat"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12M16 4 4 16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></header><div class="chat-body"></div><div class="chat-foot"></div>`;
       button.after(panel);
       q('.chat-x').onclick = close;
       panel.onkeydown = e => { if (e.key === 'Escape') close(); };

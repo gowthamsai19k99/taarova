@@ -1,4 +1,4 @@
-// Taarova's mountains: one fine ink line, drawn the way a sketchbook would.
+// No Signal Trips's mountains: one fine ink line, drawn the way a sketchbook would.
 // A ridge is a short list of [x, y] points. Rock texture is added between them, always the same for the same seed.
 const random = seed => () => {
   seed = (seed + 0x6d2b79f5) | 0;
@@ -66,7 +66,7 @@ export function ridges(colours) {
   return `<svg viewBox="0 -24 1200 244" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${colours.map((c, i) => `<path fill="${c}" d="${path(rock(LAYERS[from + i], .16, r))}V221H0Z"/>`).join('')}</svg>`;
 }
 
-// For Taarova Gatherings: a ridge whose last slope carries on as a sound wave.
+// For No Signal Gatherings: a ridge whose last slope carries on as a sound wave.
 export function song() {
   const r = random(12), wave = [[560, 150]];
   for (let x = 566, i = 1; x <= 1200; x += 6, i++) {

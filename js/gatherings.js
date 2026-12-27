@@ -1,5 +1,5 @@
-import { $, esc, sb, names, loadContent, getUser, shell, footer, clip, playClips } from './common.js?v=28';
-import { song } from './peaks.js?v=28';
+import { $, esc, sb, names, loadContent, getUser, shell, footer, clip, playClips } from './common.js?v=29';
+import { song } from './peaks.js?v=29';
 
 // The ideas on this page. To add another, add a line here. When real events exist, load them from the
 // database by `key` and show them inside the matching idea. An idea shows a photo (`image`) or a video (`video`,
@@ -56,11 +56,11 @@ $('hear-form').onsubmit = async e => {
   let error;
   try {
     const now = await getUser(10000);
-    error = sb ? (await sb.from('enquiries').insert({ user_id: now?.id || null, name, phone, item: 'Taarova Gatherings: tell me when it opens', party: 'Interest list, not a trip', travellers: 1, travel_month: 'No date yet', start_city: '', notes: liked ? `Likes: ${liked}` : '' })).error : { message: 'offline' };
+    error = sb ? (await sb.from('enquiries').insert({ user_id: now?.id || null, name, phone, item: 'No Signal Gatherings: tell me when it opens', party: 'Interest list, not a trip', travellers: 1, travel_month: 'No date yet', start_city: '', notes: liked ? `Likes: ${liked}` : '' })).error : { message: 'offline' };
   } catch (x) { error = x; }
   $('g-send').disabled = false;
   if (error) {
-    const text = `Hi Taarova! I'm ${name}. Please tell me when Taarova Gatherings opens.${liked ? ` I like: ${liked}.` : ''}`;
+    const text = `Hi No Signal Trips! I'm ${name}. Please tell me when No Signal Gatherings opens.${liked ? ` I like: ${liked}.` : ''}`;
     say.innerHTML = `<b>That didn't go through.</b> ${/Too many/.test(error.message) ? 'Too many messages came in. Try again in an hour.' : 'Check your connection and try again.'}${wa ? ` Or <a target="_blank" rel="noopener" href="https://wa.me/${wa}?text=${encodeURIComponent(text)}">send it on WhatsApp</a>.` : ''}`;
     return;
   }

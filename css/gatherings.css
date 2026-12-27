@@ -1,4 +1,4 @@
-/* Taarova Gatherings: the coming soon page, and its short section on the homepage. Forest green, bark and warm paper. */
+/* No Signal Gatherings: the coming soon page, and its short section on the homepage. Forest green, bark and warm paper. */
 :root{--forest:#0b2a25;--moss:#123b33;--paper:#f3ead9;--bark:#d8c3a0;--soil:#2b2118}
 .gx{background:var(--forest)}
 .gx-hero,.gx-ideas,.gx-moment{color:var(--paper)}

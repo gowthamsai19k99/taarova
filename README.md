@@ -1,4 +1,4 @@
-# Taarova
+# No Signal Trips
 
 Website for Himalayan trips: public pages, traveller accounts and an admin area. Plain HTML, CSS and JavaScript, so there is nothing to build. Content, logins and photos live in Supabase.
 
@@ -6,7 +6,7 @@ Website for Himalayan trips: public pages, traveller accounts and an admin area.
 |---|---|
 | `index.html`, `trip.html` | Everyone: search, trips, experiences, photos, enquiry form |
 | `blog.html` | Everyone: posts written in Admin |
-| `gatherings.html` | Everyone: Taarova Gatherings, a coming soon page |
+| `gatherings.html` | Everyone: No Signal Gatherings, a coming soon page |
 | `account.html` | Travellers: sign up, log in, follow trips, saved trips, packing list, reviews |
 | `admin.html` | The team: enquiries, trips, prices, photos, contact details |
 | `terms.html`, `privacy.html`, `404.html` | Everyone |
@@ -73,7 +73,7 @@ In **Website details**, the guide price is per day for the whole group, and the 
 
 `data/content.json` is a saved copy that the site shows if the database can't be reached. It does not update by itself, so refresh it after big price changes.
 
-**Taarova Gatherings** (`gatherings.html`) is a future idea, so it has no dates, prices or booking. The four ideas are a list at the top of `js/gatherings.js`, and the look is in `css/gatherings.css`. People who ask to hear about it appear in Admin under **Enquiries** as "Taarova Gatherings: tell me when it opens".
+**No Signal Gatherings** (`gatherings.html`) is a future idea, so it has no dates, prices or booking. The four ideas are a list at the top of `js/gatherings.js`, and the look is in `css/gatherings.css`. People who ask to hear about it appear in Admin under **Enquiries** as "No Signal Gatherings: tell me when it opens".
 
 ## Traveller accounts
 

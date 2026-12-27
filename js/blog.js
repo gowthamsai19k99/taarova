@@ -1,4 +1,4 @@
-import { sb, names, $, esc, pic, loadContent, getUser, shell, footer, longDay, postCard } from './common.js?v=28';
+import { sb, names, $, esc, pic, loadContent, getUser, shell, footer, longDay, postCard } from './common.js?v=29';
 
 shell(null);
 const [c, user] = await Promise.all([loadContent(), getUser()]);
@@ -26,7 +26,7 @@ if (slug) {
   if (sb) try { const r = await sb.from('posts').select('*').eq('slug', slug).maybeSingle(); post = r.data; failed = !!r.error; } catch { failed = true; }
   if (!post) $('main').innerHTML = `<section class="band"><div class="wrap"><h1>${failed ? "We can't load this post" : "We couldn't find that post"}</h1><p class="soft" style="margin:16px 0 24px">${failed ? 'Check your connection and refresh the page.' : 'It may have been renamed or taken down.'}</p><a class="btn red" href="blog.html">See all posts</a></div></section>`;
   else {
-    document.title = post.name + ' · Taarova';
+    document.title = post.name + ' · No Signal Trips';
     document.querySelector('meta[name=description]').content = post.summary;
     const more = (c.posts || []).filter(x => x.slug !== slug).slice(0, 3);
     $('main').innerHTML = `<article class="band post"><div class="wrap prose">${post.published ? '' : '<p class="draft">Draft. Only admins can see this. Tick "Show on the website" in Admin to publish it.</p>'}

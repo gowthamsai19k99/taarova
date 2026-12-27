@@ -1,9 +1,9 @@
-import { example, names, $, esc, inr, pic, priceFor, safeUrl, plural, WHO, loadContent, getUser, shell, footer, enquiryForm, isClip, clip, playClips, postCard } from './common.js?v=28';
-import { ridges } from './peaks.js?v=28';
-import { planName } from './plan.js?v=28';
-import { packages, tripPack } from './package.js?v=28';
-import { catalog, wireCards } from './catalog.js?v=28';
-import { groupTrips, isOpen, joinLine } from './groups.js?v=28';
+import { example, names, $, esc, inr, pic, priceFor, safeUrl, plural, WHO, loadContent, getUser, shell, footer, enquiryForm, isClip, clip, playClips, postCard } from './common.js?v=29';
+import { ridges } from './peaks.js?v=29';
+import { planName } from './plan.js?v=29';
+import { packages, tripPack } from './package.js?v=29';
+import { catalog, wireCards } from './catalog.js?v=29';
+import { groupTrips, isOpen, joinLine } from './groups.js?v=29';
 
 // On the homepage itself, menu links scroll instead of loading the page again.
 const nav = user => { shell(user); here($('nav')); paint(); };
@@ -82,7 +82,7 @@ const featured = c.experiences.filter(x => x.featured && x.slug !== 'cinema-unde
 const view = x => `<div class="view">${isClip(x.image_url) ? clip(x.image_url, x.name) : pic(x)}</div>`;
 $('deck').insertAdjacentHTML('beforeend', featured.filter(x => safeUrl(x.image_url)).map(x => `<article class="scene" data-name="${esc(x.name)}">${view(x)}<div class="txt"><h3>${esc(x.name)}</h3>${x.summary ? `<p>${esc(x.summary)}</p>` : ''}
     <dl class="tiers"><div><dt>Where</dt><dd>${esc(x.place)}</dd></div><div><dt>How long</dt><dd>${esc(x.duration)}</dd></div><div><dt>Price</dt><dd>${cost(x)}</dd></div></dl><a class="btn gold" href="#enquire" data-item="${esc(x.name)}">Ask about this</a></div></article>`).join('') + `<article class="scene" id="gatherings" data-name="Gatherings"><div class="view">${clip('img/clip-crystal-artist.mp4', 'A masked artist balancing a crystal ball among bamboo')}<span class="view-from">Crystal ball artist, Kyoto</span></div>
-  <div class="txt"><span class="gx-soon">Coming soon</span><h3>Taarova Gatherings</h3><p>Mountain music, unexpected performances and shared tables. It's an idea we're working on, and nothing is open to book yet.</p><a class="btn line" href="gatherings.html">See what we're imagining</a></div></article>`);
+  <div class="txt"><span class="gx-soon">Coming soon</span><h3>No Signal Gatherings</h3><p>Mountain music, unexpected performances and shared tables. It's an idea we're working on, and nothing is open to book yet.</p><a class="btn line" href="gatherings.html">See what we're imagining</a></div></article>`);
 playClips($('deck'));
 $('night-more').innerHTML = featured.filter(x => !safeUrl(x.image_url)).map(x => `<li><a href="#enquire" data-item="${esc(x.name)}"><strong>${esc(x.name)}</strong><span>${esc(x.summary || x.place)}</span><span class="price">${cost(x)}</span></a></li>`).join('');
 const deck = $('deck'), scenes = [...deck.children];

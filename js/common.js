@@ -1,6 +1,6 @@
-import { SUPABASE_URL, SUPABASE_KEY } from './config.js?v=28';
-import { drawing, skyline } from './peaks.js?v=28';
-import { chat } from './chat.js?v=28';
+import { SUPABASE_URL, SUPABASE_KEY } from './config.js?v=29';
+import { drawing, skyline } from './peaks.js?v=29';
+import { chat } from './chat.js?v=29';
 
 export const sb = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
 // Trips and photos load through a client with no login, so a slow login check can never hold up the page.
@@ -121,7 +121,7 @@ export function spy(bar) {
 export const longDay = d => new Date(d + 'T00:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 export const postCard = p => `<a class="trip" href="blog.html?post=${encodeURIComponent(p.slug)}"><div class="pic">${pic(p)}</div><div><h3>${esc(p.name)}</h3><p class="soft">${esc(p.summary)}</p></div></a>`;
 
-const logo = (file) => `<img src="img/${file}.svg" width="156" height="30" alt="Taarova">`;
+const logo = (file) => `<img src="img/${file}.svg" width="234" height="36" alt="No Signal Trips">`;
 
 export function shell(user) {
   $('nav').innerHTML = `<a class="logo" href="index.html">${logo('logo')}</a>
@@ -147,9 +147,9 @@ export function footer(s = {}, ask = {}) {
     s.email && `<a href="mailto:${esc(s.email)}">${esc(s.email)}</a>`
   ].filter(Boolean);
   $('footer').innerHTML = `<div class="skyline">${skyline()}</div><div class="wrap">
-    <div><a class="logo" href="index.html">${logo('logo-white')}</a><p class="small">Mountain trips in Himachal and Uttarakhand.</p></div>
+    <div><a class="logo" href="index.html"><img src="img/logo-hikers.svg" width="270" height="150" alt="No Signal Trips"></a><p class="small">Mountain trips in Himachal and Uttarakhand.</p></div>
     <div class="small links">${rows.join('') || '<a href="index.html#enquire">Send us an enquiry</a>'}</div>
-    <div class="small links"><a href="account.html">My account</a>${stories ? '<a href="blog.html">Blog</a>' : ''}<a href="terms.html">Booking terms</a><a href="privacy.html">Privacy</a><span>© ${new Date().getFullYear()} Taarova</span></div></div>
+    <div class="small links"><a href="account.html">My account</a>${stories ? '<a href="blog.html">Blog</a>' : ''}<a href="terms.html">Booking terms</a><a href="privacy.html">Privacy</a><span>© ${new Date().getFullYear()} No Signal Trips</span></div></div>
     ${wa ? `<button type="button" class="wa" id="wa" aria-label="Write to us on WhatsApp" aria-haspopup="dialog" aria-expanded="false"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3Zm5.8 15.7c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8 1 3.9.8a3.3 3.3 0 0 0 2.1-1.5 2.7 2.7 0 0 0 .2-1.5c-.1-.2-.3-.3-.6-.4Z"/></svg></button>` : ''}`;
   if (wa) chat($('wa'), { wa, ...ask });
 }
@@ -200,7 +200,7 @@ export function enquiryForm(el, { items, selected, settings, user, brief, extra,
     const row = { user_id: now?.id || null, name: v('name'), phone: v('phone'), item: v('item'), party: v('party'), travellers: +v('count'), travel_month: v('month'), start_city: v('from'), notes: v('notes') };
     if (brief) { row.party = row.travellers === 1 ? WHO.solo : ''; row.start_city = ''; row.notes = [v('email') && `Email: ${v('email')}`, extra(), row.notes].filter(Boolean).join('\n').slice(0, 1000); }
     const wa = /^[0-9]{8,15}$/.test(settings?.whatsapp || '') ? settings.whatsapp : '';
-    const text = `Hi Taarova! I'm ${row.name}.\nTrip: ${row.item}\nTravelling with: ${row.party ? row.party + ', ' : ''}${plural(row.travellers, 'traveller')}${brief && row.travel_month === 'Not sure yet' ? '' : `\nMonth: ${row.travel_month}`}${brief ? '' : `\nFrom: ${row.start_city || 'not sure yet'}`}${row.notes ? '\n' + row.notes : ''}`;
+    const text = `Hi No Signal Trips! I'm ${row.name}.\nTrip: ${row.item}\nTravelling with: ${row.party ? row.party + ', ' : ''}${plural(row.travellers, 'traveller')}${brief && row.travel_month === 'Not sure yet' ? '' : `\nMonth: ${row.travel_month}`}${brief ? '' : `\nFrom: ${row.start_city || 'not sure yet'}`}${row.notes ? '\n' + row.notes : ''}`;
     const waBtn = wa ? ` <a class="btn white" target="_blank" rel="noopener" href="https://wa.me/${wa}?text=${encodeURIComponent(text)}">Send on WhatsApp</a>` : '';
     $('e-send').disabled = true; $('e-msg').textContent = 'Sending…';
     let error;

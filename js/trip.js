@@ -1,10 +1,10 @@
-import { names, $, esc, inr, pic, album, priceFor, tripUrl, plural, MONTHS, LIKES, WHO, loadContent, getUser, shell, footer, enquiryForm, spy, longDay } from './common.js?v=28';
-import { upcoming, isOpen, register, span, booked, left, shortDay } from './groups.js?v=28';
-import { catalog, placeBar, card, wireCards, stops, baseOf, reviewsOf, starText, saving, length, stopLine, WA, askOn } from './catalog.js?v=28';
-import { hire, guideCost } from './package.js?v=28';
-import { planName } from './plan.js?v=28';
-import { heart } from './saved.js?v=28';
-import { TOSH } from './stays.js?v=28';
+import { names, $, esc, inr, pic, album, priceFor, tripUrl, plural, MONTHS, LIKES, WHO, loadContent, getUser, shell, footer, enquiryForm, spy, longDay } from './common.js?v=29';
+import { upcoming, isOpen, register, span, booked, left, shortDay } from './groups.js?v=29';
+import { catalog, placeBar, card, wireCards, stops, baseOf, reviewsOf, starText, saving, length, stopLine, WA, askOn } from './catalog.js?v=29';
+import { hire, guideCost } from './package.js?v=29';
+import { planName } from './plan.js?v=29';
+import { heart } from './saved.js?v=29';
+import { TOSH } from './stays.js?v=29';
 
 shell(null);
 const [c, user] = await Promise.all([loadContent(), getUser()]);
@@ -35,7 +35,7 @@ const box = (id, title, body, side = '') => body ? `<section class="tb" id="${id
 if (!t) {
   $('main').innerHTML = `<section class="band"><div class="wrap"><h1>We couldn't find that trip</h1><p class="soft" style="margin:16px 0 24px">It may have been renamed or taken down.</p><a class="btn red" href="index.html#trips">See our trips</a></div></section>`;
 } else {
-  document.title = t.name + ' · Taarova';
+  document.title = t.name + ' · No Signal Trips';
   document.querySelector('meta[name=description]').content = t.summary;
   const all = catalog(c), key = (p ? 'plan:' : 'trip:') + t.slug, me = all.find(x => x.key === key);
   const shut = !me.open, dates = shut ? [] : upcoming(c).filter(g => g.details === key), base = baseOf(t, c), couple = t.price_unit === 'couple';
@@ -127,7 +127,7 @@ if (!t) {
     $('side').innerHTML = priceBox(r);
     if ($('cmp')) $('cmp').innerHTML = compare();
     $('barp').innerHTML = r.each == null ? `<b>${shut ? 'Opens in season' : 'Price on request'}</b>` : `<b>${inr(r.each)}</b> ${per}${r.plain && r.g ? saving(t, r.each) : ''}`;
-    const text = `Hi Taarova! I'd like to know more about ${t.name}.\nPeople: ${st.n}\n${note()}`;
+    const text = `Hi No Signal Trips! I'd like to know more about ${t.name}.\nPeople: ${st.n}\n${note()}`;
     st.text = text;
     document.querySelectorAll('[data-act]').forEach(b => { b.textContent = act(); });
     $('ask').hidden = !!r.group; $('join').hidden = !r.group;
